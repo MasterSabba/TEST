@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexus Gaming Dashboard</title>
+  <title>Master Sabba – Gaming Dashboard</title>
   <style>
     :root {
       --bg-deep: #050610;
@@ -52,11 +52,11 @@
 
     /* ===================== SIDEBAR ===================== */
     .sidebar {
-      width: 196px;
-      flex: 0 0 196px;
+      width: 204px;
+      flex: 0 0 204px;
       background: linear-gradient(180deg, #070a17 0%, #090d1c 100%);
       border-right: 1px solid rgba(163, 53, 255, 0.22);
-      padding: 26px 14px 18px;
+      padding: 18px 14px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -70,33 +70,63 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 18px;
+      min-height: 78px;
+      margin-bottom: 12px;
     }
 
-    .brand-emblem svg {
-      width: 68px;
-      height: 68px;
-      filter: drop-shadow(0 0 14px rgba(163, 53, 255, 0.72));
+    .brand-logo-img {
+      width: 100%;
+      max-width: 174px;
+      max-height: 76px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 14px rgba(163, 53, 255, 0.65));
+    }
+
+    .brand-logo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--purple-electric);
+      background: rgba(132, 40, 232, 0.22);
+      box-shadow: 0 0 16px rgba(163, 53, 255, 0.35);
+      line-height: 1.05;
+    }
+
+    .brand-logo-fallback span {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      color: #d8b4fe;
+    }
+
+    .brand-logo-fallback strong {
+      font-size: 1.18rem;
+      letter-spacing: 0.08em;
+      color: #ffffff;
     }
 
     .nav-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       flex: 1;
     }
 
     .nav-btn {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       width: 100%;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
       text-align: left;
@@ -130,21 +160,21 @@
 
     .sidebar-footer {
       border-top: 1px solid rgba(146, 150, 170, 0.16);
-      padding-top: 14px;
+      padding-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .level-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .level-badge-icon {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #a335ff, #4c1d95);
       border: 1.5px solid rgba(208, 45, 255, 0.75);
@@ -152,12 +182,20 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      overflow: hidden;
     }
 
-    .level-badge-icon svg {
-      width: 17px;
-      height: 17px;
-      fill: #ffffff;
+    .level-badge-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .level-badge-fallback {
+      display: none;
+      font-size: 0.85rem;
+      color: #ffffff;
     }
 
     .level-meta {
@@ -167,12 +205,12 @@
     }
 
     .level-meta strong {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-main);
     }
 
     .level-meta span {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
     }
 
@@ -186,7 +224,7 @@
 
     .xp-fill {
       height: 100%;
-      width: 75%;
+      width: 82%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
       box-shadow: 0 0 10px rgba(208, 45, 255, 0.65);
@@ -230,9 +268,8 @@
     }
 
     .welcome-name {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 800;
-      letter-spacing: 0.01em;
       line-height: 1.1;
     }
 
@@ -248,7 +285,7 @@
     }
 
     .search-bar {
-      width: 345px;
+      width: 350px;
       max-width: 42%;
       display: flex;
       align-items: center;
@@ -344,14 +381,23 @@
       background: var(--bg-inner);
       padding: 0;
       cursor: pointer;
-      overflow: visible;
+      display: grid;
+      place-items: center;
     }
 
-    .header-avatar-btn .avatar-svg {
+    .header-avatar-btn img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
+      object-fit: cover;
       display: block;
+    }
+
+    .avatar-fallback {
+      display: none;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
     }
 
     .online-dot {
@@ -366,7 +412,6 @@
       border: 2px solid var(--bg-deep);
     }
 
-    /* NOTIFICATION POPOVER */
     .notif-popover {
       position: absolute;
       top: 48px;
@@ -409,14 +454,14 @@
     /* ===================== GRID STRUCTURE ===================== */
     .top-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+      grid-template-columns: minmax(0, 1.82fr) minmax(305px, 1fr);
       gap: 14px;
       align-items: stretch;
     }
 
     .bottom-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.04fr);
       gap: 14px;
       align-items: stretch;
       flex: 1;
@@ -469,7 +514,7 @@
       text-decoration: underline;
     }
 
-    /* ===================== NOW PLAYING BANNER ===================== */
+    /* ===================== BANNER TORNEO ATTIVO ===================== */
     .hero-banner {
       position: relative;
       border-radius: 14px;
@@ -484,16 +529,17 @@
       box-shadow:
         0 14px 32px rgba(0, 0, 0, 0.55),
         0 0 24px rgba(132, 40, 232, 0.18);
-      background: #080b18;
+      background: linear-gradient(135deg, #160d35 0%, #090d1c 100%);
     }
 
-    .hero-bg-art {
+    .hero-bg-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      object-fit: cover;
       z-index: 0;
-      pointer-events: none;
+      display: block;
     }
 
     .hero-vignette {
@@ -501,8 +547,8 @@
       inset: 0;
       z-index: 1;
       background:
-        linear-gradient(90deg, rgba(5, 6, 16, 0.92) 0%, rgba(5, 6, 16, 0.48) 50%, rgba(5, 6, 16, 0.72) 100%),
-        linear-gradient(180deg, rgba(5, 6, 16, 0.15) 0%, rgba(5, 6, 16, 0.84) 100%);
+        linear-gradient(90deg, rgba(5, 6, 16, 0.93) 0%, rgba(5, 6, 16, 0.55) 52%, rgba(5, 6, 16, 0.78) 100%),
+        linear-gradient(180deg, rgba(5, 6, 16, 0.15) 0%, rgba(5, 6, 16, 0.85) 100%);
       pointer-events: none;
     }
 
@@ -512,13 +558,20 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      max-width: 310px;
+      max-width: 345px;
+      flex: 1;
     }
 
-    .now-playing-badge {
+    .hero-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .tourney-badge {
       display: inline-flex;
       align-items: center;
-      width: fit-content;
       font-size: 0.62rem;
       font-weight: 800;
       letter-spacing: 0.11em;
@@ -530,14 +583,24 @@
       box-shadow: 0 0 12px rgba(33, 217, 245, 0.25);
     }
 
+    .tourney-xp-chip {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #d8b4fe;
+      background: rgba(132, 40, 232, 0.35);
+      border: 1px solid rgba(163, 53, 255, 0.55);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
     .hero-title-block {
       margin: 10px 0 8px;
     }
 
     .hero-title {
-      font-size: 2.25rem;
+      font-size: 2.15rem;
       font-weight: 900;
-      line-height: 0.95;
+      line-height: 0.96;
       letter-spacing: 0.03em;
       font-style: italic;
       text-transform: uppercase;
@@ -559,14 +622,14 @@
 
     .hero-genre {
       margin-top: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #e4e6f5;
     }
 
     .hero-desc {
-      margin-top: 6px;
-      font-size: 0.74rem;
+      margin-top: 5px;
+      font-size: 0.72rem;
       line-height: 1.4;
       color: #b4b9cf;
     }
@@ -574,35 +637,43 @@
     .hero-cta-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .launch-btn {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 11px 22px;
+      gap: 8px;
+      padding: 10px 18px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.24);
       background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
       color: #ffffff;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       cursor: pointer;
-      box-shadow: 0 0 22px rgba(163, 53, 255, 0.65);
+      box-shadow: 0 0 20px rgba(163, 53, 255, 0.65);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .launch-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 0 28px rgba(208, 45, 255, 0.85);
+      box-shadow: 0 0 26px rgba(208, 45, 255, 0.85);
     }
 
     .bookmark-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       border: 1px solid rgba(163, 53, 255, 0.45);
       background: rgba(9, 13, 28, 0.82);
@@ -620,13 +691,37 @@
       box-shadow: 0 0 14px rgba(208, 45, 255, 0.5);
     }
 
+    .tourney-timer-box {
+      background: rgba(5, 6, 16, 0.82);
+      border: 1px solid rgba(163, 53, 255, 0.55);
+      border-radius: 9px;
+      padding: 5px 11px;
+      text-align: right;
+      line-height: 1.2;
+      box-shadow: 0 0 12px rgba(132, 40, 232, 0.25);
+    }
+
+    .tourney-timer-box span {
+      display: block;
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      color: #c792ff;
+      font-weight: 700;
+    }
+
+    .tourney-timer-box strong {
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
     /* MISSION PROGRESS PANEL */
     .mission-card {
       position: relative;
       z-index: 2;
-      width: 176px;
-      flex: 0 0 176px;
-      background: rgba(9, 13, 28, 0.78);
+      width: 178px;
+      flex: 0 0 178px;
+      background: rgba(9, 13, 28, 0.8);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(163, 53, 255, 0.35);
       border-radius: 12px;
@@ -639,7 +734,7 @@
     }
 
     .mission-kicker {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       letter-spacing: 0.09em;
       color: var(--text-muted);
@@ -717,7 +812,7 @@
       font-weight: 700;
     }
 
-    /* ===================== MY COLLECTION ===================== */
+    /* ===================== MY COLLECTION CON PULSANTE PLAY ===================== */
     .collection-list {
       display: flex;
       flex-direction: column;
@@ -727,13 +822,13 @@
     .collection-card {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       padding: 7px 9px;
       border-radius: 10px;
       background: var(--bg-inner);
       border: 1px solid rgba(163, 53, 255, 0.2);
       cursor: pointer;
-      transition: border-color 0.18s ease, transform 0.16s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .collection-card:hover,
@@ -743,18 +838,29 @@
     }
 
     .game-thumb {
-      width: 74px;
-      height: 46px;
+      width: 68px;
+      height: 44px;
       border-radius: 7px;
       overflow: hidden;
       flex-shrink: 0;
       position: relative;
+      background: linear-gradient(135deg, rgba(132, 40, 232, 0.35), rgba(17, 24, 43, 0.95));
+      display: grid;
+      place-items: center;
     }
 
-    .game-thumb svg {
+    .game-thumb img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
+    }
+
+    .thumb-fallback {
+      display: none;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #d8b4fe;
     }
 
     .game-info {
@@ -763,7 +869,7 @@
     }
 
     .game-title {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.03em;
       white-space: nowrap;
@@ -772,7 +878,7 @@
     }
 
     .game-genre {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       color: var(--text-muted);
       margin-bottom: 5px;
     }
@@ -780,8 +886,7 @@
     .game-prog-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
     }
 
     .mini-track {
@@ -798,21 +903,33 @@
     }
 
     .game-prog-text {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       color: var(--text-muted);
       white-space: nowrap;
     }
 
-    .dots-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1rem;
-      padding: 2px 4px;
+    .col-play-btn {
+      flex-shrink: 0;
+      background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 10px rgba(163, 53, 255, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    /* ===================== RECENT ACTIVITIES ===================== */
+    .col-play-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 14px rgba(208, 45, 255, 0.65);
+    }
+
+    /* ===================== RECENT ACTIVITIES (QUESTS) ===================== */
     .activities-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -843,14 +960,21 @@
       display: grid;
       place-items: center;
       margin-bottom: 2px;
+      overflow: hidden;
     }
 
-    .activity-icon-wrap svg {
-      width: 22px;
-      height: 22px;
-      stroke: var(--act-color);
-      fill: none;
-      stroke-width: 2;
+    .activity-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .act-fallback {
+      display: none;
+      color: var(--act-color);
+      font-size: 1rem;
+      font-weight: 800;
     }
 
     .activity-title {
@@ -897,49 +1021,53 @@
       margin-top: 2px;
     }
 
-    /* ===================== DOWNLOADING ===================== */
-    .downloading-box {
+    /* ===================== SFIDE & RUOTA 24H (AL POSTO DI DOWNLOADING) ===================== */
+    .wheel-box {
       display: flex;
       align-items: center;
       gap: 14px;
       background: var(--bg-inner);
-      border: 1px solid rgba(163, 53, 255, 0.22);
+      border: 1px solid rgba(163, 53, 255, 0.25);
       border-radius: 11px;
       padding: 10px 12px;
     }
 
-    .dl-thumb {
-      width: 92px;
-      height: 56px;
+    .wheel-thumb {
+      width: 82px;
+      height: 54px;
       border-radius: 8px;
       overflow: hidden;
       flex-shrink: 0;
+      background: rgba(132, 40, 232, 0.28);
+      display: grid;
+      place-items: center;
     }
 
-    .dl-thumb svg {
+    .wheel-thumb img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
     }
 
-    .dl-info {
+    .wheel-info {
       flex: 1;
       min-width: 0;
     }
 
-    .dl-title {
-      font-size: 0.82rem;
+    .wheel-title {
+      font-size: 0.8rem;
       font-weight: 800;
       letter-spacing: 0.04em;
     }
 
-    .dl-genre {
+    .wheel-sub {
       font-size: 0.66rem;
-      color: var(--text-muted);
+      color: #c792ff;
       margin-bottom: 7px;
     }
 
-    .dl-track {
+    .wheel-track {
       width: 100%;
       height: 6px;
       border-radius: 999px;
@@ -948,51 +1076,37 @@
       margin-bottom: 5px;
     }
 
-    .dl-fill {
+    .wheel-fill {
       height: 100%;
-      width: 43%;
+      width: 40%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
       box-shadow: 0 0 10px rgba(208, 45, 255, 0.6);
-      transition: width 0.4s ease;
     }
 
-    .dl-stats {
+    .wheel-stats {
       display: flex;
       justify-content: space-between;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       color: var(--text-muted);
     }
 
-    .dl-control {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+    .wheel-action-btn {
       flex-shrink: 0;
-    }
-
-    .pause-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(163, 53, 255, 0.5);
-      background: rgba(9, 13, 28, 0.9);
+      background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
       color: #ffffff;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-    }
-
-    .pause-btn:hover {
-      border-color: var(--magenta);
-      box-shadow: 0 0 12px rgba(208, 45, 255, 0.45);
-    }
-
-    .dl-pct {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 9px;
+      padding: 8px 14px;
       font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(163, 53, 255, 0.45);
+    }
+
+    .wheel-action-btn:hover {
+      box-shadow: 0 0 20px rgba(208, 45, 255, 0.75);
     }
 
     /* ===================== PLAYER PROFILE ===================== */
@@ -1039,12 +1153,16 @@
       background: linear-gradient(135deg, var(--purple-electric), var(--magenta));
       box-shadow: 0 0 22px rgba(163, 53, 255, 0.6);
       flex-shrink: 0;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
     }
 
-    .profile-avatar-ring svg {
+    .profile-avatar-ring img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
+      object-fit: cover;
       display: block;
     }
 
@@ -1119,6 +1237,16 @@
       border-radius: 6px;
       overflow: hidden;
       flex-shrink: 0;
+      background: #2b125e;
+      display: grid;
+      place-items: center;
+    }
+
+    .top-played-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .top-played-meta small {
@@ -1183,14 +1311,20 @@
       box-shadow: 0 0 12px var(--ach-glow);
       display: grid;
       place-items: center;
+      overflow: hidden;
     }
 
-    .ach-icon svg {
-      width: 20px;
-      height: 20px;
-      stroke: var(--ach-color);
-      fill: none;
-      stroke-width: 2;
+    .ach-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ach-fallback {
+      display: none;
+      color: var(--ach-color);
+      font-size: 0.95rem;
     }
 
     .ach-name {
@@ -1209,7 +1343,6 @@
       color: var(--ach-color);
     }
 
-    /* TOAST FEEDBACK */
     .toast {
       position: fixed;
       bottom: 18px;
@@ -1246,50 +1379,43 @@
     <!-- SIDEBAR SINISTRA -->
     <aside class="sidebar">
       <div>
-        <!-- LOGO GEOMETRICO GUERRIERO INCAPPUCCIATO -->
-        <div class="brand-emblem" title="Nexus Gaming">
-          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="logoPurple" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#A335FF" />
-                <stop offset="100%" stop-color="#D02DFF" />
-              </linearGradient>
-            </defs>
-            <polygon points="50,4 88,24 94,58 50,96 6,58 12,24" fill="#0B0F22" stroke="url(#logoPurple)" stroke-width="3.2" />
-            <polygon points="50,14 78,30 72,68 50,84 28,68 22,30" fill="#121830" stroke="#A335FF" stroke-width="1.5" />
-            <!-- Cappuccio e silhouette -->
-            <path d="M50 20 L71 42 L64 72 L50 80 L36 72 L29 42 Z" fill="#F2F1FA" />
-            <path d="M50 29 L63 45 L58 67 L50 72 L42 67 L37 45 Z" fill="#070A17" />
-            <!-- Occhi luminosi -->
-            <polygon points="41,50 47,53 42,55" fill="#D02DFF" />
-            <polygon points="59,50 53,53 58,55" fill="#D02DFF" />
-            <!-- Dettagli laterali appuntiti -->
-            <polygon points="6,46 18,38 15,54" fill="url(#logoPurple)" />
-            <polygon points="94,46 82,38 85,54" fill="url(#logoPurple)" />
-          </svg>
+        <div class="brand-emblem" title="Master Sabba">
+          <img
+            src="Image/Arcade_new_logo.png"
+            alt="MASTER SABBA"
+            class="brand-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="brand-logo-fallback">
+            <span>MASTER</span>
+            <strong>SABBA</strong>
+          </div>
         </div>
 
-        <!-- 9 VOCI DI NAVIGAZIONE -->
         <nav class="nav-list" id="sidebarNav">
           <button type="button" class="nav-btn is-active" data-section="Dashboard">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             <span>Dashboard</span>
           </button>
-          <button type="button" class="nav-btn" data-section="Playground">
+          <button type="button" class="nav-btn" data-section="Arcade / Giochi">
             <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"/></svg>
-            <span>Playground</span>
+            <span>Arcade / Giochi</span>
           </button>
-          <button type="button" class="nav-btn" data-section="Quests">
+          <button type="button" class="nav-btn" data-section="MasterLab">
+            <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+            <span>MasterLab</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="Sfide">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-            <span>Quests</span>
+            <span>Sfide</span>
           </button>
-          <button type="button" class="nav-btn" data-section="Armory">
-            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg>
-            <span>Armory</span>
-          </button>
-          <button type="button" class="nav-btn" data-section="Rankings">
+          <button type="button" class="nav-btn" data-section="Classifica">
             <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM4 5h3v3a3 3 0 0 1-3-3zM20 5h-3v3a3 3 0 0 0 3-3z"/></svg>
-            <span>Rankings</span>
+            <span>Classifica</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="Shop">
+            <svg viewBox="0 0 24 24"><path d="M6 7h15l-1.5 8.5H8L6 4H3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17.5" cy="19.5" r="1.2"/></svg>
+            <span>Shop</span>
           </button>
           <button type="button" class="nav-btn" data-section="Vault">
             <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>
@@ -1299,30 +1425,35 @@
             <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.4.4 4.5 2 4.5 4.8"/></svg>
             <span>Community</span>
           </button>
-          <button type="button" class="nav-btn" data-section="Shop">
-            <svg viewBox="0 0 24 24"><path d="M6 7h15l-1.5 8.5H8L6 4H3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17.5" cy="19.5" r="1.2"/></svg>
-            <span>Shop</span>
+          <button type="button" class="nav-btn" data-section="Profilo">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+            <span>Profilo</span>
           </button>
-          <button type="button" class="nav-btn" data-section="Settings">
+          <button type="button" class="nav-btn" data-section="Impostazioni">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 0 0-1.9.3 1.7 1.7 0 0 0-.6 1.5V22h-4v-.2a1.7 1.7 0 0 0-.6-1.5 1.7 1.7 0 0 0-1.9-.3l-.2.1-2-3.4.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.4-1H2v-4h.2a1.7 1.7 0 0 0 1.5-.6 1.7 1.7 0 0 0 .3-1.9l-.1-.2 2-3.4.2.1a1.7 1.7 0 0 0 1.9-.3A1.7 1.7 0 0 0 8.6 2V2h4v.2a1.7 1.7 0 0 0 .6 1.5 1.7 1.7 0 0 0 1.9.3l.2-.1 2 3.4-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.4 1H22v4h-.2a1.7 1.7 0 0 0-1.5.6z"/></svg>
-            <span>Settings</span>
+            <span>Impostazioni</span>
           </button>
         </nav>
       </div>
 
-      <!-- PROFILO E LIVELLO IN BASSO -->
+      <!-- LIVELLO IN BASSO -->
       <div class="sidebar-footer">
         <div class="level-row">
           <div class="level-badge-icon">
-            <svg viewBox="0 0 24 24"><polygon points="12,2 21,9 17,21 7,21 3,9"/></svg>
+            <img
+              src="Image/rank-emblem.png"
+              alt="Rank"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <span class="level-badge-fallback">◆</span>
           </div>
           <div class="level-meta">
-            <strong>Level 28</strong>
-            <span>XP 12,450</span>
+            <strong id="homeLevelText">Level 28</strong>
+            <span id="homeXpText">XP 12,450 / 15,000</span>
           </div>
         </div>
         <div class="xp-track">
-          <div class="xp-fill" style="width: 75%;"></div>
+          <div class="xp-fill" id="homeXpBar" style="width: 82%;"></div>
         </div>
       </div>
     </aside>
@@ -1334,18 +1465,18 @@
         <div class="welcome-box">
           <span class="welcome-kicker">WELCOME BACK</span>
           <div class="welcome-name-row">
-            <span class="welcome-name">Alex</span>
-            <span class="legend-pill">Legend</span>
+            <span class="welcome-name" id="homeUsername">Alex</span>
+            <span class="legend-pill" id="homeRankBadge">Legend</span>
           </div>
         </div>
 
         <label class="search-bar">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input type="search" id="searchInput" placeholder="Search games, friends, achievements..." />
+          <input type="search" id="searchInput" placeholder="Search games, challenges, achievements..." />
         </label>
 
         <div class="header-actions">
-          <button type="button" class="icon-circle-btn" id="gamepadBtn" title="Playground">
+          <button type="button" class="icon-circle-btn" id="gamepadBtn" title="Arcade / Giochi">
             <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"/></svg>
           </button>
           <button type="button" class="icon-circle-btn" id="notifBtn" title="Notifiche">
@@ -1353,110 +1484,69 @@
             <span class="notif-dot"></span>
           </button>
           <button type="button" class="header-avatar-btn" id="headerAvatarBtn" title="Profilo Alex">
-            <svg class="avatar-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="avBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#3B1578" />
-                  <stop offset="100%" stop-color="#11182B" />
-                </linearGradient>
-              </defs>
-              <circle cx="50" cy="50" r="50" fill="url(#avBg)" />
-              <path d="M22 95 C26 70, 74 70, 78 95 Z" fill="#0B0F1F" />
-              <circle cx="50" cy="46" r="18" fill="#F1D4C6" />
-              <path d="M29 44 C30 22, 70 22, 71 44 C66 34, 58 31, 50 31 C42 31, 34 35, 29 44 Z" fill="#131626" />
-              <path d="M31 38 L26 52 L34 48 Z" fill="#131626" />
-              <path d="M69 38 L74 52 L66 48 Z" fill="#131626" />
-              <circle cx="43" cy="48" r="2.2" fill="#21D9F5" />
-              <circle cx="57" cy="48" r="2.2" fill="#21D9F5" />
-            </svg>
+            <img
+              src="Image/avatar-profile.png"
+              alt="Alex"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <span class="avatar-fallback">A</span>
             <span class="online-dot"></span>
           </button>
 
           <div class="notif-popover" id="notifPopover">
             <div class="notif-item">
-              <strong>Nexus Frontier – Chapter 3</strong>
-              <span>Nuova ricompensa disponibile: +500 XP</span>
+              <strong>Torneo NON FIDARSI</strong>
+              <span>Sei in Top 5! Difendi il tuo punteggio.</span>
             </div>
             <div class="notif-item">
-              <strong>Squad Invite</strong>
-              <span>NeonViper ti ha invitato in lobby</span>
+              <strong>Ruota 24H Pronta</strong>
+              <span>Il tuo giro giornaliero è disponibile.</span>
             </div>
           </div>
         </div>
       </header>
 
-      <!-- RIGA SUPERIORE: BANNER NOW PLAYING + MY COLLECTION -->
+      <!-- RIGA SUPERIORE: BANNER TORNEO + MY COLLECTION -->
       <section class="top-grid">
-        <!-- BANNER PRINCIPALE -->
         <article class="hero-banner" id="heroBanner">
-          <!-- Illustrazione cinematografica sci-fi -->
-          <svg class="hero-bg-art" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#0C0A24" />
-                <stop offset="50%" stop-color="#221048" />
-                <stop offset="100%" stop-color="#090D1C" />
-              </linearGradient>
-              <radialGradient id="moonGlow" cx="56%" cy="28%" r="34%">
-                <stop offset="0%" stop-color="#D02DFF" stop-opacity="0.85" />
-                <stop offset="55%" stop-color="#8428E8" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#090D1C" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="800" height="360" fill="url(#skyGrad)" />
-            <circle cx="450" cy="95" r="140" fill="url(#moonGlow)" />
-            <circle cx="455" cy="95" r="64" fill="#B65CFF" opacity="0.72" />
-            <circle cx="472" cy="84" r="56" fill="#2C1357" opacity="0.38" />
-            <!-- Skyline cyberpunk -->
-            <g fill="#0A0E22" opacity="0.92">
-              <rect x="40" y="160" width="42" height="200" />
-              <rect x="92" y="130" width="55" height="230" />
-              <rect x="160" y="175" width="38" height="185" />
-              <rect x="215" y="120" width="60" height="240" />
-              <rect x="520" y="135" width="52" height="225" />
-              <rect x="585" y="105" width="64" height="255" />
-              <rect x="665" y="150" width="48" height="210" />
-              <rect x="725" y="125" width="55" height="235" />
-            </g>
-            <!-- Luci neon skyline -->
-            <g fill="#21D9F5" opacity="0.55">
-              <rect x="104" y="148" width="6" height="18" />
-              <rect x="232" y="142" width="12" height="4" />
-              <rect x="600" y="130" width="14" height="4" />
-              <rect x="600" y="146" width="14" height="4" />
-              <rect x="680" y="170" width="8" height="22" />
-            </g>
-            <!-- Guerriero futuristico di spalle -->
-            <g transform="translate(360, 128)">
-              <path d="M52 24 C66 24, 74 36, 72 52 L88 68 L96 155 L78 230 L26 230 L8 155 L16 68 L32 52 C30 36, 38 24, 52 24 Z" fill="#0B0E1D" stroke="#A335FF" stroke-width="1.5" />
-              <!-- Zaino tecnologico -->
-              <rect x="31" y="68" width="42" height="58" rx="8" fill="#141C33" stroke="#21D9F5" stroke-width="1.4" />
-              <rect x="44" y="78" width="16" height="6" rx="3" fill="#D02DFF" />
-              <rect x="47" y="92" width="10" height="22" rx="4" fill="#21D9F5" opacity="0.85" />
-            </g>
-          </svg>
+          <img
+            src="Image/non-fidarti.png"
+            alt="Torneo Attivo"
+            class="hero-bg-img"
+            id="heroBgImg"
+            onerror="this.style.display='none'"
+          />
           <div class="hero-vignette"></div>
 
           <div class="hero-left">
-            <span class="now-playing-badge">NOW PLAYING</span>
+            <div class="hero-badges-row">
+              <span class="tourney-badge">TORNEO ATTIVO</span>
+              <span class="tourney-xp-chip" id="tourneyXpBadge">+20,000 XP</span>
+            </div>
 
             <div class="hero-title-block">
               <h1 class="hero-title" id="heroTitle">
-                <span class="line-white">NEXUS</span>
-                <span class="line-purple">FRONTIER</span>
+                <span class="line-white">NON</span>
+                <span class="line-purple">FIDARSI</span>
               </h1>
-              <div class="hero-genre" id="heroGenre">Online Co-op Shooter</div>
-              <p class="hero-desc" id="heroDesc">Unite. Fight. Conquer.<br />The frontier is calling.</p>
+              <div class="hero-genre" id="heroGenre">Avventura Investigativa &amp; Cyber Thriller</div>
+              <p class="hero-desc" id="heroDesc">Scopri i segreti del distretto e resta in Top 5 prima della scadenza del torneo.</p>
             </div>
 
             <div class="hero-cta-row">
-              <button type="button" class="launch-btn" id="launchGameBtn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-                <span>LAUNCH GAME</span>
-              </button>
-              <button type="button" class="bookmark-btn" id="bookmarkBtn" title="Salva gioco">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg>
-              </button>
+              <div class="hero-btns">
+                <button type="button" class="launch-btn" id="launchGameBtn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                  <span>LAUNCH GAME</span>
+                </button>
+                <button type="button" class="bookmark-btn" id="bookmarkBtn" title="Preferito">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg>
+                </button>
+              </div>
+              <div class="tourney-timer-box">
+                <span>MANCA</span>
+                <strong id="tourneyTimer">01:20:45</strong>
+              </div>
             </div>
           </div>
 
@@ -1464,7 +1554,7 @@
           <div class="mission-card">
             <div>
               <div class="mission-kicker">MISSION PROGRESS</div>
-              <div class="mission-chapter" id="missionChapter">CHAPTER 3<br />BREAKTHROUGH</div>
+              <div class="mission-chapter" id="missionChapter">NON FIDARSI<br />TORNEO</div>
             </div>
 
             <div class="mission-ring" id="missionRing" style="--pct: 72;">
@@ -1490,94 +1580,99 @@
           </div>
         </article>
 
-        <!-- MY COLLECTION -->
+        <!-- MY COLLECTION CON PULSANTE PLAY -->
         <aside class="panel">
           <div class="section-head">
             <h2 class="section-title">MY COLLECTION</h2>
-            <button type="button" class="view-all-btn" data-view-all="My Collection">VIEW ALL</button>
+            <button type="button" class="view-all-btn" data-view-all="Arcade / Giochi">VIEW ALL</button>
           </div>
 
           <div class="collection-list" id="collectionList">
-            <div class="collection-card is-selected" data-game="nexus">
+            <div class="collection-card is-selected" data-game="unos">
               <div class="game-thumb">
-                <svg viewBox="0 0 120 72"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B1578"/><stop offset="100%" stop-color="#14234A"/></linearGradient></defs><rect width="120" height="72" fill="url(#g1)"/><circle cx="62" cy="24" r="14" fill="#A335FF" opacity="0.65"/><path d="M46 72 L56 36 L66 36 L76 72 Z" fill="#090D1C"/></svg>
+                <img src="Image/unos.png" alt="UNOS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="thumb-fallback">UNOS</span>
               </div>
               <div class="game-info">
-                <div class="game-title">NEXUS FRONTIER</div>
-                <div class="game-genre">Online Co-op Shooter</div>
+                <div class="game-title">UNOS</div>
+                <div class="game-genre">Card Arcade</div>
                 <div class="game-prog-row">
                   <div class="mini-track"><div class="mini-fill" style="width: 72%; background: linear-gradient(90deg, #5b6cff, #a335ff);"></div></div>
-                  <span class="game-prog-text">Progress: 72%</span>
+                  <span class="game-prog-text">72%</span>
                 </div>
               </div>
-              <button type="button" class="dots-btn" aria-label="Opzioni">⋮</button>
+              <button type="button" class="col-play-btn" data-play="UNOS">▶ PLAY</button>
             </div>
 
-            <div class="collection-card" data-game="shadow">
+            <div class="collection-card" data-game="bomb">
               <div class="game-thumb">
-                <svg viewBox="0 0 120 72"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4A1808"/><stop offset="100%" stop-color="#FF6A00"/></linearGradient></defs><rect width="120" height="72" fill="url(#g2)"/><circle cx="80" cy="24" r="18" fill="#FFB347" opacity="0.5"/><path d="M36 72 L50 28 L64 72 Z" fill="#0B0910"/></svg>
+                <img src="Image/exploding-bomb.png" alt="EXPLODING BOMB" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="thumb-fallback">BOMB</span>
               </div>
               <div class="game-info">
-                <div class="game-title">SHADOW ORIGINS</div>
-                <div class="game-genre">Stealth Action</div>
+                <div class="game-title">EXPLODING BOMB</div>
+                <div class="game-genre">Fast Reflex</div>
                 <div class="game-prog-row">
-                  <div class="mini-track"><div class="mini-fill" style="width: 58%; background: #ff8a2a;"></div></div>
-                  <span class="game-prog-text">Progress: 58%</span>
+                  <div class="mini-track"><div class="mini-fill" style="width: 59%; background: #ff8a2a;"></div></div>
+                  <span class="game-prog-text">59%</span>
                 </div>
               </div>
-              <button type="button" class="dots-btn" aria-label="Opzioni">⋮</button>
+              <button type="button" class="col-play-btn" data-play="EXPLODING BOMB">▶ PLAY</button>
             </div>
 
-            <div class="collection-card" data-game="galaxy">
+            <div class="collection-card" data-game="wordrush">
               <div class="game-thumb">
-                <svg viewBox="0 0 120 72"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#072E3A"/><stop offset="100%" stop-color="#20E69A"/></linearGradient></defs><rect width="120" height="72" fill="url(#g3)"/><polygon points="18,54 78,34 102,48 44,62" fill="#081622" stroke="#21D9F5" stroke-width="2"/></svg>
+                <img src="Image/word-rush.png" alt="WORD RUSH" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="thumb-fallback">WORD</span>
               </div>
               <div class="game-info">
-                <div class="game-title">GALAXY RACERS</div>
-                <div class="game-genre">Arcade Racing</div>
+                <div class="game-title">WORD RUSH</div>
+                <div class="game-genre">Word Challenge</div>
                 <div class="game-prog-row">
-                  <div class="mini-track"><div class="mini-fill" style="width: 91%; background: #20e69a;"></div></div>
-                  <span class="game-prog-text">Progress: 91%</span>
+                  <div class="mini-track"><div class="mini-fill" style="width: 88%; background: #20e69a;"></div></div>
+                  <span class="game-prog-text">88%</span>
                 </div>
               </div>
-              <button type="button" class="dots-btn" aria-label="Opzioni">⋮</button>
+              <button type="button" class="col-play-btn" data-play="WORD RUSH">▶ PLAY</button>
             </div>
 
-            <div class="collection-card" data-game="arcane">
+            <div class="collection-card" data-game="impostore">
               <div class="game-thumb">
-                <svg viewBox="0 0 120 72"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2B0E4E"/><stop offset="100%" stop-color="#D02DFF"/></linearGradient></defs><rect width="120" height="72" fill="url(#g4)"/><polygon points="60,12 74,42 60,64 46,42" fill="#F2F1FA" opacity="0.25" stroke="#E0A3FF" stroke-width="1.5"/></svg>
+                <img src="Image/impostore.png" alt="IMPOSTORE" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="thumb-fallback">IMP</span>
               </div>
               <div class="game-info">
-                <div class="game-title">ARCANE REALM</div>
-                <div class="game-genre">Magic Adventure</div>
+                <div class="game-title">IMPOSTORE</div>
+                <div class="game-genre">Social Party</div>
                 <div class="game-prog-row">
-                  <div class="mini-track"><div class="mini-fill" style="width: 63%; background: #a335ff;"></div></div>
-                  <span class="game-prog-text">Progress: 63%</span>
+                  <div class="mini-track"><div class="mini-fill" style="width: 80%; background: #a335ff;"></div></div>
+                  <span class="game-prog-text">80%</span>
                 </div>
               </div>
-              <button type="button" class="dots-btn" aria-label="Opzioni">⋮</button>
+              <button type="button" class="col-play-btn" data-play="IMPOSTORE">▶ PLAY</button>
             </div>
           </div>
         </aside>
       </section>
 
-      <!-- RIGA INFERIORE: SINISTRA (RECENT ACTIVITIES + DOWNLOADING) / DESTRA (PLAYER PROFILE + RECENT ACHIEVEMENTS) -->
+      <!-- RIGA INFERIORE -->
       <section class="bottom-grid">
-        <!-- COLONNA SINISTRA -->
+        <!-- COLONNA SINISTRA: QUESTS + SFIDE & RUOTA 24H -->
         <div class="col-stack">
           <div class="panel">
             <div class="section-head">
               <h2 class="section-title">RECENT ACTIVITIES</h2>
-              <button type="button" class="view-all-btn" data-view-all="Recent Activities">VIEW ALL</button>
+              <button type="button" class="view-all-btn" data-view-all="Sfide">VIEW ALL</button>
             </div>
 
             <div class="activities-grid" id="activitiesGrid">
               <article class="activity-card" style="--act-color:#21d9f5; --act-glow:rgba(33,217,245,0.22); --act-border:rgba(33,217,245,0.34);">
                 <div class="activity-icon-wrap">
-                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                  <img src="Image/code-breaker.png" alt="Code Breaker" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="act-fallback">◎</span>
                 </div>
-                <div class="activity-title">HEADSHOT CHAMPION</div>
-                <div class="activity-desc">Get 50 headshots</div>
+                <div class="activity-title">CODE BREAKER</div>
+                <div class="activity-desc">Crack 50 codes</div>
                 <div class="activity-ratio">42 / 50</div>
                 <div class="activity-track"><div class="activity-fill" style="width: 84%;"></div></div>
                 <div class="activity-time">2h ago</div>
@@ -1585,10 +1680,11 @@
 
               <article class="activity-card" style="--act-color:#ff8a2a; --act-glow:rgba(255,138,42,0.22); --act-border:rgba(255,138,42,0.34);">
                 <div class="activity-icon-wrap">
-                  <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><polygon points="12,8 13.4,11 16.6,11.4 14.2,13.6 14.9,16.8 12,15.2 9.1,16.8 9.8,13.6 7.4,11.4 10.6,11"/></svg>
+                  <img src="Image/free-the-key.png" alt="Free The Key" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="act-fallback">★</span>
                 </div>
-                <div class="activity-title">LOOT HUNTER</div>
-                <div class="activity-desc">Open 20 crates</div>
+                <div class="activity-title">FREE THE KEY</div>
+                <div class="activity-desc">Unlock 20 vaults</div>
                 <div class="activity-ratio">13 / 20</div>
                 <div class="activity-track"><div class="activity-fill" style="width: 65%;"></div></div>
                 <div class="activity-time">5h ago</div>
@@ -1596,10 +1692,11 @@
 
               <article class="activity-card" style="--act-color:#20e69a; --act-glow:rgba(32,230,154,0.22); --act-border:rgba(32,230,154,0.34);">
                 <div class="activity-icon-wrap">
-                  <svg viewBox="0 0 24 24"><path d="M7 11l3-3a3 3 0 0 1 4 0l3 3"/><path d="M3 13l4-4 5 5 5-5 4 4"/><path d="M8 15l4 4 4-4"/></svg>
+                  <img src="Image/tris-battle.png" alt="Tris Battle" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="act-fallback">✦</span>
                 </div>
-                <div class="activity-title">TEAM PLAYER</div>
-                <div class="activity-desc">Play 5 matches in a squad</div>
+                <div class="activity-title">TRIS BATTLE</div>
+                <div class="activity-desc">Win 5 squad matches</div>
                 <div class="activity-ratio">3 / 5</div>
                 <div class="activity-track"><div class="activity-fill" style="width: 60%;"></div></div>
                 <div class="activity-time">Yesterday</div>
@@ -1607,10 +1704,11 @@
 
               <article class="activity-card" style="--act-color:#a335ff; --act-glow:rgba(163,53,255,0.24); --act-border:rgba(163,53,255,0.38);">
                 <div class="activity-icon-wrap">
-                  <svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4.2-3.2 7.2-8 8.5-4.8-1.3-8-4.3-8-8.5V7l8-4z"/><polygon points="12,7.5 13.3,10.5 16.5,10.8 14,13 14.8,16.2 12,14.5 9.2,16.2 10,13 7.5,10.8 10.7,10.5"/></svg>
+                  <img src="Image/neural-glitch.png" alt="Neural Glitch" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="act-fallback">◆</span>
                 </div>
-                <div class="activity-title">DAILY WARRIOR</div>
-                <div class="activity-desc">Complete 3 daily challenges</div>
+                <div class="activity-title">NEURAL GLITCH</div>
+                <div class="activity-desc">Clear 3 daily runs</div>
                 <div class="activity-ratio">2 / 3</div>
                 <div class="activity-track"><div class="activity-fill" style="width: 66%;"></div></div>
                 <div class="activity-time">Yesterday</div>
@@ -1618,47 +1716,44 @@
             </div>
           </div>
 
-          <!-- DOWNLOADING -->
+          <!-- SFIDE & RUOTA 24H AL POSTO DI DOWNLOADING -->
           <div class="panel">
             <div class="section-head">
-              <h2 class="section-title">DOWNLOADING</h2>
+              <h2 class="section-title">SFIDE &amp; RUOTA 24H</h2>
+              <button type="button" class="view-all-btn" data-view-all="Quick Challenges">2 / 5 COMPLETATE</button>
             </div>
 
-            <div class="downloading-box">
-              <div class="dl-thumb">
-                <svg viewBox="0 0 140 84"><defs><linearGradient id="dlG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07193B"/><stop offset="100%" stop-color="#1E6FD9"/></linearGradient></defs><rect width="140" height="84" fill="url(#dlG)"/><circle cx="100" cy="26" r="18" fill="#21D9F5" opacity="0.35"/><path d="M44 84 L58 32 L78 32 L92 84 Z" fill="#080D1C"/></svg>
+            <div class="wheel-box">
+              <div class="wheel-thumb">
+                <img src="Image/fanta-classe.png" alt="Ruota 24H" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="thumb-fallback">🎡</span>
               </div>
-              <div class="dl-info">
-                <div class="dl-title">VOID RUNNERS</div>
-                <div class="dl-genre">Battle Royale</div>
-                <div class="dl-track"><div class="dl-fill" id="dlFill"></div></div>
-                <div class="dl-stats">
-                  <span id="dlSize">24.6 GB / 56.8 GB</span>
-                  <span id="dlSpeed">18.7 MB/s</span>
+              <div class="wheel-info">
+                <div class="wheel-title">RUOTA GIORNALIERA &amp; QUICK CHALLENGES</div>
+                <div class="wheel-sub" id="homeWheelStatus">Spin disponibile · Bonus XP attivo</div>
+                <div class="wheel-track"><div class="wheel-fill" style="width: 40%;"></div></div>
+                <div class="wheel-stats">
+                  <span>Progresso sfide: 2/5</span>
+                  <span>Reset in 14h 22m</span>
                 </div>
               </div>
-              <div class="dl-control">
-                <button type="button" class="pause-btn" id="pauseDlBtn" title="Pausa / Riprendi">❚❚</button>
-                <span class="dl-pct" id="dlPct">43%</span>
-              </div>
+              <button type="button" class="wheel-action-btn" id="homeOpenWheelBtn">APRI</button>
             </div>
           </div>
         </div>
 
-        <!-- COLONNA DESTRA -->
+        <!-- COLONNA DESTRA: PLAYER PROFILE + RECENT ACHIEVEMENTS -->
         <div class="col-stack">
-          <!-- PLAYER PROFILE -->
           <div class="panel profile-panel">
             <div class="section-head">
               <h2 class="section-title">PLAYER PROFILE</h2>
               <select class="period-select" id="periodSelect" aria-label="Periodo">
                 <option value="week" selected>This Week ▾</option>
-                <option value="month">This Month ▾</option>
-                <option value="all">All Time ▾</option>
+                <option value="lastweek">Scorsa Week ▾</option>
+                <option value="all">Sempre ▾</option>
               </select>
             </div>
 
-            <!-- DECORAZIONE ONDE LUMINOSE DI ENERGIA -->
             <svg class="energy-waves" viewBox="0 0 500 120" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="w1" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -1680,22 +1775,20 @@
 
             <div class="profile-main">
               <div class="profile-avatar-ring">
-                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="50" cy="50" r="50" fill="#2A1259" />
-                  <path d="M22 95 C26 70, 74 70, 78 95 Z" fill="#0B0F1F" />
-                  <circle cx="50" cy="46" r="18" fill="#F1D4C6" />
-                  <path d="M29 44 C30 22, 70 22, 71 44 C66 34, 58 31, 50 31 C42 31, 34 35, 29 44 Z" fill="#131626" />
-                  <circle cx="43" cy="48" r="2.2" fill="#21D9F5" />
-                  <circle cx="57" cy="48" r="2.2" fill="#21D9F5" />
-                </svg>
+                <img
+                  src="Image/avatar-profile.png"
+                  alt="Alex"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <span class="avatar-fallback">A</span>
               </div>
 
               <div class="profile-details">
                 <div class="profile-name-row">
-                  <span class="profile-name">Alex</span>
+                  <span class="profile-name" id="cardUsername">Alex</span>
                   <span class="verify-badge" title="Verified Legend">✓</span>
                 </div>
-                <div class="profile-rank">Legend</div>
+                <div class="profile-rank" id="cardRank">Legend</div>
 
                 <div class="profile-stats-grid">
                   <div class="stat-box"><strong id="stTime">128h 45m</strong><span>Play Time</span></div>
@@ -1708,14 +1801,15 @@
 
             <div class="top-played-bar">
               <div class="top-played-thumb">
-                <svg viewBox="0 0 80 54"><rect width="80" height="54" fill="#2B125E"/><circle cx="42" cy="20" r="12" fill="#D02DFF" opacity="0.55"/></svg>
+                <img src="Image/non-fidarti.png" alt="NON FIDARSI" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="thumb-fallback">NF</span>
               </div>
               <div class="top-played-meta">
                 <small>TOP PLAYED</small>
-                <strong>NEXUS FRONTIER</strong>
+                <strong id="cardTopGame">NON FIDARSI</strong>
               </div>
               <span class="top-played-time">36h 15m</span>
-              <button type="button" class="play-circle-btn" id="topPlayedBtn" title="Avvia Nexus Frontier">▶</button>
+              <button type="button" class="play-circle-btn" id="topPlayedBtn" title="Avvia NON FIDARSI">▶</button>
             </div>
           </div>
 
@@ -1723,47 +1817,52 @@
           <div class="panel">
             <div class="section-head">
               <h2 class="section-title">RECENT ACHIEVEMENTS</h2>
-              <button type="button" class="view-all-btn" data-view-all="Recent Achievements">VIEW ALL</button>
+              <button type="button" class="view-all-btn" data-view-all="Profilo">VIEW ALL</button>
             </div>
 
-            <div class="achievements-grid">
+            <div class="achievements-grid" id="homeAchRow">
               <div class="ach-card" style="--ach-color:#21d9f5; --ach-glow:rgba(33,217,245,0.22); --ach-border:rgba(33,217,245,0.34);">
                 <div class="ach-icon">
-                  <svg viewBox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg>
+                  <img src="Image/blackjack.png" alt="Blackjack" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="ach-fallback">⚡</span>
                 </div>
-                <div class="ach-name">RAPID STRIKE</div>
+                <div class="ach-name">BLACKJACK</div>
                 <div class="ach-xp">25 XP</div>
               </div>
 
               <div class="ach-card" style="--ach-color:#f5b82e; --ach-glow:rgba(245,184,46,0.22); --ach-border:rgba(245,184,46,0.34);">
                 <div class="ach-icon">
-                  <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+                  <img src="Image/royal-chess.png" alt="Royal Chess" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="ach-fallback">🛡</span>
                 </div>
-                <div class="ach-name">SURVIVOR</div>
+                <div class="ach-name">ROYAL CHESS</div>
                 <div class="ach-xp">50 XP</div>
               </div>
 
               <div class="ach-card" style="--ach-color:#20e69a; --ach-glow:rgba(32,230,154,0.22); --ach-border:rgba(32,230,154,0.34);">
                 <div class="ach-icon">
-                  <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 13h18M10 13v3h4v-3"/></svg>
+                  <img src="Image/snake.png" alt="Snake" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="ach-fallback">💎</span>
                 </div>
-                <div class="ach-name">TREASURE SEEKER</div>
+                <div class="ach-name">SNAKE</div>
                 <div class="ach-xp">30 XP</div>
               </div>
 
               <div class="ach-card" style="--ach-color:#a335ff; --ach-glow:rgba(163,53,255,0.24); --ach-border:rgba(163,53,255,0.38);">
                 <div class="ach-icon">
-                  <svg viewBox="0 0 24 24"><path d="M7 4h2v3h2V4h2v3h2V4h2v5l-2 2v7h2v2H7v-2h2v-7L7 9V4z"/></svg>
+                  <img src="Image/sudoku.png" alt="Sudoku" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="ach-fallback">👑</span>
                 </div>
-                <div class="ach-name">MASTER TACTICIAN</div>
+                <div class="ach-name">SUDOKU</div>
                 <div class="ach-xp">40 XP</div>
               </div>
 
               <div class="ach-card" style="--ach-color:#ff3b5c; --ach-glow:rgba(255,59,92,0.22); --ach-border:rgba(255,59,92,0.34);">
                 <div class="ach-icon">
-                  <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7c0 2.6 1.4 4.8 3.5 6v3h7v-3C17.6 14.8 19 12.6 19 10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.2"/><circle cx="14.5" cy="10.5" r="1.2"/></svg>
+                  <img src="Image/tetra-block.png" alt="Tetra Block" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <span class="ach-fallback">🔥</span>
                 </div>
-                <div class="ach-name">UNSTOPPABLE</div>
+                <div class="ach-name">TETRA BLOCK</div>
                 <div class="ach-xp">60 XP</div>
               </div>
             </div>
@@ -1777,51 +1876,55 @@
 
   <script>
     const gamesData = {
-      nexus: {
-        line1: "NEXUS",
-        line2: "FRONTIER",
-        genre: "Online Co-op Shooter",
-        desc: "Unite. Fight. Conquer.<br />The frontier is calling.",
-        chapter: "CHAPTER 3<br />BREAKTHROUGH",
+      unos: {
+        line1: "UNOS",
+        line2: "ARCADE",
+        genre: "Card Arcade",
+        desc: "Sfida i tuoi amici con carte speciali e combo fulminee.",
+        chapter: "UNOS<br />RANKED",
         pct: 72,
-        time: "36h 15m",
-        last: "Today"
+        time: "18h 20m",
+        last: "Today",
+        img: "Image/unos.png"
       },
-      shadow: {
-        line1: "SHADOW",
-        line2: "ORIGINS",
-        genre: "Stealth Action",
-        desc: "Strike from the dark.<br />Leave no trace behind.",
-        chapter: "ACT II<br />CRIMSON ASH",
-        pct: 58,
-        time: "24h 10m",
-        last: "Yesterday"
+      bomb: {
+        line1: "EXPLODING",
+        line2: "BOMB",
+        genre: "Fast Reflex",
+        desc: "Disinnesca la bomba prima dello scadere del tempo.",
+        chapter: "BOMB<br />BLITZ",
+        pct: 59,
+        time: "11h 40m",
+        last: "Yesterday",
+        img: "Image/exploding-bomb.png"
       },
-      galaxy: {
-        line1: "GALAXY",
-        line2: "RACERS",
-        genre: "Arcade Racing",
-        desc: "Hyper-speed circuits.<br />Rule the neon starway.",
-        chapter: "CUP 9<br />HYPER DRIFT",
-        pct: 91,
-        time: "41h 05m",
-        last: "2d ago"
+      wordrush: {
+        line1: "WORD",
+        line2: "RUSH",
+        genre: "Word Challenge",
+        desc: "Trova più parole possibili prima che il timer si azzeri.",
+        chapter: "WORD RUSH<br />PRO",
+        pct: 88,
+        time: "24h 05m",
+        last: "Today",
+        img: "Image/word-rush.png"
       },
-      arcane: {
-        line1: "ARCANE",
-        line2: "REALM",
-        genre: "Magic Adventure",
-        desc: "Master ancient runes.<br />Awaken the astral core.",
-        chapter: "REALM IV<br />ASTRAL GATE",
-        pct: 63,
-        time: "19h 40m",
-        last: "3d ago"
+      impostore: {
+        line1: "IMPOSTORE",
+        line2: "LIVE",
+        genre: "Social Party",
+        desc: "Scopri chi mente nel gruppo prima che sia troppo tardi.",
+        chapter: "PARTY<br />SEASON",
+        pct: 80,
+        time: "29h 10m",
+        last: "2d ago",
+        img: "Image/impostore.png"
       }
     };
 
     const periodStats = {
       week: { time: "128h 45m", games: "47", ach: "320", score: "4.2K" },
-      month: { time: "412h 20m", games: "54", ach: "348", score: "16.8K" },
+      lastweek: { time: "96h 10m", games: "39", ach: "285", score: "3.4K" },
       all: { time: "1,480h", games: "89", ach: "612", score: "64.5K" }
     };
 
@@ -1834,6 +1937,18 @@
       toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
     }
 
+    // Countdown torneo attivo
+    let remainingSeconds = 1 * 3600 + 20 * 60 + 45;
+    const timerEl = document.getElementById("tourneyTimer");
+    setInterval(() => {
+      if (remainingSeconds <= 0) return;
+      remainingSeconds--;
+      const h = String(Math.floor(remainingSeconds / 3600)).padStart(2, "0");
+      const m = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, "0");
+      const s = String(remainingSeconds % 60).padStart(2, "0");
+      timerEl.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
     // Sidebar navigation
     document.querySelectorAll("#sidebarNav .nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1843,7 +1958,7 @@
       });
     });
 
-    // Game collection selection -> updates Now Playing & Mission Progress
+    // Selezione card in My Collection
     document.querySelectorAll(".collection-card").forEach((card) => {
       card.addEventListener("click", () => {
         document.querySelectorAll(".collection-card").forEach((c) => c.classList.remove("is-selected"));
@@ -1852,12 +1967,23 @@
         if (!g) return;
         document.getElementById("heroTitle").innerHTML = `<span class="line-white">${g.line1}</span><span class="line-purple">${g.line2}</span>`;
         document.getElementById("heroGenre").textContent = g.genre;
-        document.getElementById("heroDesc").innerHTML = g.desc;
+        document.getElementById("heroDesc").textContent = g.desc;
         document.getElementById("missionChapter").innerHTML = g.chapter;
         document.getElementById("missionRing").style.setProperty("--pct", g.pct);
         document.getElementById("missionPct").textContent = g.pct + "%";
         document.getElementById("missionTime").textContent = g.time;
         document.getElementById("missionLast").textContent = g.last;
+        const bgImg = document.getElementById("heroBgImg");
+        bgImg.style.display = "block";
+        bgImg.src = g.img;
+      });
+    });
+
+    // Pulsanti PLAY in My Collection
+    document.querySelectorAll(".col-play-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showToast("Avvio gioco: " + btn.dataset.play);
       });
     });
 
@@ -1870,10 +1996,10 @@
     document.getElementById("bookmarkBtn").addEventListener("click", (e) => {
       const btn = e.currentTarget;
       btn.classList.toggle("is-saved");
-      showToast(btn.classList.contains("is-saved") ? "Gioco salvato nei preferiti" : "Rimosso dai preferiti");
+      showToast(btn.classList.contains("is-saved") ? "Salvato nei preferiti" : "Rimosso dai preferiti");
     });
 
-    // Period filter
+    // Filtro periodo profilo
     document.getElementById("periodSelect").addEventListener("change", (e) => {
       const data = periodStats[e.target.value];
       document.getElementById("stTime").textContent = data.time;
@@ -1882,35 +2008,15 @@
       document.getElementById("stScore").textContent = data.score;
     });
 
-    // Download pause/resume + live simulation
-    let isDownloading = true;
-    let dlPercent = 43;
-    const pauseBtn = document.getElementById("pauseDlBtn");
-    pauseBtn.addEventListener("click", () => {
-      isDownloading = !isDownloading;
-      pauseBtn.textContent = isDownloading ? "❚❚" : "▶";
-      document.getElementById("dlSpeed").textContent = isDownloading ? "18.7 MB/s" : "Paused";
-      showToast(isDownloading ? "Download ripreso" : "Download in pausa");
-    });
-
-    setInterval(() => {
-      if (!isDownloading || dlPercent >= 100) return;
-      dlPercent = Math.min(100, +(dlPercent + 0.2).toFixed(1));
-      const gb = ((dlPercent / 100) * 56.8).toFixed(1);
-      document.getElementById("dlFill").style.width = dlPercent + "%";
-      document.getElementById("dlPct").textContent = Math.floor(dlPercent) + "%";
-      document.getElementById("dlSize").textContent = `${gb} GB / 56.8 GB`;
-    }, 2500);
-
-    // Search filter
+    // Ricerca rapida
     document.getElementById("searchInput").addEventListener("input", (e) => {
       const q = e.target.value.toLowerCase().trim();
-      document.querySelectorAll(".collection-card, .activity-card").forEach((el) => {
+      document.querySelectorAll(".collection-card, .activity-card, .ach-card").forEach((el) => {
         el.style.opacity = !q || el.textContent.toLowerCase().includes(q) ? "1" : "0.28";
       });
     });
 
-    // Notifications popover
+    // Notifiche & pulsanti rapidi
     const notifPopover = document.getElementById("notifPopover");
     document.getElementById("notifBtn").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1918,13 +2024,13 @@
     });
     document.addEventListener("click", () => notifPopover.classList.remove("is-open"));
 
-    // View All & Quick buttons
-    document.querySelectorAll("[data-view-all]").forEach((btn) => {
-      btn.addEventListener("click", () => showToast("Elenco completo: " + btn.dataset.viewAll));
-    });
-    document.getElementById("topPlayedBtn").addEventListener("click", () => showToast("Avvio rapido: NEXUS FRONTIER"));
+    document.getElementById("homeOpenWheelBtn").addEventListener("click", () => showToast("Apertura Sfide & Ruota 24H"));
+    document.getElementById("topPlayedBtn").addEventListener("click", () => showToast("Avvio rapido: NON FIDARSI"));
     document.getElementById("headerAvatarBtn").addEventListener("click", () => showToast("Profilo utente: Alex (Legend)"));
-    document.getElementById("gamepadBtn").addEventListener("click", () => showToast("Apertura Playground"));
+    document.getElementById("gamepadBtn").addEventListener("click", () => showToast("Apertura Arcade / Giochi"));
+    document.querySelectorAll("[data-view-all]").forEach((btn) => {
+      btn.addEventListener("click", () => showToast("Sezione: " + btn.dataset.viewAll));
+    });
   </script>
 </body>
 </html>

@@ -74,11 +74,12 @@
 
     html, body {
       width: 100%;
-      min-height: 100vh;
+      height: 100%;
+      min-height: 100%;
       background-color: var(--bg-deep);
       color: var(--text-main);
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -88,7 +89,9 @@
     .dashboard-shell {
       display: flex;
       width: 100%;
-      min-height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
       background:
         radial-gradient(circle at 18% 12%, rgba(132, 40, 232, 0.16), transparent 38%),
         radial-gradient(circle at 82% 18%, rgba(208, 45, 255, 0.12), transparent 40%),
@@ -108,7 +111,7 @@
       justify-content: space-between;
       position: sticky;
       top: 0;
-      height: 100vh;
+      height: 100dvh;
       z-index: 35;
     }
 
@@ -231,11 +234,13 @@
     .main-area {
       flex: 1;
       min-width: 0;
-      min-height: 100vh;
+      height: 100dvh;
+      min-height: 0;
       padding: 16px 22px 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+      overflow: hidden;
     }
 
     .topbar {
@@ -344,8 +349,22 @@
       flex-direction: column;
       gap: 14px;
       min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
     }
     .view-container.is-active { display: flex; }
+
+    #view-dashboard {
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: 24px;
+      scrollbar-gutter: stable;
+    }
+    #view-dashboard .top-grid,
+    #view-dashboard .bottom-grid { min-height: max-content; }
+    #view-dashboard .bottom-grid { padding-bottom: 12px; }
 
     /* Dashboard Grids */
     .top-grid {
@@ -381,7 +400,7 @@
     }
     .view-all-btn:hover, .view-all-btn.is-active { color: var(--cyan); text-decoration: underline; }
 
-    /* Hero Banner (Non-modifiable tournament) */
+    /* Hero Banner */
     .hero-banner {
       position: relative; border-radius: 14px; border: 1px solid rgba(163, 53, 255, 0.52);
       overflow: hidden; min-height: 292px; padding: 20px 22px;
@@ -389,7 +408,7 @@
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.58), 0 0 26px rgba(132, 40, 232, 0.22);
       background: linear-gradient(135deg, #160d35 0%, #090d1c 100%);
     }
-    .hero-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; display: block; }
+    .hero-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; z-index: 0; display: block; }
     .hero-vignette {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
@@ -478,7 +497,7 @@
       background: linear-gradient(135deg, rgba(132, 40, 232, 0.4), rgba(17, 24, 43, 0.95));
       display: grid; place-items: center;
     }
-    .game-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .game-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
     .thumb-fallback { display: none; font-size: 0.64rem; font-weight: 800; color: #d8b4fe; }
     .game-info { flex: 1; min-width: 0; }
     .game-title { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -630,7 +649,6 @@
     .ms-btn.is-danger { background: linear-gradient(90deg, #b8143c, #ff3b5c); }
     .ms-btn.is-green { background: linear-gradient(90deg, #10b981, #20e69a); color: #050610; }
 
-    /* Screenshot 1 inspired login button */
     .login-gradient-btn {
       width: 100%;
       padding: 12px 16px;
@@ -644,31 +662,35 @@
       box-shadow: 0 6px 22px rgba(168, 40, 255, 0.35);
     }
 
-    /* Screenshot 2 inspired Leaderboard: stacked large buttons (Per Gioco below Generale) + purple Champion card */
-    .lb-stacked-modes {
+    /* Side-by-side Leaderboard */
+    .lb-side-by-side-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .lb-col-panel {
+      background: linear-gradient(180deg, rgba(13, 19, 40, 0.96) 0%, rgba(9, 13, 28, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 12px;
-      margin-bottom: 12px;
+      min-width: 0;
     }
-    .lb-big-btn {
-      width: 100%;
-      padding: 15px 18px;
-      border-radius: 11px;
-      border: 1.5px solid rgba(146, 150, 170, 0.28);
-      background: var(--bg-inner);
-      color: var(--text-main);
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.18s ease;
+    .lb-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(163, 53, 255, 0.24);
     }
-    .lb-big-btn.is-active {
-      border-color: var(--cyan);
-      background: rgba(33, 217, 245, 0.14);
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(33, 217, 245, 0.28);
+    .lb-col-header h3 {
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
     }
 
     .champion-spotlight-box {
@@ -698,7 +720,61 @@
       margin-top: 2px;
     }
 
-    /* Screenshot 3 inspired Profile Modal layout */
+    /* Shop Enhanced Layout */
+    .shop-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .shop-kpi-box {
+      background: var(--bg-inner);
+      border: 1px solid rgba(163, 53, 255, 0.24);
+      border-radius: 11px;
+      padding: 11px 13px;
+    }
+    .shop-kpi-box span {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .shop-kpi-box strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--cyan);
+      margin-top: 3px;
+    }
+    .shop-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 10px;
+    }
+    .shop-feature-card {
+      background: var(--bg-inner);
+      border: 1px solid rgba(163, 53, 255, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .shop-badge-pill {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(33, 217, 245, 0.14);
+      border: 1px solid rgba(33, 217, 245, 0.4);
+      color: var(--cyan);
+      width: fit-content;
+    }
+
+    /* Profile Modal layout */
     .old-profile-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -780,7 +856,7 @@
       flex-wrap: wrap;
     }
     .ms-item-row h4 { font-size: 0.85rem; font-weight: 800; color: #fff; margin-bottom: 2px; }
-    .ms-item-row p { font-size: 0.72rem; color: var(--text-muted); }
+    .ms-item-row p { font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
 
     .ms-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .ms-tab {
@@ -793,56 +869,128 @@
     .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
     .catalog-card {
       background: var(--bg-inner); border: 1px solid rgba(163, 53, 255, 0.24);
-      border-radius: 11px; overflow: hidden; display: flex; flex-direction: column;
+      border-radius: 11px; overflow: hidden; display: flex; flex-direction: column; text-align: center;
     }
     .catalog-card.is-tourney { border-color: var(--cyan); box-shadow: 0 0 14px rgba(33, 217, 245, 0.25); }
     .catalog-media { height: 112px; background: #070b18; overflow: hidden; position: relative; display: grid; place-items: center; }
-    .catalog-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .catalog-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
     .catalog-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .catalog-body h4 { font-size: 0.82rem; font-weight: 800; }
     .catalog-body p { font-size: 0.68rem; color: var(--text-muted); line-height: 1.3; flex: 1; }
-    .catalog-stars { display: flex; gap: 3px; cursor: pointer; }
+    .catalog-stars { display: flex; gap: 3px; cursor: pointer; justify-content: center; }
     .catalog-star { font-size: 0.9rem; color: rgba(255, 255, 255, 0.2); }
     .catalog-star.active { color: var(--amber); }
 
-    /* Profile Full-Screen Specifics */
-    .profile-hero-banner {
+    /* Profile Full-Screen Redesign */
+    #view-profile { padding: 18px; }
+    #view-profile .profile-hero-banner {
+      background: linear-gradient(115deg, rgba(132,40,232,.28), rgba(17,24,43,.96) 58%, rgba(33,217,245,.12));
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,.24), 0 0 20px rgba(163,53,255,.10);
       display: flex; align-items: center; justify-content: space-between;
-      gap: 18px; flex-wrap: wrap; padding: 18px 20px;
+      gap: 22px; padding: 24px; min-height: 152px; flex-wrap: wrap;
     }
-    .profile-hero-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .profile-hero-left { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
     .profile-big-avatar {
-      width: 92px; height: 92px; border-radius: 50%; padding: 3px;
+      width: 104px; height: 104px; flex: 0 0 104px; border-radius: 50%; padding: 3px;
       background: linear-gradient(135deg, var(--purple-electric), var(--magenta), var(--cyan));
       box-shadow: 0 0 26px rgba(163, 53, 255, 0.65);
-      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+      display: grid; place-items: center; overflow: hidden;
     }
     .profile-big-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
     .profile-big-emoji { font-size: 2.5rem; line-height: 1; }
 
-    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+    .profile-guest-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .profile-guest-card {
+      background: var(--bg-inner);
+      border: 1px solid rgba(163, 53, 255, 0.28);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #view-profile > .panel:nth-of-type(2) { padding: 18px 20px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
     .kpi-card {
-      background: var(--bg-inner); border: 1px solid rgba(163, 53, 255, 0.24);
-      border-radius: 11px; padding: 12px 14px;
+      background: linear-gradient(145deg, rgba(132,40,232,.18), rgba(17,24,43,.94));
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px; padding: 14px; min-height: 92px;
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
     }
     .kpi-card span { display: block; font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .kpi-card strong { display: block; font-size: 1.15rem; font-weight: 900; color: #fff; margin-top: 4px; }
+    .kpi-card strong { display: block; font-size: 1.3rem; font-weight: 900; color: var(--cyan); }
 
-    .charts-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .charts-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .charts-stack .panel { min-width: 0; padding: 16px; }
+    .charts-stack .panel:last-child { grid-column: 1 / -1; }
     .chart-canvas-wrap {
-      width: 100%; min-height: 215px; background: rgba(7, 10, 22, 0.85);
-      border: 1px solid rgba(163, 53, 255, 0.18); border-radius: 10px;
-      padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; height: 215px; min-height: 195px; background: rgba(7, 10, 22, 0.9);
+      border: 1px solid rgba(163, 53, 255, 0.22); border-radius: 12px;
+      padding: 10px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative;
     }
-    .chart-canvas-wrap canvas { width: 100%; height: 200px; display: block; }
+    .chart-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
 
-    .avatar-presets-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; justify-content: center; }
+    .profile-customize-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .avatar-presets-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; justify-content: flex-start; }
     .avatar-preset-btn {
       width: 44px; height: 44px; border-radius: 10px;
       border: 1px solid rgba(163, 53, 255, 0.3); background: var(--bg-inner);
       color: #fff; font-size: 1.15rem; cursor: pointer; display: grid; place-items: center;
     }
     .avatar-preset-btn.is-selected { border: 2px solid var(--cyan); box-shadow: 0 0 12px rgba(33, 217, 245, 0.35); }
+
+    /* Privacy & Settings Sections */
+    #view-privacy, #view-settings { padding: 18px; }
+    #view-settings > .panel {
+      padding: 22px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(132,40,232,.10), rgba(9,13,28,.96));
+    }
+    .settings-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .privacy-article-card {
+      background: var(--bg-inner);
+      border: 1px solid rgba(163, 53, 255, 0.24);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .privacy-article-card h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+    .privacy-article-card p, .privacy-article-card li {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .privacy-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
     /* Chat & Bug Support */
     .chat-box { display: flex; flex-direction: column; gap: 10px; width: 100%; }
@@ -854,6 +1002,25 @@
     .chat-msg { padding: 9px 12px; border-radius: 10px; font-size: 0.8rem; max-width: 85%; line-height: 1.4; }
     .chat-msg.bot { background: rgba(33, 217, 245, 0.12); border: 1px solid rgba(33, 217, 245, 0.3); align-self: flex-start; }
     .chat-msg.user { background: rgba(163, 53, 255, 0.28); border: 1px solid rgba(163, 53, 255, 0.45); align-self: flex-end; }
+
+    #view-support { display: none !important; }
+    #view-support.bot-window-open {
+      display: block !important; position: fixed; z-index: 1600;
+      right: 22px; bottom: 88px; width: min(390px, calc(100vw - 28px));
+      height: min(570px, calc(100dvh - 120px)); padding: 0; overflow: hidden; background: transparent;
+    }
+    #view-support.bot-window-open > .panel {
+      height: 100%; display: flex; flex-direction: column; padding: 14px;
+      border: 1px solid var(--cyan); border-radius: 18px;
+      background: linear-gradient(160deg, #11182b, #070a17);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.7), 0 0 25px rgba(33, 217, 245, 0.18);
+    }
+    #view-support .page-header-bar { display: flex; justify-content: space-between; align-items: center; }
+    #view-support .chat-box { min-height: 0; flex: 1; }
+    #view-support .chat-log { min-height: 120px; flex: 1; height: auto; overflow-y: auto; }
+    #view-support .ms-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    #view-support .ms-tab { padding: 7px 9px; font-size: .68rem; }
+    #view-support .chat-box > #fullChatInputGroup { margin-top: auto; }
 
     /* Theme Preview Box */
     .theme-preview-box {
@@ -936,6 +1103,32 @@
     .launch-bar { width: 100%; height: 6px; background: #171e36; border-radius: 99px; overflow: hidden; margin-top: 14px; }
     .launch-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--purple), var(--cyan)); transition: width 0.6s ease; }
 
+    .chat-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      z-index: 150;
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(33,217,245,.82);
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(145deg, var(--purple), #25104a);
+      box-shadow: 0 0 24px rgba(33,217,245,.25), 0 8px 25px rgba(0,0,0,.55);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .chat-fab svg {
+      width: 25px;
+      height: 25px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+    .chat-fab:hover { transform: translateY(-3px); filter: brightness(1.15); }
+
     .toast {
       position: fixed; bottom: 18px; right: 22px; background: #10162d;
       border: 1px solid var(--purple-electric); color: #fff;
@@ -946,25 +1139,50 @@
     }
     .toast.is-visible { opacity: 1; transform: translateY(0); }
 
+    @media (max-width: 1100px) {
+      .main-area { padding: 12px 14px 14px; gap: 10px; }
+      .top-grid, .bottom-grid { gap: 10px; }
+      .lb-side-by-side-grid, .profile-guest-box, .profile-customize-grid, .settings-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .shop-kpi-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 1024px) {
       .top-grid, .bottom-grid { grid-template-columns: 1fr; }
       .search-bar { max-width: 100%; width: 210px; }
       .chat-log { height: 220px; }
+      #view-profile .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+
     @media (max-width: 720px) {
-      .sidebar { width: 68px; flex: 0 0 68px; padding: 12px 7px; }
+      html, body { height: 100%; overflow: hidden; }
+      .dashboard-shell { height: 100dvh; min-height: 0; }
+      .sidebar { width: 68px; flex: 0 0 68px; padding: 12px 7px; height: 100dvh; }
       .nav-btn span:not(.nav-badge-dot) { display: none; }
       .level-meta { display: none; }
       .brand-emblem { height: 62px; }
+      .main-area { height: 100dvh; padding: 8px; gap: 8px; }
+      .topbar { min-height: 52px; gap: 8px; }
+      .welcome-kicker, .search-bar { display: none; }
+      .welcome-name { font-size: 1.05rem; }
+      .header-actions { gap: 6px; }
       .activities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .achievements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .old-footer-actions { grid-template-columns: 1fr; }
+      .charts-stack { grid-template-columns: 1fr; }
+      .charts-stack .panel:last-child { grid-column: auto; }
+      #view-profile .kpi-strip, .shop-kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #view-support.bot-window-open { right: 10px; bottom: 72px; width: calc(100vw - 20px); height: min(70dvh, 560px); }
+      .chat-fab { width: 50px; height: 50px; right: 13px; bottom: 13px; }
     }
   </style>
 </head>
 <body>
   <div class="dashboard-shell">
-    <!-- SIDEBAR NAVIGATION -->
+    <!-- SIDEBAR NAVIGATION (Privacy placed right before Impostazioni) -->
     <aside class="sidebar">
       <div>
         <div class="brand-emblem" title="Master Sabba" onclick="handleLogoClick()">
@@ -989,10 +1207,6 @@
             <svg viewBox="0 0 24 24"><path d="M6 7h15l-1.5 8.5H8L6 4H3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17.5" cy="19.5" r="1.2"/></svg>
             <span data-i18n="nav_shop">Shop</span>
           </button>
-          <button type="button" class="nav-btn" data-nav="support">
-            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.4.4 4.5 2 4.5 4.8"/></svg>
-            <span data-i18n="nav_support">Supporto &amp; Bot</span>
-          </button>
           <button type="button" class="nav-btn" data-nav="profile">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
             <span data-i18n="nav_profile">Profilo</span>
@@ -1002,7 +1216,7 @@
             <span data-i18n="nav_privacy">Privacy</span>
           </button>
           <button type="button" class="nav-btn" data-nav="settings">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 0 0-1.9.3 1.7 1.7 0 0 0-.6 1.5V22h-4v-.2a1.7 1.7 0 0 0-.6-1.5 1.7 1.7 0 0 0-1.9-.3l-.2.1-2-3.4.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.4-1H2v-4h.2a1.7 1.7 0 0 0 1.5-.6 1.7 1.7 0 0 0 .3-1.9l-.1-.2 2-3.4.2.1a1.7 1.7 0 0 0 1.9-.3A1.7 1.7 0 0 0 8.6 2V2h4v.2a1.7 1.7 0 0 0 .6 1.5 1.7 1.7 0 0 0 1.9.3l.2-.1 2 3.4-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.4 1H22v4h-.2a1.7 1.7 0 0 0-1.5.6z"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 0 0-1.9.3 1.7 1.7 0 0 0-.6 1.5V22h-4v-.2a1.7 1.7 0 0 0-.6-1.5 1.7 1.7 0 0 0-1.9-.3l-.2.1-2-3.4.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.4-1H2v-4h.2a1.7 1.7 0 0 0 1.5-.6 1.7 1.7 0 0 0 .3-1.9l-.1-.2 2-3.4.2.1a1.7 1.7 0 0 0 1.9-.3A1.7 1.7 0 0 0 8.6 2h4v.2a1.7 1.7 0 0 0 .6 1.5 1.7 1.7 0 0 0 1.9.3l.2-.1 2 3.4-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.4 1H22v4h-.2a1.7 1.7 0 0 0-1.5.6z"/></svg>
             <span data-i18n="nav_settings">Impostazioni</span>
           </button>
         </nav>
@@ -1046,7 +1260,6 @@
             <span id="hubTimerVal">00:00</span>
           </div>
 
-          <!-- Top-right Controller Modal -->
           <button type="button" class="icon-circle-btn" onclick="openModal('catalogModal')" title="Catalogo Giochi Arcade">
             <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"/></svg>
           </button>
@@ -1055,7 +1268,6 @@
             <span class="notif-dot"></span>
           </button>
 
-          <!-- Profile Circle with Green/Red Status Dot -> Opens Account/Profile Modal Window -->
           <button type="button" class="header-avatar-btn" id="headerProfileCircleBtn" onclick="openAccountProfileModal()" title="Account &amp; Profilo">
             <span id="headerAvatarContent"></span>
             <span class="online-dot" id="headerConnectionDot" title="Online"></span>
@@ -1338,7 +1550,7 @@
         </section>
       </section>
 
-      <!-- VIEW 2: GIOCHI (FULL-SCREEN) -->
+      <!-- VIEW 2: GIOCHI -->
       <section class="view-container" id="view-games">
         <div class="panel is-grow">
           <div class="page-header-bar" style="margin-bottom:12px;">
@@ -1363,123 +1575,173 @@
         </div>
       </section>
 
-      <!-- VIEW 3: CLASSIFICA (FULL-SCREEN, SCREENSHOT 2 INSPIRED) -->
+      <!-- VIEW 3: CLASSIFICA (SIDE-BY-SIDE GENERALE & PER GIOCO) -->
       <section class="view-container" id="view-leaderboard">
         <div class="panel">
           <div class="page-header-bar">
-            <h2 class="page-main-title" style="color:var(--magenta);">🏆 CLASSIFICA GENERALE</h2>
+            <div>
+              <h2 class="page-main-title" style="color:var(--magenta);" data-i18n="nav_leaderboard">Classifica</h2>
+              <p class="page-sub">Confronto affiancato tra Classifica Generale (XP) e Classifiche Per Gioco.</p>
+            </div>
+            <span class="legend-pill" id="lbActiveUserPill">Giocatore: Guest</span>
           </div>
 
-          <div class="champion-spotlight-box" style="margin-top:12px;">
+          <div class="champion-spotlight-box" style="margin-top:14px;">
             <div class="champion-label-top">👑 CAMPIONE ASSOLUTO</div>
             <div class="champion-name-bold" id="fullLbChampion">-</div>
             <div class="champion-xp-sub" id="fullLbChampionXp">0 XP Totali</div>
           </div>
-
-          <!-- Stacked big buttons: Generale (XP) on top, Per Gioco below -->
-          <div class="lb-stacked-modes">
-            <button type="button" class="lb-big-btn is-active" id="bigLbBtnGlobal" onclick="setFullLbMode('global')">🌐 Generale (XP)</button>
-            <button type="button" class="lb-big-btn" id="bigLbBtnGames" onclick="setFullLbMode('games')">🕹️ Per Gioco</button>
-          </div>
         </div>
 
-        <div class="panel is-grow">
-          <div id="fullLeaderboardContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div class="lb-side-by-side-grid">
+          <div class="lb-col-panel">
+            <div class="lb-col-header">
+              <h3 style="color:var(--cyan);">🌐 GENERALE (XP)</h3>
+              <span class="legend-pill">XP Totali</span>
+            </div>
+            <div id="leaderboardGlobalColumn" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <div class="lb-col-panel">
+            <div class="lb-col-header">
+              <h3 style="color:var(--amber);">🕹️ PER GIOCO</h3>
+              <span class="legend-pill">Record Punti</span>
+            </div>
+            <div id="leaderboardPerGameColumn" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
         </div>
       </section>
 
-      <!-- VIEW 4: SHOP (FULL-SCREEN) -->
+      <!-- VIEW 4: SHOP (MIGLIORATO) -->
       <section class="view-container" id="view-shop">
         <div class="panel" style="border-color: var(--border-glow);">
           <div class="page-header-bar">
             <div>
               <h2 class="page-main-title" data-i18n="nav_shop">Shop</h2>
-              <p class="page-sub">Potenzia i tuoi guadagni XP, sblocca titoli esclusivi e personalizza la dashboard.</p>
+              <p class="page-sub">Potenzia i tuoi guadagni XP, sblocca titoli esclusivi e personalizza l'interfaccia.</p>
             </div>
             <span class="legend-pill" style="font-size:0.84rem; padding:6px 12px;">
               SALDO: <strong id="fullShopXpDisplay" style="color:var(--cyan);">0 XP</strong>
             </span>
           </div>
 
-          <div class="theme-preview-box" style="margin-top:12px;">
-            <div>
-              <div style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">TEMA ATTIVO</div>
-              <div style="font-size:0.96rem; font-weight:900; margin-top:2px;" id="fullShopThemeName">DEFAULT</div>
+          <div class="shop-kpi-bar">
+            <div class="shop-kpi-box">
+              <span>Moltiplicatore Attivo</span>
+              <strong id="shopActiveMultDisplay">1x XP</strong>
             </div>
+            <div class="shop-kpi-box">
+              <span>Bonus Livello Upgrade</span>
+              <strong id="shopLvlBonusDisplay">+0% XP</strong>
+            </div>
+            <div class="shop-kpi-box">
+              <span>Booster Posseduti</span>
+              <strong id="shopOwnedBoostersDisplay">0</strong>
+            </div>
+            <div class="shop-kpi-box">
+              <span>Tema Attivo</span>
+              <strong id="fullShopThemeName">DEFAULT</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <h3 class="section-title">⚡ Booster XP Temporanei</h3>
+            <span class="shop-badge-pill">Durata 10 Minuti</span>
+          </div>
+          <div class="shop-cards-grid">
+            <div class="shop-feature-card">
+              <div>
+                <span class="shop-badge-pill">POSSeduti: <span id="full_count_2x">0</span></span>
+                <h4 style="margin-top:8px; font-size:0.9rem; font-weight:800;">2x XP Booster (10m)</h4>
+                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">Raddoppia tutti gli XP ottenuti per 10 minuti consecutivi.</p>
+              </div>
+              <button class="ms-btn" style="width:100%;" id="full_btn_shop_2x" onclick="buyShopItem('booster_2x')">5,000 XP</button>
+            </div>
+
+            <div class="shop-feature-card">
+              <div>
+                <span class="shop-badge-pill">POSSeduti: <span id="full_count_3x">0</span></span>
+                <h4 style="margin-top:8px; font-size:0.9rem; font-weight:800;">3x XP Super Booster (10m)</h4>
+                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">Triplica tutti gli XP ottenuti per 10 minuti ad alta intensità.</p>
+              </div>
+              <button class="ms-btn" style="width:100%;" id="full_btn_shop_3x" onclick="buyShopItem('booster_3x')">10,000 XP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <h3 class="section-title">🚀 Potenziamenti Permanenti &amp; Titoli</h3>
+            <span class="shop-badge-pill">Upgrade &amp; Prestigio</span>
+          </div>
+          <div class="shop-cards-grid">
+            <div class="shop-feature-card">
+              <div>
+                <span class="shop-badge-pill">LIVELLO <span id="fullLevelUpgradeVal">1</span> / 35</span>
+                <h4 style="margin-top:8px; font-size:0.9rem; font-weight:800;">XP Level Upgrade</h4>
+                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">Aumenta in modo permanente il bonus XP base del +5% per livello.</p>
+              </div>
+              <button class="ms-btn" style="width:100%;" id="full_btn_shop_lvl" onclick="buyShopItem('level_upgrade')">3,000 XP</button>
+            </div>
+
+            <div class="shop-feature-card">
+              <div>
+                <span class="shop-badge-pill">FORTUNA ISTANTANEA</span>
+                <h4 style="margin-top:8px; font-size:0.9rem; font-weight:800;">Mystery Box</h4>
+                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">Svela un premio casuale tra 1.500–6.000 XP oppure un Booster 2x XP.</p>
+              </div>
+              <button class="ms-btn" style="width:100%;" onclick="buyShopItem('mystery_box')">2,500 XP</button>
+            </div>
+
+            <div class="shop-feature-card">
+              <div>
+                <span class="shop-badge-pill">TITOLO ESCLUSIVO</span>
+                <h4 style="margin-top:8px; font-size:0.9rem; font-weight:800;">Title: Cyber Hacker</h4>
+                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">Sblocca il rango speciale [ROOT] Network Architect nel profilo.</p>
+              </div>
+              <button class="ms-btn" style="width:100%;" id="full_btn_shop_hacker" onclick="buyShopItem('title_hacker')">3,000 XP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <h3 class="section-title">🎨 Temi Visivi della Dashboard</h3>
             <div class="theme-swatch-row">
               <span class="theme-swatch" style="background: var(--purple);"></span>
               <span class="theme-swatch" style="background: var(--purple-electric);"></span>
               <span class="theme-swatch" style="background: var(--magenta);"></span>
             </div>
           </div>
-        </div>
-
-        <div class="panel">
-          <h3 class="section-title">⚡ Booster XP</h3>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <div class="ms-item-row">
+          <div class="shop-cards-grid">
+            <div class="shop-feature-card">
               <div>
-                <h4>2x XP Booster (10m)</h4>
-                <p>Posseduti: <span id="full_count_2x">0</span> · Raddoppia tutti gli XP guadagnati per 10 minuti.</p>
+                <h4 style="font-size:0.88rem; font-weight:800;">Matrix Emerald</h4>
+                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">Palette cyberpunk verde neon e smeraldo.</p>
               </div>
-              <button class="ms-btn" id="full_btn_shop_2x" onclick="buyShopItem('booster_2x')">5,000 XP</button>
+              <button class="ms-btn" style="width:100%;" id="full_btn_theme_matrix" onclick="buyOrEquipTheme('matrix', 3500)">3,500 XP</button>
             </div>
-            <div class="ms-item-row">
+
+            <div class="shop-feature-card">
               <div>
-                <h4>3x XP Super Booster (10m)</h4>
-                <p>Posseduti: <span id="full_count_3x">0</span> · Triplica tutti gli XP guadagnati per 10 minuti.</p>
+                <h4 style="font-size:0.88rem; font-weight:800;">Synthwave Sunset</h4>
+                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">Palette retrò magenta elettrico e arancio.</p>
               </div>
-              <button class="ms-btn" id="full_btn_shop_3x" onclick="buyShopItem('booster_3x')">10,000 XP</button>
+              <button class="ms-btn" style="width:100%;" id="full_btn_theme_synthwave" onclick="buyOrEquipTheme('synthwave', 4500)">4,500 XP</button>
+            </div>
+
+            <div class="shop-feature-card">
+              <div>
+                <h4 style="font-size:0.88rem; font-weight:800;">Solar Gold</h4>
+                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">Palette dorata e ossidiana ad alto contrasto.</p>
+              </div>
+              <button class="ms-btn" style="width:100%;" id="full_btn_theme_gold" onclick="buyOrEquipTheme('gold', 6000)">6,000 XP</button>
             </div>
           </div>
         </div>
 
-        <div class="panel">
-          <h3 class="section-title">🚀 Potenziamenti &amp; Titoli</h3>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <div class="ms-item-row">
-              <div>
-                <h4>XP Level Upgrade (<span id="fullLevelUpgradeVal">1</span>/35)</h4>
-                <p>Bonus permanente +5% XP per livello di upgrade.</p>
-              </div>
-              <button class="ms-btn" id="full_btn_shop_lvl" onclick="buyShopItem('level_upgrade')">3,000 XP</button>
-            </div>
-            <div class="ms-item-row">
-              <div>
-                <h4>Mystery Box</h4>
-                <p>Premio casuale: 1.500–6.000 XP oppure un Booster 2x XP.</p>
-              </div>
-              <button class="ms-btn" onclick="buyShopItem('mystery_box')">2,500 XP</button>
-            </div>
-            <div class="ms-item-row">
-              <div>
-                <h4>Title: Cyber Hacker</h4>
-                <p>Sblocca il titolo esclusivo [ROOT] Network Architect.</p>
-              </div>
-              <button class="ms-btn" id="full_btn_shop_hacker" onclick="buyShopItem('title_hacker')">3,000 XP</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3 class="section-title">🎨 Temi Visivi</h3>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <div class="ms-item-row">
-              <div><h4>Matrix Emerald</h4><p>Palette cyberpunk verde neon.</p></div>
-              <button class="ms-btn" id="full_btn_theme_matrix" onclick="buyOrEquipTheme('matrix', 3500)">3,500 XP</button>
-            </div>
-            <div class="ms-item-row">
-              <div><h4>Synthwave Sunset</h4><p>Palette retrò magenta e arancio.</p></div>
-              <button class="ms-btn" id="full_btn_theme_synthwave" onclick="buyOrEquipTheme('synthwave', 4500)">4,500 XP</button>
-            </div>
-            <div class="ms-item-row">
-              <div><h4>Solar Gold</h4><p>Palette oro e ossidiana ad alto contrasto.</p></div>
-              <button class="ms-btn" id="full_btn_theme_gold" onclick="buyOrEquipTheme('gold', 6000)">6,000 XP</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dedicated Promo Code Box -->
         <div class="panel" style="border-color: rgba(33, 217, 245, 0.45);">
           <h3 class="section-title" style="color:var(--cyan);">🎟️ CODICE PROMO</h3>
           <p class="section-explain">Inserisci un codice promo valido per riscattare XP bonus istantanei sul tuo account.</p>
@@ -1490,14 +1752,15 @@
         </div>
       </section>
 
-      <!-- VIEW 5: SUPPORTO & BOT (FULL-SCREEN) -->
+      <!-- VIEW 5: SUPPORTO & BOT -->
       <section class="view-container" id="view-support">
         <div class="panel is-grow">
           <div class="page-header-bar" style="margin-bottom:10px;">
             <div>
-              <h2 class="page-main-title" data-i18n="nav_support">Supporto &amp; Bot</h2>
-              <p class="page-sub">Chatta con MasterBot oppure apri il modulo per segnalare un bug.</p>
+              <h2 class="page-main-title" data-i18n="nav_support">MasterBot</h2>
+              <p class="page-sub">Chatta con l'assistente o segnala un bug.</p>
             </div>
+            <button type="button" class="ms-btn is-ghost" onclick="closeBotChat()" aria-label="Chiudi chat" title="Chiudi">✕</button>
           </div>
 
           <div class="chat-box">
@@ -1530,200 +1793,286 @@
         </div>
       </section>
 
-      <!-- VIEW 6: PROFILO (FULL-SCREEN) -->
+      <!-- VIEW 6: PROFILO (LOGGED-OUT REGISTRATION SCREEN + LOGGED-IN REDESIGNED PROFILE) -->
       <section class="view-container" id="view-profile">
-        <div class="panel profile-hero-banner">
-          <div class="profile-hero-left">
-            <div class="profile-big-avatar" id="fullProfileAvatarWrap"></div>
-            <div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <h2 class="page-main-title" id="fullProfileName">Guest</h2>
-                <span class="legend-pill" id="fullProfileRank">[0x00] Ghost in Shell</span>
-                <span class="legend-pill" id="fullProfileConnBadge">Online</span>
+        <!-- Logged-Out Registration / Login Screen -->
+        <div id="profileGuestScreen" style="display:none; flex-direction:column; gap:14px;">
+          <div class="panel profile-hero-banner">
+            <div class="profile-hero-left">
+              <div class="profile-big-avatar" id="guestBigAvatarWrap"></div>
+              <div>
+                <span class="tourney-badge">PROFILO NON AUTENTICATO</span>
+                <h2 class="page-main-title" style="margin-top:6px;">Crea il tuo Account Giocatore</h2>
+                <p class="page-sub" style="margin-top:4px;">Registrati per sincronizzare XP, livelli, badge, collezioni e record su tutti i tuoi dispositivi, oppure accedi a un account esistente.</p>
               </div>
-              <p class="page-sub" style="margin-top:4px;" id="fullProfileBadgesSummary">Badge sbloccati: 0 / 5</p>
-            </div>
-          </div>
-
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="ms-btn is-ghost" onclick="exportData()">💾 Esporta JSON</button>
-            <label class="ms-btn is-ghost" style="display:inline-flex; align-items:center; cursor:pointer;">
-              📥 Importa JSON
-              <input type="file" accept="application/json,.json" style="display:none;" onchange="importJsonBackup(event)" />
-            </label>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3 class="section-title">STATISTICHE CHIAVE</h3>
-          <div class="kpi-strip">
-            <div class="kpi-card"><span>XP Totali</span><strong id="profKpiXp">0</strong></div>
-            <div class="kpi-card"><span>Livello</span><strong id="profKpiLvl">1</strong></div>
-            <div class="kpi-card"><span>Partite</span><strong id="profKpiMatches">0</strong></div>
-            <div class="kpi-card"><span>Vittorie</span><strong id="profKpiWins">0</strong></div>
-            <div class="kpi-card"><span>Winrate</span><strong id="profKpiWinrate">0%</strong></div>
-            <div class="kpi-card"><span>Booster</span><strong id="profKpiBooster">1x</strong></div>
-          </div>
-        </div>
-
-        <div class="charts-stack">
-          <div class="panel">
-            <h3 class="section-title">VITTORIE / ALTRE PARTITE</h3>
-            <div class="chart-canvas-wrap">
-              <canvas id="chartWinsDonut" width="340" height="200"></canvas>
             </div>
           </div>
 
           <div class="panel">
-            <h3 class="section-title">PROGRESSIONE LIVELLI</h3>
-            <div class="chart-canvas-wrap">
-              <canvas id="chartLevelLine" width="340" height="200"></canvas>
-            </div>
-          </div>
+            <div class="profile-guest-box">
+              <div class="profile-guest-card">
+                <div class="section-head" style="margin-bottom:2px;">
+                  <h3 class="section-title" id="guestAuthHeading" style="color:var(--cyan);">📝 REGISTRAZIONE NUOVO ACCOUNT</h3>
+                  <button type="button" class="ms-btn is-ghost" id="guestSwitchModeBtn" onclick="toggleGuestProfileMode()">Hai già un account? Accedi</button>
+                </div>
+                <p style="font-size:0.74rem; color:var(--text-muted);">Compila i campi per registrarti su Master Sabba. L'accettazione dell'Informativa Privacy è obbligatoria per creare l'account.</p>
 
-          <div class="panel">
-            <h3 class="section-title">DISTRIBUZIONE TEMPO TRA I GIOCHI (MIN)</h3>
-            <div class="chart-canvas-wrap">
-              <canvas id="chartGameTimeBar" width="460" height="200"></canvas>
+                <input type="text" id="guestRegUsername" class="ms-input" placeholder="Scegli il tuo GamerTag (Username)..." />
+                <input type="email" id="guestRegEmail" class="ms-input" placeholder="Indirizzo Email..." />
+                <input type="password" id="guestRegPassword" class="ms-input" placeholder="Password (min. 6 caratteri)..." />
+
+                <label id="guestPrivacyLabel" style="display:flex; align-items:flex-start; gap:8px; font-size:0.74rem; color:var(--text-main); background:rgba(163,53,255,0.12); padding:10px 12px; border-radius:9px; border:1px solid rgba(163,53,255,0.35); cursor:pointer;">
+                  <input type="checkbox" id="guestPrivacyCheckbox" style="margin-top:2px; accent-color:var(--purple-electric);" />
+                  <span>Dichiaro di aver letto e accettato l'<a href="#" onclick="event.preventDefault(); switchView('privacy');" style="color:var(--cyan); text-decoration:underline;">Informativa sulla Privacy (GDPR)</a> per il trattamento dei dati dell'account.</span>
+                </label>
+
+                <div id="guestAuthError" style="font-size:0.75rem; color:var(--red-neon); font-weight:700; min-height:16px;"></div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="login-gradient-btn" id="guestPrimarySubmitBtn" onclick="handleGuestProfileSubmit()">Completa Registrazione</button>
+                </div>
+              </div>
+
+              <div class="profile-guest-card">
+                <h3 class="section-title" style="color:var(--amber);">✨ VANTAGGI DELL'ACCOUNT</h3>
+                <div class="ms-item-row">
+                  <div>
+                    <h4>☁️ Salvataggio Cloud in Tempo Reale</h4>
+                    <p>I tuoi XP, livelli, acquisti dello Shop e progressi nei giochi restano al sicuro su Firebase.</p>
+                  </div>
+                </div>
+                <div class="ms-item-row">
+                  <div>
+                    <h4>🏆 Classifiche &amp; Badge</h4>
+                    <p>Compari nella classifica generale e per gioco con il tuo GamerTag e sblocca trofei esclusivi.</p>
+                  </div>
+                </div>
+                <div class="ms-item-row">
+                  <div>
+                    <h4>🖼️ Avatar Predefinito &amp; Personalizzabile</h4>
+                    <p>L'immagine predefinita è <strong>Image/Profilo1.jpg</strong> e potrai personalizzarla liberamente.</p>
+                  </div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="ms-btn is-ghost" onclick="switchView('privacy')">Leggi Informativa Privacy</button>
+                  <button type="button" class="ms-btn is-ghost" onclick="exportData()">💾 Esporta Dati Locali</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="panel">
-          <h3 class="section-title">GIOCHI CHE GIOCHI DI PIÙ</h3>
-          <div id="mostPlayedList" style="display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
-
-        <div class="panel">
-          <h3 class="section-title">AVATAR &amp; ACCOUNT</h3>
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div>
-              <label style="font-size:0.72rem; color:var(--text-muted);">Preset / Emoji / Cartella Image</label>
-              <div class="avatar-presets-grid" style="justify-content:flex-start;">
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('⚡', true)">⚡</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('🐶', true)">🐶</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('👾', true)">👾</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('⚽', true)">⚽</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('🔥', true)">🔥</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('💪', true)">💪</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('👑', true)">👑</button>
-                <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/Profilo1.jpg', false)">Profilo1</button>
-                <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/Arcade_new_logo.png', false)">Logo Arcade</button>
-                <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/unos.png', false)">Unos</button>
-                <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/non-fidarti.png', false)">Non Fidarti</button>
+        <!-- Logged-In Redesigned Profile Screen -->
+        <div id="profileAuthenticatedScreen" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="panel profile-hero-banner">
+            <div class="profile-hero-left">
+              <div class="profile-big-avatar" id="fullProfileAvatarWrap"></div>
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <h2 class="page-main-title" id="fullProfileName">Guest</h2>
+                  <span class="legend-pill" id="fullProfileRank">[0x00] Ghost in Shell</span>
+                  <span class="legend-pill" id="fullProfileConnBadge">Online</span>
+                </div>
+                <p class="page-sub" style="margin-top:5px;" id="fullProfileBadgesSummary">Badge sbloccati: 0 / 5</p>
+                <div class="xp-track" style="max-width:280px; margin-top:8px;">
+                  <div class="xp-fill" id="fullProfileLevelBar" style="width:0%;"></div>
+                </div>
               </div>
             </div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <input type="text" id="customAvatarUrlInput" class="ms-input" style="flex:1; min-width:200px;" placeholder="URL o percorso immagine avatar..." />
-              <button type="button" class="ms-btn" onclick="applyCustomAvatarUrl()">Applica URL</button>
+              <button type="button" class="ms-btn is-ghost" onclick="exportData()">💾 Esporta JSON</button>
               <label class="ms-btn is-ghost" style="display:inline-flex; align-items:center; cursor:pointer;">
-                Carica File
-                <input type="file" accept="image/*" style="display:none;" onchange="handleAvatarFileUpload(event)" />
+                📥 Importa JSON
+                <input type="file" accept="application/json,.json" style="display:none;" onchange="importJsonBackup(event)" />
               </label>
-            </div>
-
-            <!-- Account Login / Registration with Mandatory Privacy Consent -->
-            <div id="fullAuthSection" style="display:flex; flex-direction:column; gap:8px; border-top:1px solid rgba(163,53,255,0.2); padding-top:10px;">
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <input type="email" id="fullEmail" class="ms-input" style="flex:1;" placeholder="Email" />
-                <input type="password" id="fullPassword" class="ms-input" style="flex:1;" placeholder="Password" />
-              </div>
-              <input type="text" id="fullUsername" class="ms-input" placeholder="GamerTag (Username)" style="display:none;" />
-
-              <label id="fullPrivacyContainer" style="display:none; align-items:center; gap:8px; font-size:0.76rem; color:var(--text-main); background:rgba(163,53,255,0.12); padding:8px 10px; border-radius:8px; border:1px solid rgba(163,53,255,0.35);">
-                <input type="checkbox" id="fullPrivacyConsent" />
-                <span>Dichiaro di aver letto e accettato l'<a href="#" onclick="event.preventDefault(); switchView('privacy');" style="color:var(--cyan); text-decoration:underline;">Informativa Privacy</a> (obbligatorio per creare l'account).</span>
-              </label>
-
-              <div id="fullAuthError" style="font-size:0.75rem; color:var(--red-neon); font-weight:700;"></div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="ms-btn" id="fullBtnSubmit" onclick="handleFullAuthAction()">Accedi</button>
-                <button type="button" class="ms-btn is-ghost" id="fullToggleAuthBtn" onclick="toggleFullAuthMode()">Crea Account</button>
-                <button type="button" class="ms-btn is-ghost" onclick="switchView('privacy')">Leggi Privacy</button>
-              </div>
-            </div>
-
-            <div id="fullUserSection" style="display:none; gap:8px; flex-wrap:wrap; align-items:center; border-top:1px solid rgba(163,53,255,0.2); padding-top:10px;">
-              <input type="text" id="fullUsernameInput" class="ms-input" style="max-width:240px;" onchange="updateFullUsername()" />
               <button type="button" class="ms-btn is-danger" onclick="handleLogout()">Esci</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="section-title">STATISTICHE CHIAVE</h3>
+            <div class="kpi-strip">
+              <div class="kpi-card"><span>XP Totali</span><strong id="profKpiXp">0</strong></div>
+              <div class="kpi-card"><span>Livello</span><strong id="profKpiLvl">1</strong></div>
+              <div class="kpi-card"><span>Partite</span><strong id="profKpiMatches">0</strong></div>
+              <div class="kpi-card"><span>Vittorie</span><strong id="profKpiWins">0</strong></div>
+              <div class="kpi-card"><span>Winrate</span><strong id="profKpiWinrate">0%</strong></div>
+              <div class="kpi-card"><span>Booster</span><strong id="profKpiBooster">1x</strong></div>
+            </div>
+          </div>
+
+          <div class="charts-stack">
+            <div class="panel">
+              <h3 class="section-title">VITTORIE / ALTRE PARTITE</h3>
+              <div class="chart-canvas-wrap">
+                <canvas id="chartWinsDonut"></canvas>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="section-title">PROGRESSIONE LIVELLI</h3>
+              <div class="chart-canvas-wrap">
+                <canvas id="chartLevelLine"></canvas>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="section-title">DISTRIBUZIONE TEMPO TRA I GIOCHI (MIN)</h3>
+              <div class="chart-canvas-wrap">
+                <canvas id="chartGameTimeBar"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="section-title">GIOCHI CHE GIOCHI DI PIÙ</h3>
+            <div id="mostPlayedList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <div class="panel">
+            <h3 class="section-title">AVATAR &amp; IMPOSTAZIONI ACCOUNT</h3>
+            <div class="profile-customize-grid">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div>
+                  <label style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">IMMAGINE PREDEFINITA, PRESET &amp; AVATAR</label>
+                  <div class="avatar-presets-grid">
+                    <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/Profilo1.jpg', false)">Predefinita (Profilo1)</button>
+                    <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('⚡', true)">⚡</button>
+                    <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('🐶', true)">🐶</button>
+                    <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('👾', true)">👾</button>
+                    <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('⚽', true)">⚽</button>
+                    <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('🔥', true)">🔥</button>
+                    <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('💪', true)">💪</button>
+                    <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('👑', true)">👑</button>
+                    <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/Arcade_new_logo.png', false)">Logo Arcade</button>
+                    <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/unos.png', false)">Unos</button>
+                    <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/non-fidarti.png', false)">Non Fidarti</button>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <input type="text" id="customAvatarUrlInput" class="ms-input" style="flex:1; min-width:200px;" placeholder="URL o percorso immagine avatar..." />
+                  <button type="button" class="ms-btn" onclick="applyCustomAvatarUrl()">Applica URL</button>
+                  <label class="ms-btn is-ghost" style="display:inline-flex; align-items:center; cursor:pointer;">
+                    Carica File
+                    <input type="file" accept="image/*" style="display:none;" onchange="handleAvatarFileUpload(event)" />
+                  </label>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <label style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">GAMERTAG &amp; SESSIONE</label>
+                <div id="fullUserSection" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <input type="text" id="fullUsernameInput" class="ms-input" style="flex:1; min-width:180px;" onchange="updateFullUsername()" />
+                  <button type="button" class="ms-btn is-danger" onclick="handleLogout()">Esci</button>
+                </div>
+                <div id="fullAuthSection" style="display:none; flex-direction:column; gap:8px;">
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="email" id="fullEmail" class="ms-input" style="flex:1;" placeholder="Email" />
+                    <input type="password" id="fullPassword" class="ms-input" style="flex:1;" placeholder="Password" />
+                  </div>
+                  <input type="text" id="fullUsername" class="ms-input" placeholder="GamerTag (Username)" style="display:none;" />
+                  <label id="fullPrivacyContainer" style="display:none; align-items:center; gap:8px; font-size:0.76rem;">
+                    <input type="checkbox" id="fullPrivacyConsent" />
+                    <span>Accetto l'<a href="#" onclick="event.preventDefault(); switchView('privacy');" style="color:var(--cyan);">Informativa Privacy</a>.</span>
+                  </label>
+                  <div id="fullAuthError" style="font-size:0.75rem; color:var(--red-neon); font-weight:700;"></div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="ms-btn" id="fullBtnSubmit" onclick="handleFullAuthAction()">Accedi</button>
+                    <button type="button" class="ms-btn is-ghost" id="fullToggleAuthBtn" onclick="toggleFullAuthMode()">Crea Account</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 7: PRIVACY (FULL-SCREEN - NON-REMOVABLE ONCE ACCEPTED) -->
+      <!-- VIEW 7: PRIVACY (GDPR / CODICE PRIVACY ITALIANO - PRIMA DI IMPOSTAZIONI) -->
       <section class="view-container" id="view-privacy">
         <div class="panel" style="border-color: var(--border-glow);">
           <div class="page-header-bar">
             <div>
-              <h2 class="page-main-title" data-i18n="nav_privacy">Privacy</h2>
-              <p class="page-sub">Trasparenza, gestione dati locali e cloud, e consenso account.</p>
+              <h2 class="page-main-title" data-i18n="nav_privacy">Informativa sulla Privacy</h2>
+              <p class="page-sub">Redatta ai sensi del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003 (Codice in materia di protezione dei dati personali, come novellato dal D.Lgs. 101/2018).</p>
             </div>
-            <span class="legend-pill" id="privacyTopStatusPill">CONSENSO ACCETTATO</span>
+            <span class="legend-pill" id="privacyTopStatusPill">CONSENSO ACCETTATO · NON RIMUOVIBILE</span>
           </div>
         </div>
 
         <div class="panel">
-          <h3 class="section-title">1. COME VENGONO USATI I TUOI DATI</h3>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <div class="ms-item-row">
-              <div>
-                <h4>Progressi, XP &amp; Collezione</h4>
-                <p>Salviamo XP, livello, vittorie, punteggi migliori, giochi salvati in collezione e impostazioni visive per offrire un'esperienza continua.</p>
-              </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="privacy-article-card">
+              <h4>Art. 1 – Titolare del Trattamento (Artt. 4(7) e 24 GDPR)</h4>
+              <p>Il Titolare del trattamento dei dati personali è <strong>Master Sabba Arcade</strong> [Inserire Denominazione / Nome del Titolare, Indirizzo/Sede e Contatto Email Privacy dedicato, es. privacy@mastersabba.example]. L'utente può contattare il Titolare per qualsiasi chiarimento sull'applicazione del GDPR e sull'esercizio dei propri diritti.</p>
             </div>
-            <div class="ms-item-row">
-              <div>
-                <h4>Salvataggio Locale &amp; Sincronizzazione Account</h4>
-                <p>I dati restano salvati in locale nel browser e, se accedi con il tuo account, vengono sincronizzati con Firebase Realtime Database.</p>
-              </div>
-            </div>
-            <div class="ms-item-row">
-              <div>
-                <h4>Segnalazioni Bug</h4>
-                <p>Le segnalazioni inviate in Supporto &amp; Bot includono categoria, email e descrizione per permettere all'assistenza di risponderti.</p>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <div class="panel">
-          <h3 class="section-title">2. STATO CONSENSO PRIVACY</h3>
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div class="ms-item-row">
-              <div>
-                <h4>Accettazione Informativa Privacy</h4>
-                <p id="privacyLockedExplanation">Una volta accettata, l'accettazione della Privacy resta attiva e non può essere rimossa.</p>
+            <div class="privacy-article-card">
+              <h4>Art. 2 – Categorie di Dati Trattati</h4>
+              <ul class="privacy-list">
+                <li><strong>Dati di Account e Autenticazione:</strong> indirizzo email, credenziali gestite tramite Firebase Authentication, GamerTag (username), immagine/avatar profilo (inclusa l'immagine predefinita <code>Image/Profilo1.jpg</code> o avatar caricati/selezionati) e stato di accettazione della presente Informativa.</li>
+                <li><strong>Dati di Gioco, Progressione e Attività:</strong> punti XP, livello, partite giocate, vittorie, record per gioco, giochi salvati in collezione, oggetti/booster/temi acquistati nello Shop, codici promo riscattati e giri della Ruota 24H.</li>
+                <li><strong>Dati Tecnici, Locali e Cloud:</strong> preferenze di interfaccia (lingua, tema, bagliori neon, layout compatto) memorizzate in <code>localStorage</code> e sincronizzate con Firebase Realtime Database quando l'utente è autenticato.</li>
+                <li><strong>Segnalazioni di Supporto / Bug:</strong> categoria selezionata, indirizzo email indicato nel modulo di segnalazione, nome utente e descrizione del problema inviata tramite Web3Forms.</li>
+              </ul>
+            </div>
+
+            <div class="privacy-article-card">
+              <h4>Art. 3 – Finalità del Trattamento e Basi Giuridiche (Art. 6 GDPR)</h4>
+              <ul class="privacy-list">
+                <li><strong>Erogazione del servizio e gestione dell'account (Art. 6, par. 1, lett. b GDPR):</strong> consentire l'accesso, il salvataggio delle partite, la gestione del profilo, delle classifiche e delle funzionalità dello Shop.</li>
+                <li><strong>Consenso dell'interessato (Art. 6, par. 1, lett. a GDPR):</strong> registrazione dell'account, invio volontario di segnalazioni di bug/assistenza ed eventuale attivazione delle notifiche push del browser.</li>
+                <li><strong>Legittimo interesse del Titolare (Art. 6, par. 1, lett. f GDPR):</strong> garantire la sicurezza tecnica della piattaforma, prevenire abusi/frodi e mantenere l'integrità delle classifiche e dei codici promozionali.</li>
+              </ul>
+            </div>
+
+            <div class="privacy-article-card">
+              <h4>Art. 4 – Modalità di Trattamento, Destinatari e Conservazione (Art. 5 e Art. 28 GDPR)</h4>
+              <p>I dati sono trattati con strumenti informatici e telematici adottando misure tecniche e organizzative adeguate alla sicurezza. I dati possono essere trattati da fornitori terzi operanti quali responsabili del trattamento o autonomi fornitori di infrastruttura, in particolare <strong>Google LLC / Firebase</strong> (autenticazione e database in tempo reale) e <strong>Web3Forms</strong> (inoltro segnalazioni bug). I dati restano conservati finché l'account rimane attivo o finché i dati locali non vengono rimossi dall'utente o dal browser, salvo obblighi di legge o esigenze di sicurezza.</p>
+            </div>
+
+            <div class="privacy-article-card">
+              <h4>Art. 5 – Diritti dell'Interessato e Reclamo all'Autorità (Artt. 15–22 e Art. 77 GDPR)</h4>
+              <p>In qualità di interessato, hai il diritto di chiedere al Titolare l'<strong>accesso</strong> ai tuoi dati personali, la <strong>rettifica</strong> o la <strong>cancellazione</strong> ("diritto all'oblio"), la <strong>limitazione</strong> del trattamento, l'<strong>opposizione</strong> al trattamento basato su legittimo interesse e la <strong>portabilità</strong> dei dati nei casi previsti dalla legge. Hai inoltre il diritto di proporre reclamo al <strong>Garante per la protezione dei dati personali</strong> (www.garanteprivacy.it) o ad altra autorità di controllo competente nello Spazio Economico Europeo.</p>
+            </div>
+
+            <div class="privacy-article-card" style="border-color: var(--border-glow);">
+              <h4>Art. 6 – Stato del Consenso all'Informativa Privacy</h4>
+              <div class="ms-item-row" style="margin-top:4px; background: rgba(9, 13, 28, 0.85);">
+                <div>
+                  <h4>Presa Visione e Accettazione Privacy</h4>
+                  <p id="privacyLockedExplanation">L'accettazione dell'Informativa Privacy è obbligatoria per la registrazione dell'account e, una volta accettata, resta registrata in modo permanente e non può essere disattivata o rimossa.</p>
+                </div>
+                <label class="switch-label" style="cursor:not-allowed;">
+                  <input type="checkbox" id="privacyPolicyToggle" checked disabled />
+                  <span id="privacyConsentStatusText" style="color:var(--green-neon);">Accettata (Bloccata)</span>
+                </label>
               </div>
-              <label class="switch-label" style="cursor:not-allowed;">
-                <input type="checkbox" id="privacyPolicyToggle" checked disabled />
-                <span id="privacyConsentStatusText" style="color:var(--green-neon);">Accettata (Bloccata)</span>
-              </label>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 8: IMPOSTAZIONI (FULL-SCREEN, CLEAN ORGANIZED CARDS) -->
+      <!-- VIEW 8: IMPOSTAZIONI (ORDINATE E BEN STRUTTURATE) -->
       <section class="view-container" id="view-settings">
         <div class="panel" style="border-color: var(--border-glow);">
           <div class="page-header-bar">
             <div>
               <h2 class="page-main-title" data-i18n="nav_settings">Impostazioni</h2>
-              <p class="page-sub">Configura lingua, tema, comportamento della dashboard, sincronizzazione e backup.</p>
+              <p class="page-sub">Preferenze di lingua, interfaccia, sincronizzazione cloud e backup dei dati.</p>
             </div>
             <span class="legend-pill" id="settingsConnStatus">Online</span>
           </div>
         </div>
 
         <div class="panel">
-          <h3 class="section-title">🌐 Lingua &amp; Feedback</h3>
-          <div style="display:flex; flex-direction:column; gap:10px;">
+          <h3 class="section-title">1. LINGUA &amp; FEEDBACK SENSORIALE</h3>
+          <div class="settings-grid-2">
             <div class="ms-item-row">
               <div>
                 <h4>Lingua / Language</h4>
-                <p>Passa tra Italiano e Inglese in tempo reale.</p>
+                <p>Seleziona la lingua dell'interfaccia (Italiano o Inglese).</p>
               </div>
               <div style="display:flex; gap:8px;">
                 <button type="button" class="ms-btn" id="btnLangIt" onclick="setLanguage('it')">🇮🇹 Italiano</button>
@@ -1733,8 +2082,8 @@
 
             <div class="ms-item-row">
               <div>
-                <h4>Feedback Audio / Visivo</h4>
-                <p>Attiva o disattiva suoni discreti e notifiche toast.</p>
+                <h4>Feedback Audio &amp; Toast</h4>
+                <p>Suoni discreti di conferma e notifiche a comparsa.</p>
               </div>
               <label class="switch-label">
                 <input type="checkbox" id="toggleFeedback" checked onchange="toggleSettingFlag('feedbackEnabled', this.checked)" />
@@ -1745,11 +2094,11 @@
         </div>
 
         <div class="panel">
-          <h3 class="section-title">🎨 Tema &amp; Anteprima Live</h3>
-          <div class="theme-preview-box" style="margin-bottom:10px;">
+          <h3 class="section-title">2. ASPETTO VISIVO &amp; LAYOUT</h3>
+          <div class="theme-preview-box" style="margin-bottom:12px;">
             <div>
-              <div style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">ANTEPRIMA LIVE</div>
-              <strong id="settingsLiveThemeText" style="font-size:0.96rem;">DEFAULT</strong>
+              <div style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">TEMA CORRENTE</div>
+              <strong id="settingsLiveThemeText" style="font-size:0.98rem;">DEFAULT</strong>
             </div>
             <div class="theme-swatch-row">
               <span class="theme-swatch" style="background: var(--purple);"></span>
@@ -1757,37 +2106,35 @@
               <span class="theme-swatch" style="background: var(--magenta);"></span>
             </div>
           </div>
-          <div class="ms-tabs">
+
+          <div class="ms-tabs" style="margin-bottom:12px;">
             <button type="button" class="ms-tab" onclick="applyThemeDirect('default')">Default</button>
             <button type="button" class="ms-tab" onclick="buyOrEquipTheme('matrix', 3500)">Matrix Emerald</button>
             <button type="button" class="ms-tab" onclick="buyOrEquipTheme('synthwave', 4500)">Synthwave Sunset</button>
             <button type="button" class="ms-tab" onclick="buyOrEquipTheme('gold', 6000)">Solar Gold</button>
           </div>
-        </div>
 
-        <div class="panel">
-          <h3 class="section-title">⚡ Comportamento Dashboard</h3>
-          <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="settings-grid-2">
             <div class="ms-item-row">
-              <div><h4>Bagliori &amp; Ombre Neon</h4><p>Attiva o riduce gli effetti luminosi neon.</p></div>
+              <div><h4>Bagliori &amp; Ombre Neon</h4><p>Effetti luminosi sui bordi e sui badge.</p></div>
               <label class="switch-label"><input type="checkbox" id="toggleGlow" checked onchange="toggleSettingFlag('neonGlow', this.checked)" /></label>
             </div>
             <div class="ms-item-row">
-              <div><h4>Layout Compatto</h4><p>Riduce i margini interni dei pannelli.</p></div>
+              <div><h4>Layout Compatto</h4><p>Riduce i margini interni delle schede.</p></div>
               <label class="switch-label"><input type="checkbox" id="toggleCompact" onchange="toggleSettingFlag('compactLayout', this.checked)" /></label>
             </div>
-            <div class="ms-item-row">
-              <div><h4>Avviso Avvio Gioco</h4><p>Mostra una notifica rapida quando lanci un gioco.</p></div>
+            <div class="ms-item-row" style="grid-column: 1 / -1;">
+              <div><h4>Avviso Avvio Gioco</h4><p>Mostra una notifica rapida quando avvii un titolo.</p></div>
               <label class="switch-label"><input type="checkbox" id="toggleConfirmLaunch" onchange="toggleSettingFlag('confirmLaunch', this.checked)" /></label>
             </div>
           </div>
         </div>
 
         <div class="panel">
-          <h3 class="section-title">💾 App, Sincronizzazione, Backup &amp; Reset</h3>
-          <div style="display:flex; flex-direction:column; gap:10px;">
+          <h3 class="section-title">3. APP, SINCRONIZZAZIONE &amp; GESTIONE DATI</h3>
+          <div class="settings-grid-2">
             <div class="ms-item-row">
-              <div><h4>📲 PWA &amp; Notifiche Push</h4><p>Installa l'app sul dispositivo o abilita le notifiche.</p></div>
+              <div><h4>📲 PWA &amp; Notifiche Push</h4><p>Installa l'app sul dispositivo o richiedi i permessi push.</p></div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="ms-btn" onclick="triggerAppInstall()">Installa PWA</button>
                 <button type="button" class="ms-btn is-ghost" onclick="forzaRichiestaNotifiche()">🔔 Push</button>
@@ -1795,23 +2142,23 @@
             </div>
 
             <div class="ms-item-row">
-              <div><h4>Forza Ricaricamento &amp; Sync</h4><p>Ricarica i dati locali e sincronizza con Firebase.</p></div>
-              <button type="button" class="ms-btn is-green" onclick="forceReloadAndSync()">🔄 Sync Ora</button>
+              <div><h4>🔄 Sincronizzazione Cloud</h4><p>Ricarica lo stato locale e sincronizza con Firebase.</p></div>
+              <button type="button" class="ms-btn is-green" onclick="forceReloadAndSync()">Sync Ora</button>
             </div>
 
             <div class="ms-item-row">
-              <div><h4>Esporta / Importa Backup JSON</h4><p>Salva o ripristina i dati del giocatore da file JSON.</p></div>
+              <div><h4>💾 Backup JSON</h4><p>Esporta o importa il salvataggio in formato JSON.</p></div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="ms-btn is-ghost" onclick="exportData()">💾 Esporta</button>
+                <button type="button" class="ms-btn is-ghost" onclick="exportData()">Esporta</button>
                 <label class="ms-btn is-ghost" style="display:inline-flex; align-items:center; cursor:pointer;">
-                  📥 Importa
+                  Importa
                   <input type="file" accept="application/json,.json" style="display:none;" onchange="importJsonBackup(event)" />
                 </label>
               </div>
             </div>
 
             <div class="ms-item-row">
-              <div><h4 style="color:var(--red-neon);">Reset Dati Locali</h4><p>Ripristina il profilo locale predefinito (doppio clic per confermare).</p></div>
+              <div><h4 style="color:var(--red-neon);">⚠️ Reset Dati Locali</h4><p>Ripristina i dati locali iniziali (doppio clic per confermare).</p></div>
               <button type="button" class="ms-btn is-danger" id="btnResetLocalData" onclick="resetLocalDataSafe()">Reset Locale</button>
             </div>
           </div>
@@ -1840,7 +2187,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: ACCOUNT / PROFILO UTENTE (TRIGGERED BY PROFILE CIRCLE WITH STATUS DOT) -->
+  <!-- MODAL 2: ACCOUNT / PROFILO UTENTE -->
   <div id="accountProfileModal" class="ms-modal-overlay">
     <div class="ms-modal-card" style="max-width:460px;">
       <div class="ms-modal-head">
@@ -1848,7 +2195,6 @@
         <button class="ms-modal-close" onclick="closeModal('accountProfileModal')">✕</button>
       </div>
 
-      <!-- Logged-Out Login / Register View (Screenshot 1 inspired) -->
       <div id="apmLoginView" style="display:flex; flex-direction:column; gap:12px;">
         <input type="email" id="apmEmail" class="ms-input" placeholder="Email" />
         <input type="password" id="apmPassword" class="ms-input" placeholder="Password" />
@@ -1872,7 +2218,6 @@
         </div>
       </div>
 
-      <!-- Logged-In Profilo Utente View (Screenshot 3 inspired) -->
       <div id="apmLoggedView" style="display:none; flex-direction:column; gap:14px;">
         <div>
           <div style="font-size:0.68rem; font-weight:800; letter-spacing:0.09em; color:var(--text-muted); text-align:center; margin-bottom:6px;">NOME UTENTE</div>
@@ -1881,7 +2226,7 @@
 
         <div>
           <div style="font-size:0.68rem; font-weight:800; letter-spacing:0.09em; color:var(--text-muted); text-align:center; margin-bottom:6px;">SCEGLI AVATAR</div>
-          <div class="avatar-presets-grid">
+          <div class="avatar-presets-grid" style="justify-content:center;">
             <button type="button" class="avatar-preset-btn" data-av="⚡" onclick="setAvatarValue('⚡', true)">⚡</button>
             <button type="button" class="avatar-preset-btn" data-av="🐶" onclick="setAvatarValue('🐶', true)">🐶</button>
             <button type="button" class="avatar-preset-btn" data-av="👾" onclick="setAvatarValue('👾', true)">👾</button>
@@ -2028,9 +2373,14 @@
     </div>
   </div>
 
+  <button type="button" class="chat-fab" onclick="openBotChat()" title="Apri chat con MasterBot" aria-label="Apri chat">
+    <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1-4a7.5 7.5 0 1 1 16-3.5z"/><path d="M8 11h8M8 14h5"/></svg>
+  </button>
   <div class="toast" id="toast"></div>
 
   <script>
+    const DEFAULT_PROFILE_IMAGE = "Image/Profilo1.jpg";
+
     function smartImgFallback(img) {
       if (!img) return;
       const base = img.dataset.basename;
@@ -2079,6 +2429,7 @@
     let fullGameCat = "all";
     let fullAuthRegisterMode = false;
     let apmRegisterMode = false;
+    let guestProfileRegisterMode = true;
 
     try {
       if (firebaseConfig.apiKey && window.firebase) {
@@ -2205,7 +2556,7 @@
 
     const defaultState = {
       username: "Guest",
-      avatar: "Image/Profilo1.jpg",
+      avatar: DEFAULT_PROFILE_IMAGE,
       avatarIsEmoji: false,
       bookmarks: ["color-clash"],
       xp: 0,
@@ -2240,11 +2591,13 @@
     function normalizeState(raw) {
       const base = JSON.parse(JSON.stringify(defaultState));
       const src = raw && typeof raw === "object" ? raw : {};
-      // Once accepted, privacyAccepted stays permanently true
       const accepted = Boolean(src.privacyAccepted) || Boolean(base.privacyAccepted);
+      const hasAvatar = typeof src.avatar === "string" && src.avatar.trim().length > 0;
       return {
         ...base,
         ...src,
+        avatar: hasAvatar ? src.avatar : DEFAULT_PROFILE_IMAGE,
+        avatarIsEmoji: hasAvatar ? Boolean(src.avatarIsEmoji) : false,
         bookmarks: Array.isArray(src.bookmarks) ? src.bookmarks : base.bookmarks,
         xp: Math.max(0, Number(src.xp) || 0),
         gamesPlayed: Math.max(0, Number(src.gamesPlayed) || 0),
@@ -2363,7 +2716,22 @@
       }
     }
 
+    function openBotChat() {
+      const panel = document.getElementById("view-support");
+      if (!panel) return;
+      panel.classList.add("bot-window-open");
+      panel.setAttribute("aria-modal", "true");
+      const input = document.getElementById("fullChatInput");
+      if (input) setTimeout(() => input.focus(), 30);
+    }
+    function closeBotChat() {
+      const panel = document.getElementById("view-support");
+      if (panel) panel.classList.remove("bot-window-open");
+    }
+
     function switchView(viewName) {
+      if (viewName === "support") { openBotChat(); return; }
+      closeBotChat();
       currentView = viewName;
       document.querySelectorAll(".view-container").forEach((vc) => {
         vc.classList.toggle("is-active", vc.id === "view-" + viewName);
@@ -2375,7 +2743,10 @@
       if (viewName === "games") renderFullGames();
       if (viewName === "leaderboard") buildFullLeaderboard();
       if (viewName === "shop") updateUI();
-      if (viewName === "profile") renderFullProfile();
+      if (viewName === "profile") {
+        renderFullProfile();
+        requestAnimationFrame(() => drawProfileCharts());
+      }
       if (viewName === "privacy") renderPrivacyView();
       if (viewName === "settings") renderFullSettings();
     }
@@ -2404,7 +2775,10 @@
       }
       updateUI();
       syncAccountProfileModal();
-      if (currentView === "profile") renderFullProfile();
+      if (currentView === "profile") {
+        renderFullProfile();
+        requestAnimationFrame(() => drawProfileCharts());
+      }
       if (currentView === "leaderboard") buildFullLeaderboard();
       if (currentView === "privacy") renderPrivacyView();
     }
@@ -2433,6 +2807,7 @@
     }
 
     function setHeroGame(gameId, isTourney = false) {
+      if (!isTourney) return;
       const g = gameDataMap[gameId];
       if (!g) return;
       activeHeroGameId = gameId;
@@ -2517,14 +2892,12 @@
           <button type="button" class="col-play-btn" onclick="registerPlay(event, '${gid}')">▶ PLAY</button>
         `;
         card.addEventListener("click", () => {
-          setHeroGame(gid, g.title.toLowerCase() === getActiveTournamentGame().toLowerCase());
           renderCollectionList();
         });
         listEl.appendChild(card);
       });
     }
 
-    /* Single-line timer --:--:-- without days stacked above */
     function startTimers() {
       const updateClock = () => {
         const now = new Date();
@@ -2739,20 +3112,17 @@
       }, 3600);
     }
 
-    /* Leaderboard: only scores/XP > 0, Champion card in purple border, current user highlighted */
-    function setFullLbMode(mode) {
-      currentLbView = mode;
-      document.getElementById("bigLbBtnGlobal")?.classList.toggle("is-active", mode === "global");
-      document.getElementById("bigLbBtnGames")?.classList.toggle("is-active", mode === "games");
-      buildFullLeaderboard();
-    }
-
+    /* Side-by-side Leaderboard rendering */
     function buildFullLeaderboard() {
-      const container = document.getElementById("fullLeaderboardContainer");
-      if (!container) return;
+      const globalCol = document.getElementById("leaderboardGlobalColumn");
+      const gamesCol = document.getElementById("leaderboardPerGameColumn");
+      if (!globalCol || !gamesCol) return;
+
+      const me = userState.username || "Guest";
+      const userPill = document.getElementById("lbActiveUserPill");
+      if (userPill) userPill.textContent = `Giocatore: ${me}`;
 
       const defaultPlayers = { "Tommy;)": 1200, "Ludo": 950, "Gio09": 800 };
-      const me = userState.username || "Guest";
       if (userState.xp > 0) {
         defaultPlayers[me] = Math.max(Number(defaultPlayers[me]) || 0, userState.xp);
       }
@@ -2772,40 +3142,38 @@
         if (champXpEl) champXpEl.textContent = "0 XP Totali";
       }
 
-      container.innerHTML = "";
+      globalCol.innerHTML = "";
+      sortedPositive.forEach((r, i) => {
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
+        const isMe = r.n === me && userState.xp > 0;
+        const row = document.createElement("div");
+        row.className = "ms-item-row";
+        if (isMe) {
+          row.style.border = "2px solid var(--purple-electric)";
+          row.style.background = "linear-gradient(90deg, rgba(163, 53, 255, 0.36), rgba(32, 230, 154, 0.16))";
+        }
+        row.innerHTML = `<strong style="color:${isMe ? "#ffffff" : "#f2f1fa"};">${medal} ${r.n}${isMe ? " ★ (Tu)" : ""}</strong><strong style="color:${isMe ? "var(--green-neon)" : "var(--cyan)"};">${r.s.toLocaleString()} XP</strong>`;
+        globalCol.appendChild(row);
+      });
 
-      if (currentLbView === "global") {
-        sortedPositive.forEach((r, i) => {
-          const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
-          const isMe = r.n === me && userState.xp > 0;
-          const row = document.createElement("div");
-          row.className = "ms-item-row";
-          if (isMe) {
-            row.style.border = "2px solid var(--purple-electric)";
-            row.style.background = "linear-gradient(90deg, rgba(163, 53, 255, 0.36), rgba(32, 230, 154, 0.16))";
-          }
-          row.innerHTML = `<strong style="color:${isMe ? "#ffffff" : "#f2f1fa"};">${medal} ${r.n}${isMe ? " ★ (Tu)" : ""}</strong><strong style="color:${isMe ? "var(--green-neon)" : "var(--cyan)"};">${r.s.toLocaleString()} XP</strong>`;
-          container.appendChild(row);
-        });
-      } else {
-        Object.entries(window.globalRivals).forEach(([game, list]) => {
-          const myScore = Number(userState.bestScoresPerGame[game]) || 0;
-          const merged = [...list];
-          if (myScore > 0) merged.push({ n: me, s: myScore });
-          const positiveList = merged.filter((item) => Number(item.s) > 0).sort((a, b) => b.s - a.s);
-          if (positiveList.length === 0) return;
+      gamesCol.innerHTML = "";
+      Object.entries(window.globalRivals).forEach(([game, list]) => {
+        const myScore = Number(userState.bestScoresPerGame[game]) || 0;
+        const merged = [...list];
+        if (myScore > 0) merged.push({ n: me, s: myScore });
+        const positiveList = merged.filter((item) => Number(item.s) > 0).sort((a, b) => b.s - a.s);
+        if (positiveList.length === 0) return;
 
-          const box = document.createElement("div");
-          box.className = "ms-item-row";
-          box.style.flexDirection = "column";
-          box.style.alignItems = "stretch";
-          box.innerHTML = `<h4 style="color:var(--cyan);">${game}</h4>` + positiveList.map((r, i) => {
-            const isMe = r.n === me && myScore > 0;
-            return `<div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-top:5px; padding:6px 10px; border-radius:8px; border:${isMe ? "1.5px solid var(--purple-electric)" : "1px solid transparent"}; background:${isMe ? "rgba(163,53,255,0.34)" : "rgba(9,13,28,0.5)"}; color:#fff;"><strong>#${i + 1} ${r.n}${isMe ? " ★ (Tu)" : ""}</strong><strong style="color:${isMe ? "var(--green-neon)" : "var(--cyan)"};">${r.s} pts</strong></div>`;
-          }).join("");
-          container.appendChild(box);
-        });
-      }
+        const box = document.createElement("div");
+        box.className = "ms-item-row";
+        box.style.flexDirection = "column";
+        box.style.alignItems = "stretch";
+        box.innerHTML = `<h4 style="color:var(--cyan);">${game}</h4>` + positiveList.map((r, i) => {
+          const isMe = r.n === me && myScore > 0;
+          return `<div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-top:5px; padding:6px 10px; border-radius:8px; border:${isMe ? "1.5px solid var(--purple-electric)" : "1px solid transparent"}; background:${isMe ? "rgba(163,53,255,0.34)" : "rgba(9,13,28,0.5)"}; color:#fff;"><strong>#${i + 1} ${r.n}${isMe ? " ★ (Tu)" : ""}</strong><strong style="color:${isMe ? "var(--green-neon)" : "var(--cyan)"};">${r.s} pts</strong></div>`;
+        }).join("");
+        gamesCol.appendChild(box);
+      });
     }
 
     function selectFullGameCat(cat, btn) {
@@ -2902,17 +3270,17 @@
 
     function renderAvatarInto(container, isBig = false, isHeader = false) {
       if (!container) return;
-      const val = userState.avatar || "Image/Profilo1.jpg";
+      const val = userState.avatar || DEFAULT_PROFILE_IMAGE;
       if (userState.avatarIsEmoji || (!val.includes("/") && !val.startsWith("http") && !val.startsWith("data:"))) {
         const cls = isBig ? "profile-big-emoji" : isHeader ? "header-avatar-emoji" : "profile-avatar-emoji";
         container.innerHTML = `<span class="${cls}">${val}</span>`;
       } else {
-        container.innerHTML = `<img src="${val}" alt="Avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;" onerror="this.outerHTML='<span class=\\'profile-avatar-emoji\\'>⚡</span>'" />`;
+        container.innerHTML = `<img src="${val}" alt="Avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;" onerror="this.onerror=null; this.src='${DEFAULT_PROFILE_IMAGE}';" />`;
       }
     }
 
     function setAvatarValue(val, isEmoji) {
-      userState.avatar = val;
+      userState.avatar = val || DEFAULT_PROFILE_IMAGE;
       userState.avatarIsEmoji = Boolean(isEmoji);
       userState.achievements.customProfile = true;
       saveState();
@@ -2937,53 +3305,67 @@
       reader.readAsDataURL(file);
     }
 
+    /* High-DPI (devicePixelRatio) Canvas Charts */
+    function prepareHiDpiCanvas(canvas) {
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+      const cssW = Math.max(240, Math.floor(rect.width || canvas.parentElement?.clientWidth || 340));
+      const cssH = Math.max(150, Math.floor(rect.height || 195));
+      if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
+        canvas.width = Math.floor(cssW * dpr);
+        canvas.height = Math.floor(cssH * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+      return { ctx, w: cssW, h: cssH };
+    }
+
     function drawProfileCharts() {
-      const donutCanvas = document.getElementById("chartWinsDonut");
-      if (donutCanvas) {
-        const ctx = donutCanvas.getContext("2d");
-        const w = donutCanvas.width, h = donutCanvas.height;
-        ctx.clearRect(0, 0, w, h);
+      const donutPrep = prepareHiDpiCanvas(document.getElementById("chartWinsDonut"));
+      if (donutPrep) {
+        const { ctx, w, h } = donutPrep;
         const totalWins = Object.values(userState.winsPerGame).reduce((a, b) => a + (Number(b) || 0), 0);
         const otherMatches = Math.max(0, (userState.gamesPlayed || 0) - totalWins);
         const total = Math.max(1, totalWins + otherMatches);
         const winAngle = (totalWins / total) * Math.PI * 2;
-        const cx = w / 2, cy = h / 2 + 6, r = 62;
+        const cx = w / 2, cy = h / 2 + 10, r = Math.min(w, h) * 0.28;
 
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.strokeStyle = "#ff3b5c";
-        ctx.lineWidth = 22;
+        ctx.lineWidth = 20;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + winAngle);
         ctx.strokeStyle = "#20e69a";
-        ctx.lineWidth = 22;
+        ctx.lineWidth = 20;
         ctx.stroke();
 
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 14px Inter, sans-serif";
+        ctx.font = "700 14px Inter, system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(`${totalWins}V / ${otherMatches}A`, cx, cy + 5);
+        ctx.textBaseline = "middle";
+        ctx.fillText(`${totalWins}V / ${otherMatches}A`, cx, cy);
 
-        ctx.font = "11px Inter, sans-serif";
+        ctx.font = "600 11px Inter, system-ui, sans-serif";
         ctx.fillStyle = "#20e69a";
-        ctx.fillText("● Vittorie", cx - 55, 16);
+        ctx.fillText("● Vittorie", cx - 58, 16);
         ctx.fillStyle = "#ff3b5c";
-        ctx.fillText("● Altre/Sconfitte", cx + 55, 16);
+        ctx.fillText("● Altre/Sconfitte", cx + 58, 16);
       }
 
-      const lineCanvas = document.getElementById("chartLevelLine");
-      if (lineCanvas) {
-        const ctx = lineCanvas.getContext("2d");
-        const w = lineCanvas.width, h = lineCanvas.height;
-        ctx.clearRect(0, 0, w, h);
+      const linePrep = prepareHiDpiCanvas(document.getElementById("chartLevelLine"));
+      if (linePrep) {
+        const { ctx, w, h } = linePrep;
         const curLvl = Math.floor(userState.xp / 300) + 1;
         const ptsCount = Math.min(8, Math.max(2, curLvl));
-        const padL = 34, padR = 20, padT = 26, padB = 34;
+        const padL = 36, padR = 20, padT = 24, padB = 34;
         const plotW = w - padL - padR, plotH = h - padT - padB;
 
-        ctx.strokeStyle = "rgba(146,150,170,0.16)";
+        ctx.strokeStyle = "rgba(146,150,170,0.18)";
         ctx.lineWidth = 1;
         for (let i = 0; i <= 3; i++) {
           const y = padT + (plotH / 3) * i;
@@ -3015,55 +3397,150 @@
 
         ctx.fillStyle = "#f5b82e";
         coords.forEach((p) => {
-          ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4.2, 0, Math.PI * 2); ctx.fill();
         });
 
         ctx.fillStyle = "#9296aa";
-        ctx.font = "11px Inter, sans-serif";
+        ctx.font = "600 11px Inter, system-ui, sans-serif";
         ctx.textAlign = "left";
         ctx.fillText("Liv. 1", padL, h - 10);
         ctx.textAlign = "right";
         ctx.fillText(`Attuale (Lv.${curLvl})`, w - padR, h - 10);
       }
 
-      const barCanvas = document.getElementById("chartGameTimeBar");
-      if (barCanvas) {
-        const ctx = barCanvas.getContext("2d");
-        const w = barCanvas.width, h = barCanvas.height;
-        ctx.clearRect(0, 0, w, h);
+      const barPrep = prepareHiDpiCanvas(document.getElementById("chartGameTimeBar"));
+      if (barPrep) {
+        const { ctx, w, h } = barPrep;
         const entries = Object.entries(userState.playsPerGame || {})
           .filter(([, plays]) => Number(plays) > 0)
           .slice(0, 8);
         const items = entries.length > 0 ? entries : [["Non Fidarti", 1], ["Unos", 1], ["Word Rush", 1]];
         const maxMin = Math.max(5, ...items.map(([, p]) => Number(p) * 5));
-        const padL = 28, padR = 14, padT = 22, padB = 34;
+        const padL = 32, padR = 16, padT = 22, padB = 34;
         const plotW = w - padL - padR, plotH = h - padT - padB;
         const slotW = plotW / items.length;
-        const barW = Math.min(28, slotW * 0.58);
+        const barW = Math.min(32, slotW * 0.56);
 
         items.forEach(([title, plays], idx) => {
           const mins = (Number(plays) || 0) * 5;
-          const bh = Math.max(4, (mins / maxMin) * plotH);
+          const bh = Math.max(6, (mins / maxMin) * plotH);
           const x = padL + idx * slotW + (slotW - barW) / 2;
           const y = padT + plotH - bh;
 
           ctx.fillStyle = "#21d9f5";
           ctx.fillRect(x, y, barW, bh);
 
-          ctx.fillStyle = "#9296aa";
-          ctx.font = "10px Inter, sans-serif";
+          ctx.fillStyle = "#f2f1fa";
+          ctx.font = "600 10px Inter, system-ui, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText(String(title).slice(0, 7), x + barW / 2, h - 12);
+          ctx.fillText(`${mins}m`, x + barW / 2, y - 6);
+
+          ctx.fillStyle = "#9296aa";
+          ctx.fillText(String(title).slice(0, 9), x + barW / 2, h - 12);
+        });
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      if (currentView === "profile") drawProfileCharts();
+    });
+
+    function toggleGuestProfileMode() {
+      guestProfileRegisterMode = !guestProfileRegisterMode;
+      document.getElementById("guestAuthError").textContent = "";
+      const isReg = guestProfileRegisterMode;
+      document.getElementById("guestAuthHeading").textContent = isReg
+        ? "📝 REGISTRAZIONE NUOVO ACCOUNT"
+        : "🔐 ACCESSO ACCOUNT ESISTENTE";
+      document.getElementById("guestSwitchModeBtn").textContent = isReg
+        ? "Hai già un account? Accedi"
+        : "Non hai un account? Registrati";
+      document.getElementById("guestRegUsername").style.display = isReg ? "block" : "none";
+      document.getElementById("guestPrivacyLabel").style.display = isReg ? "flex" : "none";
+      document.getElementById("guestPrimarySubmitBtn").textContent = isReg
+        ? "Completa Registrazione"
+        : "Accedi all'Account";
+    }
+
+    function handleGuestProfileSubmit() {
+      const uname = (document.getElementById("guestRegUsername")?.value || "").trim();
+      const email = (document.getElementById("guestRegEmail")?.value || "").trim();
+      const pass = (document.getElementById("guestRegPassword")?.value || "").trim();
+      const privOk = Boolean(document.getElementById("guestPrivacyCheckbox")?.checked);
+      const errEl = document.getElementById("guestAuthError");
+      if (errEl) errEl.textContent = "";
+
+      if (!email || !pass) {
+        if (errEl) errEl.textContent = "Inserisci email e password.";
+        return;
+      }
+
+      if (guestProfileRegisterMode) {
+        if (!uname) {
+          if (errEl) errEl.textContent = "Inserisci un GamerTag (Username).";
+          return;
+        }
+        if (!privOk) {
+          if (errEl) errEl.textContent = "Devi accettare l'Informativa sulla Privacy per registrarti.";
+          return;
+        }
+        userState.privacyAccepted = true;
+        if (!isFirebaseActive || !auth) {
+          userState.username = uname;
+          currentUser = { uid: "local_" + Date.now(), email };
+          saveState();
+          showAuthUI(true);
+          showToast("🎉 Registrazione completata!");
+          return;
+        }
+        auth.createUserWithEmailAndPassword(email, pass).then((cred) => {
+          currentUser = cred.user;
+          userState.username = uname;
+          userState.avatar = userState.avatar || DEFAULT_PROFILE_IMAGE;
+          userState.privacyAccepted = true;
+          db.ref("users/" + cred.user.uid).set(userState).catch(() => {});
+          showAuthUI(true);
+          saveState();
+          showToast("🎉 Account registrato con successo!");
+        }).catch((e) => {
+          if (errEl) errEl.textContent = e.message;
+        });
+      } else {
+        if (!isFirebaseActive || !auth) {
+          currentUser = { uid: "local_" + Date.now(), email };
+          showAuthUI(true);
+          updateUI();
+          showToast("✅ Accesso effettuato!");
+          return;
+        }
+        auth.signInWithEmailAndPassword(email, pass).then((cred) => {
+          currentUser = cred.user;
+          showAuthUI(true);
+          showToast("✅ Accesso effettuato!");
+        }).catch(() => {
+          if (errEl) errEl.textContent = "Credenziali non valide.";
         });
       }
     }
 
     function renderFullProfile() {
+      const loggedIn = Boolean(currentUser);
+      const guestScreen = document.getElementById("profileGuestScreen");
+      const authScreen = document.getElementById("profileAuthenticatedScreen");
+      if (guestScreen) guestScreen.style.display = loggedIn ? "none" : "flex";
+      if (authScreen) authScreen.style.display = loggedIn ? "flex" : "none";
+
+      if (!loggedIn) {
+        renderAvatarInto(document.getElementById("guestBigAvatarWrap"), true, false);
+        return;
+      }
+
       renderAvatarInto(document.getElementById("fullProfileAvatarWrap"), true, false);
       const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
 
       const xp = userState.xp;
       const lvl = Math.floor(xp / 300) + 1;
+      const pct = Math.round(((xp % 300) / 300) * 100);
       let rank = "[0x00] Ghost in Shell";
       if (lvl >= 3) rank = "[0x01] Syntax Wraith";
       if (lvl >= 6) rank = "[0x02] Neural Overclock";
@@ -3075,12 +3552,14 @@
       const winrate = userState.gamesPlayed > 0 ? Math.min(100, Math.round((totalWins / userState.gamesPlayed) * 100)) : 0;
       const achTotal = Object.keys(userState.achievements).length;
       const achUnlocked = Object.values(userState.achievements).filter(Boolean).length;
-      const isOnline = navigator.onLine && isFirebaseActive;
+      const isOnline = navigator.onLine && (isFirebaseActive || Boolean(currentUser));
 
       setT("fullProfileName", userState.username);
       setT("fullProfileRank", rank);
       setT("fullProfileConnBadge", isOnline ? "Online" : "Locale");
       setT("fullProfileBadgesSummary", `Badge sbloccati: ${achUnlocked} / ${achTotal}`);
+      const lvlBar = document.getElementById("fullProfileLevelBar");
+      if (lvlBar) lvlBar.style.width = `${pct}%`;
 
       setT("profKpiXp", xp.toLocaleString());
       setT("profKpiLvl", String(lvl));
@@ -3117,8 +3596,6 @@
           });
         }
       }
-
-      drawProfileCharts();
     }
 
     function renderPrivacyView() {
@@ -3250,6 +3727,10 @@
       if (authSec) authSec.style.display = loggedIn ? "none" : "flex";
       if (userSec) userSec.style.display = loggedIn ? "flex" : "none";
       syncAccountProfileModal();
+      if (currentView === "profile") {
+        renderFullProfile();
+        requestAnimationFrame(() => drawProfileCharts());
+      }
     }
 
     function toggleFullAuthMode() {
@@ -3295,6 +3776,7 @@
         auth.createUserWithEmailAndPassword(email, pass).then((cred) => {
           currentUser = cred.user;
           userState.username = uname;
+          userState.avatar = userState.avatar || DEFAULT_PROFILE_IMAGE;
           userState.privacyAccepted = true;
           db.ref("users/" + cred.user.uid).set(userState).catch(() => {});
           showAuthUI(true); saveState();
@@ -3337,6 +3819,7 @@
         auth.createUserWithEmailAndPassword(email, pass).then((cred) => {
           currentUser = cred.user;
           userState.username = uname;
+          userState.avatar = userState.avatar || DEFAULT_PROFILE_IMAGE;
           userState.privacyAccepted = true;
           db.ref("users/" + cred.user.uid).set(userState).catch(() => {});
           showAuthUI(true); saveState();
@@ -3464,10 +3947,12 @@
       } else { showToast("⚠️ Credenziali admin non valide."); }
     }
 
+    window.masterSabbaAdminUnlocked = false;
     function verifyFinalPin() {
       if (document.getElementById("adminSecondPin").value.trim() === atob("NTYxMjA4NTQyNjc5ODA2")) {
         document.getElementById("adminSecondAuthSection").style.display = "none";
         document.getElementById("adminPanelSection").style.display = "flex";
+        window.masterSabbaAdminUnlocked = true;
         showToast("🔴 Terminale Admin sbloccato.");
       } else { showToast("⚠️ PIN finale non valido."); }
     }
@@ -3504,29 +3989,35 @@
       showToast("📢 Avviso inviato!");
     }
     function adminSetTournamentGame() {
+      if (!window.masterSabbaAdminUnlocked) { showToast("⛔ Solo un amministratore può cambiare il torneo."); return; }
       const g = document.getElementById("adminGameSelector").value;
-      try { localStorage.setItem("forced_tournament_game", g); } catch {}
+      if (!eligibleTournamentGames.includes(g)) return;
+      localStorage.setItem("forced_tournament_game", g);
       window.forcedTournamentGame = g;
-      if (db) db.ref("settings/forcedTournament").set(g).catch(() => {});
-      const tid = findGameIdByTitle(g);
-      activeHeroGameId = tid;
-      setHeroGame(tid, true);
-      updateUI();
-      showToast(`⚔️ Torneo impostato su ${g}`);
+      if (db) db.ref("activeTournamentGame").set(g).catch(() => {});
+      updateUI(); showToast(`🏆 Gioco del torneo impostato: ${g}`);
     }
     function adminCreateCode() {
-      const c = document.getElementById("newPromoCode").value.trim().toUpperCase();
-      const v = parseInt(document.getElementById("newPromoVal").value, 10);
-      if (!c || !v || !db) return;
-      db.ref("promoCodes/" + c).set({ xp: v, singleUse: true, createdAt: Date.now() }).catch(() => {});
-      showToast(`🔑 Promo ${c} (+${v} XP) creata!`);
+      const code = document.getElementById("newPromoCode").value.trim().toUpperCase();
+      const val = parseInt(document.getElementById("newPromoVal").value, 10) || 1000;
+      if (!code || !db) return;
+      db.ref("promoCodes/" + code).set({ xp: val, singleUse: true }).then(() => {
+        document.getElementById("newPromoCode").value = "";
+        document.getElementById("newPromoVal").value = "";
+        showToast(`🎟️ Codice ${code} (+${val} XP) creato!`);
+      }).catch(() => {});
     }
 
     function updateUI() {
+      document.body.classList.remove("theme-matrix", "theme-synthwave", "theme-gold");
+      if (userState.activeTheme && userState.activeTheme !== "default") {
+        document.body.classList.add("theme-" + userState.activeTheme);
+      }
+
       const xp = userState.xp;
       const lvl = Math.floor(xp / 300) + 1;
-      const curXp = xp % 300;
-      const pct = Math.round((curXp / 300) * 100);
+      const xpInLvl = xp % 300;
+      const pct = Math.round((xpInLvl / 300) * 100);
 
       let rank = "[0x00] Ghost in Shell";
       if (lvl >= 3) rank = "[0x01] Syntax Wraith";
@@ -3535,266 +4026,228 @@
       if (lvl >= 15) rank = "[0x04] Sabba Singularity";
       if (userState.inventory.title_hacker) rank = "[ROOT] Network Architect";
 
-      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-
-      setText("homeUsername", userState.username);
-      setText("cardUsername", userState.username);
-      const uInp = document.getElementById("fullUsernameInput");
-      if (uInp) uInp.value = userState.username;
-      setText("homeRankBadge", rank.split("] ")[1] || rank);
-      setText("cardRank", rank);
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT("homeUsername", userState.username);
+      setT("cardUsername", userState.username);
+      setT("homeRankBadge", rank);
+      setT("cardRank", rank);
+      setT("homeLevelText", `Level ${lvl}`);
+      setT("homeLevelPct", `${pct}%`);
+      setT("homeXpText", `${xpInLvl} / 300 XP`);
+      const xpBar = document.getElementById("homeXpBar");
+      if (xpBar) xpBar.style.width = `${pct}%`;
 
       renderAvatarInto(document.getElementById("sidebarAvatarWrap"), false, false);
       renderAvatarInto(document.getElementById("headerAvatarContent"), false, true);
       renderAvatarInto(document.getElementById("dashAvatarWrap"), false, false);
 
-      const isOnline = navigator.onLine && (isFirebaseActive || Boolean(currentUser));
       const connDot = document.getElementById("headerConnectionDot");
       if (connDot) {
+        const isOnline = navigator.onLine && (isFirebaseActive || Boolean(currentUser));
         connDot.classList.toggle("is-offline", !isOnline);
-        connDot.title = isOnline ? "Online" : "Offline";
+        connDot.title = isOnline ? "Online" : "Offline / Locale";
       }
-
-      setText("homeLevelText", `Level ${lvl}`);
-      setText("homeLevelPct", `${pct}%`);
-      setText("homeXpText", `${curXp} / 300 XP`);
-      const xpBar = document.getElementById("homeXpBar");
-      if (xpBar) xpBar.style.width = `${pct}%`;
 
       const totalWins = Object.values(userState.winsPerGame).reduce((a, b) => a + (Number(b) || 0), 0);
       const winrate = userState.gamesPlayed > 0 ? Math.min(100, Math.round((totalWins / userState.gamesPlayed) * 100)) : 0;
-      setText("stXp", xp.toLocaleString());
-      setText("stGames", userState.gamesPlayed);
-      setText("stWins", totalWins);
-      setText("stWinrate", `${winrate}%`);
-      setText("fullShopXpDisplay", `${xp.toLocaleString()} XP`);
+
+      setT("stXp", xp.toLocaleString());
+      setT("stGames", String(userState.gamesPlayed));
+      setT("stWins", String(totalWins));
+      setT("stWinrate", `${winrate}%`);
 
       let fav = "Non Fidarti", maxP = 0;
       Object.entries(userState.playsPerGame).forEach(([g, p]) => { if (p > maxP) { maxP = p; fav = g; } });
-      setText("cardTopGame", fav);
-      setText("cardTopPlays", `${maxP} partite`);
-      const favId = findGameIdByTitle(fav);
-      const favGame = gameDataMap[favId] || gameDataMap["non-fidarti"];
+      setT("cardTopGame", fav);
+      setT("cardTopPlays", `${maxP} partite`);
+
+      const favEntry = Object.values(gameDataMap).find((g) => g.title === fav);
       const topImg = document.getElementById("topPlayedImg");
-      if (topImg) {
-        topImg.dataset.basename = favGame.img;
+      if (topImg && favEntry) {
+        topImg.dataset.basename = favEntry.img;
         topImg.dataset.attempt = "0";
         topImg.style.display = "block";
-        topImg.src = `Image/${favGame.img}.png`;
+        topImg.src = `Image/${favEntry.img}.png`;
       }
       const topBtn = document.getElementById("topPlayedBtn");
-      if (topBtn) topBtn.onclick = (e) => registerPlay(e, favId);
-
-      renderCollectionList();
-
-      const cbWins = Number(userState.winsPerGame["Code Breaker"]) || 0;
-      const fkWins = Number(userState.winsPerGame["Free the Key"]) || 0;
-      const trWins = Number(userState.winsPerGame["Tris Battle"]) || 0;
-      const labRuns = Number(userState.playsPerGame["Neural Glitch"]) || 0;
-
-      setText("act-code-breaker", `${cbWins} vittorie`);
-      setText("act-free-key", `${fkWins} vittorie`);
-      setText("act-tris", `${trWins} vittorie`);
-      setText("act-lab", `${labRuns} run`);
-
-      const setW = (id, w) => { const el = document.getElementById(id); if (el) el.style.width = w; };
-      setW("actbar-code-breaker", Math.min(100, 15 + cbWins * 15) + "%");
-      setW("actbar-free-key", Math.min(100, 15 + fkWins * 15) + "%");
-      setW("actbar-tris", Math.min(100, 15 + trWins * 15) + "%");
-      setW("actbar-lab", Math.min(100, 15 + labRuns * 20) + "%");
-
-      setText("full_count_2x", userState.purchaseCounts.booster_2x || 0);
-      setText("full_count_3x", userState.purchaseCounts.booster_3x || 0);
-      setText("fullLevelUpgradeVal", userState.levelUpgrade || 1);
-      setText("full_btn_shop_2x", `${getShopPrice("booster_2x").toLocaleString()} XP`);
-      setText("full_btn_shop_3x", `${getShopPrice("booster_3x").toLocaleString()} XP`);
-
-      const lvlUpBtn = document.getElementById("full_btn_shop_lvl");
-      if (lvlUpBtn) {
-        if (userState.levelUpgrade >= MAX_LEVEL_UPGRADE) {
-          lvlUpBtn.textContent = "MAXED";
-          lvlUpBtn.disabled = true;
-        } else {
-          lvlUpBtn.textContent = `${getShopPrice("level_upgrade").toLocaleString()} XP`;
-          lvlUpBtn.disabled = false;
-        }
+      if (topBtn) {
+        const gid = findGameIdByTitle(fav);
+        topBtn.onclick = (ev) => registerPlay(ev, gid);
       }
 
-      const hackBtn = document.getElementById("full_btn_shop_hacker");
-      if (hackBtn && userState.inventory.title_hacker) {
-        hackBtn.textContent = "SBLOCCATO";
-        hackBtn.disabled = true;
-      }
-
-      ["matrix", "synthwave", "gold"].forEach((tKey) => {
-        const b = document.getElementById("full_btn_theme_" + tKey);
-        if (b && userState.inventory["theme_" + tKey]) {
-          b.textContent = userState.activeTheme === tKey ? "ATTIVO" : "EQUIPAGGIA";
-        }
-      });
-
-      document.body.classList.remove("theme-matrix", "theme-synthwave", "theme-gold");
-      if (userState.activeTheme && userState.activeTheme !== "default") {
-        document.body.classList.add("theme-" + userState.activeTheme);
-      }
-      setText("fullShopThemeName", (userState.activeTheme || "default").toUpperCase());
-      setText("settingsLiveThemeText", (userState.activeTheme || "default").toUpperCase());
-
-      const achMap = {
-        firstPlay: "ach-firstPlay",
-        firstVote: "ach-firstVote",
-        labTester: "ach-labTester",
-        nightOwl: "ach-nightOwl",
-        winStreak: "ach-winStreak"
+      const actSet = (id, barId, val, unit) => {
+        const n = Number(val) || 0;
+        setT(id, `${n} ${unit}`);
+        const b = document.getElementById(barId);
+        if (b) b.style.width = `${Math.min(100, 15 + n * 18)}%`;
       };
-      Object.entries(achMap).forEach(([k, elId]) => {
-        const el = document.getElementById(elId);
-        if (el) el.classList.toggle("is-locked", !userState.achievements?.[k]);
-      });
+      actSet("act-code-breaker", "actbar-code-breaker", userState.winsPerGame["Code Breaker"], "vittorie");
+      actSet("act-free-key", "actbar-free-key", userState.winsPerGame["Free the Key"], "vittorie");
+      actSet("act-tris", "actbar-tris", userState.winsPerGame["Tris Battle"], "vittorie");
+      actSet("act-lab", "actbar-lab", userState.playsPerGame["Neural Glitch"], "run");
 
       const cd = 86400000;
-      const wheelSub = document.getElementById("homeWheelStatus");
-      const notifWheel = document.getElementById("notifWheelSub");
-      const wheelCd = document.getElementById("homeWheelCountdown");
-      if (userState.lastGachaClaim && Date.now() - userState.lastGachaClaim < cd) {
-        const rem = cd - (Date.now() - userState.lastGachaClaim);
-        const remStr = `${Math.floor(rem / 3600000)}h ${Math.floor((rem % 3600000) / 60000)}m`;
-        if (wheelSub) wheelSub.textContent = `Prossimo giro tra ${remStr}`;
-        if (notifWheel) notifWheel.textContent = `Prossimo giro tra ${remStr}`;
-        if (wheelCd) wheelCd.textContent = remStr;
+      const elapsed = userState.lastGachaClaim ? Date.now() - userState.lastGachaClaim : cd;
+      const ready = elapsed >= cd;
+      const wFill = document.getElementById("homeWheelFill");
+      if (wFill) wFill.style.width = `${Math.min(100, Math.round((elapsed / cd) * 100))}%`;
+      if (ready) {
+        setT("homeWheelStatus", "Giro gratuito pronto · Vinci fino a +5.000 XP o Booster 3x");
+        setT("homeWheelStatusLabel", "Disponibile ora");
+        setT("homeWheelCountdown", "Pronto ora");
+        setT("notifWheelSub", "Il tuo giro giornaliero è pronto!");
       } else {
-        if (wheelSub) wheelSub.textContent = "Giro gratuito pronto · Vinci fino a +5.000 XP o Booster 3x";
-        if (notifWheel) notifWheel.textContent = "Il tuo giro giornaliero è pronto!";
-        if (wheelCd) wheelCd.textContent = "Pronto ora";
+        const rem = cd - elapsed;
+        const h = Math.floor(rem / 3600000);
+        const m = Math.floor((rem % 3600000) / 60000);
+        setT("homeWheelStatus", `Prossimo giro tra ${h}h ${m}m`);
+        setT("homeWheelStatusLabel", "In ricarica (24h)");
+        setT("homeWheelCountdown", `${h}h ${m}m`);
+        setT("notifWheelSub", `Prossimo giro tra ${h}h ${m}m.`);
       }
 
-      const tourneyTitle = getActiveTournamentGame();
-      setText("notifTourneyTitle", `Torneo Settimanale: ${tourneyTitle}`);
-      setHeroGame(activeHeroGameId, activeHeroGameId === findGameIdByTitle(tourneyTitle));
+      Object.entries(userState.achievements || {}).forEach(([k, v]) => {
+        const el = document.getElementById("ach-" + k);
+        if (el) el.classList.toggle("is-locked", !v);
+      });
+
+      const p2x = getShopPrice("booster_2x"), p3x = getShopPrice("booster_3x"), pLvl = getShopPrice("level_upgrade");
+      setT("fullShopXpDisplay", `${xp.toLocaleString()} XP`);
+      setT("shopActiveMultDisplay", `${getActiveXpMultiplier()}x XP`);
+      setT("shopLvlBonusDisplay", `+${((Math.max(1, Number(userState.levelUpgrade) || 1) - 1) * 5)}% XP`);
+      const ownedBoosters = (Number(userState.purchaseCounts?.booster_2x) || 0) + (Number(userState.purchaseCounts?.booster_3x) || 0);
+      setT("shopOwnedBoostersDisplay", String(ownedBoosters));
+      setT("fullShopThemeName", (userState.activeTheme || "default").toUpperCase());
+
+      setT("full_count_2x", String(userState.purchaseCounts.booster_2x || 0));
+      setT("full_count_3x", String(userState.purchaseCounts.booster_3x || 0));
+      setT("fullLevelUpgradeVal", String(userState.levelUpgrade || 1));
+      setT("full_btn_shop_2x", `${p2x.toLocaleString()} XP`);
+      setT("full_btn_shop_3x", `${p3x.toLocaleString()} XP`);
+
+      const bLvlFull = document.getElementById("full_btn_shop_lvl");
+      if (bLvlFull) {
+        if (userState.levelUpgrade >= MAX_LEVEL_UPGRADE) { bLvlFull.textContent = "MAX LEVEL"; bLvlFull.disabled = true; }
+        else { bLvlFull.textContent = `${pLvl.toLocaleString()} XP`; bLvlFull.disabled = false; }
+      }
+      const bHackFull = document.getElementById("full_btn_shop_hacker");
+      if (bHackFull) {
+        bHackFull.textContent = userState.inventory.title_hacker ? "OWNED ✓" : "3,000 XP";
+        bHackFull.disabled = Boolean(userState.inventory.title_hacker);
+      }
+
+      [["matrix", 3500], ["synthwave", 4500], ["gold", 6000]].forEach(([tKey, cost]) => {
+        const owned = Boolean(userState.inventory["theme_" + tKey]);
+        const equipped = userState.activeTheme === tKey;
+        const label = equipped ? "EQUIPPED ✓" : (owned ? "EQUIP" : `${cost.toLocaleString()} XP`);
+        const btnFull = document.getElementById("full_btn_theme_" + tKey);
+        if (btnFull) btnFull.textContent = label;
+      });
+
+      const uInpFull = document.getElementById("fullUsernameInput");
+      if (uInpFull && document.activeElement !== uInpFull) uInpFull.value = userState.username;
+
+      renderCollectionList();
+      const tGame = getActiveTournamentGame();
+      setT("notifTourneyTitle", `Torneo: ${tGame}`);
+      setHeroGame(findGameIdByTitle(tGame), true);
     }
 
-    function setupNavigation() {
+    document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll("#sidebarNav .nav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          switchView(btn.dataset.nav);
+        btn.addEventListener("click", () => switchView(btn.dataset.nav));
+      });
+
+      const searchInp = document.getElementById("searchInput");
+      if (searchInp) {
+        searchInp.addEventListener("input", () => {
+          const q = searchInp.value.trim().toLowerCase();
+          document.querySelectorAll("#collectionList .collection-card").forEach((c) => {
+            c.style.display = !q || c.textContent.toLowerCase().includes(q) ? "flex" : "none";
+          });
         });
-      });
+      }
 
-      document.getElementById("launchGameBtn")?.addEventListener("click", (e) => {
-        registerPlay(e, activeHeroGameId);
-      });
+      const launchBtn = document.getElementById("launchGameBtn");
+      if (launchBtn) launchBtn.addEventListener("click", (ev) => registerPlay(ev, activeHeroGameId));
 
-      document.getElementById("bookmarkBtn")?.addEventListener("click", () => {
-        const idx = userState.bookmarks.indexOf(activeHeroGameId);
-        if (idx >= 0) {
-          userState.bookmarks.splice(idx, 1);
-          savedFirstCollection = false;
-          showToast("Rimosso dai salvati");
-        } else {
-          userState.bookmarks.unshift(activeHeroGameId);
-          savedFirstCollection = true;
-          showToast("★ Salvato in collezione!");
-        }
-        saveState();
-      });
+      const bmBtn = document.getElementById("bookmarkBtn");
+      if (bmBtn) {
+        bmBtn.addEventListener("click", () => {
+          const idx = userState.bookmarks.indexOf(activeHeroGameId);
+          if (idx === -1) {
+            userState.bookmarks.push(activeHeroGameId);
+            savedFirstCollection = true;
+            showToast("★ Salvato in collezione!");
+          } else {
+            userState.bookmarks.splice(idx, 1);
+            showToast("Rimosso dalla collezione.");
+          }
+          saveState();
+        });
+      }
 
-      document.getElementById("notifBtn")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        document.getElementById("notifPopover")?.classList.toggle("is-open");
-      });
-
-      document.addEventListener("click", (e) => {
-        const pop = document.getElementById("notifPopover");
-        const btn = document.getElementById("notifBtn");
-        if (pop && !pop.contains(e.target) && btn && !btn.contains(e.target)) {
-          pop.classList.remove("is-open");
-        }
-      });
+      const notifBtn = document.getElementById("notifBtn");
+      const notifPop = document.getElementById("notifPopover");
+      if (notifBtn && notifPop) {
+        notifBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          notifPop.classList.toggle("is-open");
+        });
+        document.addEventListener("click", (ev) => {
+          if (!notifPop.contains(ev.target) && ev.target !== notifBtn) notifPop.classList.remove("is-open");
+        });
+      }
 
       document.querySelectorAll(".ms-modal-overlay").forEach((ov) => {
-        ov.addEventListener("click", (e) => {
-          if (e.target === ov) closeModal(ov.id);
+        ov.addEventListener("click", (ev) => {
+          if (ev.target === ov) ov.classList.remove("is-open");
         });
-      });
-
-      document.getElementById("searchInput")?.addEventListener("input", (e) => {
-        const q = e.target.value.trim().toLowerCase();
-        if (!q) return;
-        const match = Object.entries(gameDataMap).find(([, g]) => g.title.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q));
-        if (match) {
-          setHeroGame(match[0], match[1].title.toLowerCase() === getActiveTournamentGame().toLowerCase());
-          renderCollectionList();
-        }
       });
 
       window.addEventListener("online", () => updateUI());
       window.addEventListener("offline", () => updateUI());
-    }
 
-    function initFirebaseListeners() {
-      if (!isFirebaseActive || !auth || !db) {
-        showAuthUI(false);
-        return;
+      if (isFirebaseActive && auth && db) {
+        auth.onAuthStateChanged((user) => {
+          currentUser = user;
+          if (user) {
+            showAuthUI(true);
+            db.ref("users/" + user.uid).on("value", (snap) => {
+              if (snap.exists()) {
+                userState = normalizeState({ ...userState, ...snap.val() });
+                saveState();
+              }
+            });
+          } else {
+            showAuthUI(false);
+          }
+          updateUI();
+        });
+
+        db.ref("activeTournamentGame").on("value", (snap) => {
+          if (snap.exists() && eligibleTournamentGames.includes(snap.val())) {
+            window.forcedTournamentGame = snap.val();
+            localStorage.setItem("forced_tournament_game", snap.val());
+            updateUI();
+          }
+        });
+
+        db.ref("broadcast").on("value", (snap) => {
+          if (snap.exists()) {
+            const b = snap.val();
+            if (b && b.timestamp && Date.now() - b.timestamp < 86400000) {
+              showToast(`📢 ${b.title || "Avviso"}: ${b.message}`);
+            }
+          }
+        });
       }
 
-      db.ref("settings/forcedTournament").on("value", (snap) => {
-        if (snap.exists() && snap.val()) {
-          window.forcedTournamentGame = snap.val();
-          try { localStorage.setItem("forced_tournament_game", snap.val()); } catch {}
-          const tid = findGameIdByTitle(snap.val());
-          activeHeroGameId = tid;
-          setHeroGame(tid, true);
-          updateUI();
-        }
-      }, () => {});
-
-      db.ref("broadcast").on("value", (snap) => {
-        if (!snap.exists()) return;
-        const b = snap.val();
-        if (b && b.timestamp && Date.now() - b.timestamp < 3600000) {
-          showToast(`${b.title || "📢"}: ${b.message}`);
-        }
-      }, () => {});
-
-      auth.onAuthStateChanged((user) => {
-        if (user) {
-          currentUser = user;
-          try { localStorage.setItem("masterhub_logged_user", user.uid); } catch {}
-          showAuthUI(true);
-          db.ref("users/" + user.uid).on("value", (snap) => {
-            if (!snap.exists()) return;
-            const remote = snap.val();
-            if (remote.banned) {
-              handleLogout();
-              showToast("🚫 Account sospeso.");
-              return;
-            }
-            userState = normalizeState({ ...userState, ...remote });
-            try { localStorage.setItem("mastersabba_arcade_v2", JSON.stringify(userState)); } catch {}
-            applyTranslations();
-            applyBehaviorClasses();
-            updateUI();
-          }, () => {});
-        } else {
-          currentUser = null;
-          showAuthUI(false);
-          updateUI();
-        }
-      });
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      setupNavigation();
       applyTranslations();
       applyBehaviorClasses();
-      const tourneyTitle = getActiveTournamentGame();
-      const tourneyId = findGameIdByTitle(tourneyTitle);
-      activeHeroGameId = tourneyId;
-      setHeroGame(tourneyId, true);
-      updateUI();
       renderPrivacyView();
+      updateUI();
       startTimers();
-      initFirebaseListeners();
     });
   </script>
 </body>

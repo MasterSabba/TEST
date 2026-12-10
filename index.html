@@ -10,7 +10,6 @@
   <meta name="apple-mobile-web-app-title" content="Sabba Arcade" />
   <link rel="apple-touch-icon" href="Image/OriginalArcade.jpeg" />
 
-  <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -35,7 +34,6 @@
       --border-glow: rgba(163, 53, 255, 0.65);
     }
 
-    /* Unlockable Shop Themes */
     body.theme-matrix {
       --purple: #00b84c;
       --purple-electric: #00ff66;
@@ -84,7 +82,6 @@
         var(--bg-deep);
     }
 
-    /* ===================== SIDEBAR ===================== */
     .sidebar {
       width: 222px;
       flex: 0 0 222px;
@@ -224,7 +221,6 @@
       transition: width 0.35s ease;
     }
 
-    /* ===================== MAIN AREA ===================== */
     .main-area {
       flex: 1;
       min-width: 0;
@@ -326,7 +322,6 @@
     .notif-item strong { display: block; color: var(--text-main); margin-bottom: 2px; }
     .notif-item span { color: var(--text-muted); font-size: 0.68rem; }
 
-    /* ===================== GRID STRUCTURE ===================== */
     .top-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.82fr) minmax(310px, 1fr);
@@ -358,7 +353,6 @@
     }
     .view-all-btn:hover { color: var(--magenta); text-decoration: underline; }
 
-    /* ===================== ACTIVE TOURNAMENT BANNER ===================== */
     .hero-banner {
       position: relative; border-radius: 14px; border: 1px solid rgba(163, 53, 255, 0.48);
       overflow: hidden; min-height: 282px; padding: 20px 22px;
@@ -414,7 +408,6 @@
     }
     .bookmark-btn.is-saved { background: rgba(132, 40, 232, 0.45); border-color: var(--magenta); color: #fff; }
 
-    /* MISSION PROGRESS WITH TIME LEFT */
     .mission-card {
       position: relative; z-index: 2; width: 196px; flex: 0 0 196px;
       background: rgba(9, 13, 28, 0.82); backdrop-filter: blur(8px);
@@ -440,7 +433,6 @@
     .mission-meta-item strong { color: var(--text-main); font-weight: 800; font-variant-numeric: tabular-nums; }
     .mission-meta-item strong.is-timer { color: #dff8ff; text-shadow: 0 0 10px rgba(33, 217, 245, 0.45); }
 
-    /* ===================== MY COLLECTION ===================== */
     .collection-list { display: flex; flex-direction: column; justify-content: space-between; gap: 9px; flex: 1; }
     .collection-card {
       display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;
@@ -470,7 +462,6 @@
     }
     .col-play-btn:hover { transform: scale(1.04); box-shadow: 0 0 14px rgba(208, 45, 255, 0.65); }
 
-    /* ===================== RECENT ACTIVITIES ===================== */
     .activities-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; flex: 1; }
     .activity-card {
       border-radius: 11px; padding: 14px 9px 12px;
@@ -493,7 +484,6 @@
     .activity-fill { height: 100%; border-radius: 999px; background: var(--act-color); box-shadow: 0 0 8px var(--act-glow); }
     .activity-time { font-size: 0.6rem; color: var(--text-muted); }
 
-    /* ===================== DAILY SPIN & QUICK CHALLENGES ===================== */
     .wheel-box-panel {
       display: flex; align-items: center; gap: 14px; background: var(--bg-inner);
       border: 1px solid rgba(163, 53, 255, 0.25); border-radius: 11px; padding: 12px 14px; flex: 1;
@@ -513,13 +503,8 @@
       box-shadow: 0 0 14px rgba(163, 53, 255, 0.45);
     }
 
-    /* ===================== PLAYER PROFILE ===================== */
     .profile-panel { position: relative; overflow: hidden; }
     .energy-waves { position: absolute; inset: 34px 0 54px 0; width: 100%; height: 110px; pointer-events: none; opacity: 0.75; }
-    .period-select {
-      background: rgba(17, 24, 43, 0.9); border: 1px solid rgba(163, 53, 255, 0.35);
-      color: var(--text-main); font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 7px; outline: none; cursor: pointer;
-    }
     .profile-main { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
     .profile-avatar-ring {
       width: 72px; height: 72px; border-radius: 50%; padding: 3px;
@@ -553,7 +538,6 @@
       display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 12px rgba(163, 53, 255, 0.65);
     }
 
-    /* ===================== RECENT ACHIEVEMENTS ===================== */
     .achievements-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; flex: 1; }
     .ach-card {
       border-radius: 11px; padding: 12px 6px 10px;
@@ -573,7 +557,6 @@
     .ach-tier { font-size: 0.54rem; color: var(--text-muted); line-height: 1.2; }
     .ach-xp { font-size: 0.62rem; font-weight: 800; color: var(--ach-color); }
 
-    /* ===================== MODALS (SAME CYBERPUNK PURPLE STYLE) ===================== */
     .ms-modal-overlay {
       display: none;
       position: fixed;
@@ -651,14 +634,13 @@
     }
     .ms-tab.is-active { background: rgba(132, 40, 232, 0.45); border-color: var(--purple-electric); color: #fff; }
 
-    /* Full Catalog Grid inside Modal */
     .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
     .catalog-card {
       background: var(--bg-inner); border: 1px solid rgba(163, 53, 255, 0.24);
       border-radius: 11px; overflow: hidden; display: flex; flex-direction: column;
     }
     .catalog-card.is-tourney { border-color: var(--cyan); box-shadow: 0 0 14px rgba(33, 217, 245, 0.25); }
-    .catalog-media { height: 112px; background: #070b18; overflow: hidden; position: relative; }
+    .catalog-media { height: 112px; background: #070b18; overflow: hidden; position: relative; display: grid; place-items: center; }
     .catalog-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .catalog-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .catalog-body h4 { font-size: 0.82rem; font-weight: 800; }
@@ -667,7 +649,6 @@
     .catalog-star { font-size: 0.9rem; color: rgba(255, 255, 255, 0.2); }
     .catalog-star.active { color: var(--amber); }
 
-    /* Fortune Wheel inside Modal */
     .wheel-stage { position: relative; width: 220px; height: 220px; margin: 10px auto; }
     .wheel-ptr {
       position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
@@ -688,7 +669,6 @@
       font-size: 0.68rem; font-weight: 900; color: #fff; z-index: 5;
     }
 
-    /* MasterBot Chat Window */
     .chat-box { display: flex; flex-direction: column; gap: 10px; }
     .chat-log {
       height: 240px; overflow-y: auto; background: #070a16;
@@ -699,7 +679,6 @@
     .chat-msg.bot { background: rgba(33, 217, 245, 0.12); border: 1px solid rgba(33, 217, 245, 0.3); align-self: flex-start; }
     .chat-msg.user { background: rgba(163, 53, 255, 0.28); border: 1px solid rgba(163, 53, 255, 0.45); align-self: flex-end; }
 
-    /* Game Launch Overlay */
     .launch-overlay {
       display: none; position: fixed; inset: 0; z-index: 900;
       background: rgba(5, 6, 16, 0.92); backdrop-filter: blur(10px);
@@ -731,7 +710,6 @@
 </head>
 <body>
   <div class="dashboard-shell">
-    <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
       <div>
         <div class="brand-emblem" title="Master Sabba" onclick="handleLogoClick()">
@@ -776,7 +754,6 @@
         </nav>
       </div>
 
-      <!-- LEVEL FOOTER WITH PROFILO1.JPG -->
       <div class="sidebar-footer" onclick="openModal('profileModal')">
         <div class="level-row">
           <div class="level-avatar-ring">
@@ -795,15 +772,13 @@
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-area">
-      <!-- TOP HEADER -->
       <header class="topbar">
         <div class="welcome-box">
           <span class="welcome-kicker">WELCOME BACK</span>
           <div class="welcome-name-row">
             <span class="welcome-name" id="homeUsername">Guest</span>
-            <span class="legend-pill" id="homeRankBadge">[0x00] Ghost</span>
+            <span class="legend-pill" id="homeRankBadge">Ghost in Shell</span>
           </div>
         </div>
 
@@ -844,7 +819,6 @@
         </div>
       </header>
 
-      <!-- TOP ROW: ACTIVE TOURNAMENT + MY COLLECTION -->
       <section class="top-grid">
         <article class="hero-banner" id="heroBanner">
           <img src="Image/non-fidarti.png" data-basename="non-fidarti" alt="Active Tournament" class="hero-bg-img" id="heroBgImg" onerror="smartImgFallback(this)" />
@@ -861,8 +835,8 @@
                 <span class="line-white">NON</span>
                 <span class="line-purple">FIDARTI</span>
               </h1>
-              <div class="hero-genre" id="heroGenre">Investigative Cyber Thriller</div>
-              <p class="hero-desc" id="heroDesc">Read the chats, uncover hidden clues, and climb the weekly tournament leaderboard.</p>
+              <div class="hero-genre" id="heroGenre">Investigative Thriller</div>
+              <p class="hero-desc" id="heroDesc">Read the chats, uncover hidden clues and make the right choices.</p>
             </div>
 
             <div class="hero-cta-row">
@@ -876,11 +850,10 @@
             </div>
           </div>
 
-          <!-- MISSION PROGRESS WITH LIVE TOURNAMENT TIME LEFT -->
           <div class="mission-card">
             <div>
               <div class="mission-kicker">MISSION PROGRESS</div>
-              <div class="mission-chapter" id="missionChapter">WEEKLY<br />TOURNAMENT</div>
+              <div class="mission-chapter" id="missionChapter">NON FIDARTI<br />TOURNAMENT</div>
             </div>
 
             <div class="mission-ring" id="missionRing" style="--pct: 0;">
@@ -907,11 +880,10 @@
           </div>
         </article>
 
-        <!-- MY COLLECTION -->
         <aside class="panel">
           <div class="section-head">
             <h2 class="section-title">MY COLLECTION</h2>
-            <button type="button" class="view-all-btn" onclick="openModal('catalogModal')">VIEW ALL (15)</button>
+            <button type="button" class="view-all-btn" onclick="openModal('catalogModal')">VIEW ALL (16)</button>
           </div>
 
           <div class="collection-list" id="collectionList">
@@ -938,7 +910,7 @@
               </div>
               <div class="game-info">
                 <div class="game-title">EXPLODING BOMB</div>
-                <div class="game-genre">Fast Party</div>
+                <div class="game-genre">High-Tension Party</div>
                 <div class="game-prog-row">
                   <div class="mini-track"><div class="mini-fill" id="prog-last-spark" style="width: 10%; background: #ff8a2a;"></div></div>
                   <span class="game-prog-text" id="txt-last-spark">Mastery 10%</span>
@@ -982,9 +954,7 @@
         </aside>
       </section>
 
-      <!-- BOTTOM ROW -->
       <section class="bottom-grid">
-        <!-- LEFT COLUMN -->
         <div class="col-stack">
           <div class="panel is-grow">
             <div class="section-head">
@@ -1043,7 +1013,6 @@
             </div>
           </div>
 
-          <!-- DAILY SPIN & QUICK CHALLENGES -->
           <div class="panel">
             <div class="section-head">
               <h2 class="section-title">DAILY SPIN &amp; QUICK CHALLENGES</h2>
@@ -1069,7 +1038,6 @@
           </div>
         </div>
 
-        <!-- RIGHT COLUMN -->
         <div class="col-stack">
           <div class="panel profile-panel">
             <div class="section-head">
@@ -1132,7 +1100,6 @@
             </div>
           </div>
 
-          <!-- HARDCORE MILESTONE ACHIEVEMENTS -->
           <div class="panel is-grow">
             <div class="section-head">
               <h2 class="section-title">RECENT ACHIEVEMENTS</h2>
@@ -1181,9 +1148,7 @@
     </main>
   </div>
 
-  <!-- ===================== MODALS ===================== -->
-
-  <!-- 1. FULL ARCADE CATALOG MODAL -->
+  <!-- MODALS -->
   <div id="catalogModal" class="ms-modal-overlay">
     <div class="ms-modal-card is-wide">
       <div class="ms-modal-head">
@@ -1203,7 +1168,6 @@
     </div>
   </div>
 
-  <!-- 2. 24H FORTUNE WHEEL MODAL -->
   <div id="gachaModal" class="ms-modal-overlay">
     <div class="ms-modal-card" style="text-align:center; max-width:420px;">
       <div class="ms-modal-head">
@@ -1227,7 +1191,6 @@
     </div>
   </div>
 
-  <!-- 3. CYBER SHOP MODAL -->
   <div id="shopModal" class="ms-modal-overlay">
     <div class="ms-modal-card">
       <div class="ms-modal-head">
@@ -1276,7 +1239,6 @@
     </div>
   </div>
 
-  <!-- 4. DAILY QUESTS MODAL -->
   <div id="questModal" class="ms-modal-overlay">
     <div class="ms-modal-card">
       <div class="ms-modal-head">
@@ -1291,7 +1253,6 @@
     </div>
   </div>
 
-  <!-- 5. LEADERBOARD MODAL -->
   <div id="leaderboardModal" class="ms-modal-overlay">
     <div class="ms-modal-card">
       <div class="ms-modal-head">
@@ -1311,7 +1272,6 @@
     </div>
   </div>
 
-  <!-- 6. PROFILE & AUTH MODAL -->
   <div id="profileModal" class="ms-modal-overlay">
     <div class="ms-modal-card" style="max-width:460px;">
       <div class="ms-modal-head">
@@ -1349,7 +1309,6 @@
     </div>
   </div>
 
-  <!-- 7. COMMUNITY / MASTERBOT MODAL -->
   <div id="communityModal" class="ms-modal-overlay">
     <div class="ms-modal-card">
       <div class="ms-modal-head">
@@ -1384,7 +1343,6 @@
     </div>
   </div>
 
-  <!-- 8. SETTINGS MODAL -->
   <div id="settingsModal" class="ms-modal-overlay">
     <div class="ms-modal-card" style="max-width:460px;">
       <div class="ms-modal-head">
@@ -1406,7 +1364,6 @@
     </div>
   </div>
 
-  <!-- 9. ADMIN COMMAND CENTER MODAL (5 CLICKS ON LOGO) -->
   <div id="adminModal" class="ms-modal-overlay">
     <div class="ms-modal-card is-admin" style="max-width:500px;">
       <div class="ms-modal-head">
@@ -1475,7 +1432,6 @@
     </div>
   </div>
 
-  <!-- GAME LAUNCH OVERLAY -->
   <div id="gameLaunchOverlay" class="launch-overlay">
     <div class="launch-box">
       <div style="font-size:0.7rem; color:var(--cyan); letter-spacing:0.12em; font-weight:800;">LAUNCHING GAME</div>
@@ -1487,8 +1443,8 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    /* ===================== SMART IMAGE FALLBACK ===================== */
     function smartImgFallback(img) {
+      if (!img) return;
       const base = img.dataset.basename;
       const attempt = Number(img.dataset.attempt || 0);
       if (!base) {
@@ -1513,7 +1469,6 @@
       }
     }
 
-    /* ===================== FIREBASE & CONFIG ===================== */
     const firebaseConfig = {
       apiKey: "AIzaSyBxZQF5OO5-znaipaPYeFcjOARjFXO1_gc",
       authDomain: "mastersabba-games.firebaseapp.com",
@@ -1540,11 +1495,15 @@
         auth = firebase.auth();
         isFirebaseActive = true;
       }
-    } catch (e) { console.warn("Firebase offline mode", e); }
+    } catch (e) {
+      console.warn("Firebase offline mode", e);
+    }
 
-    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
 
-    /* ===================== GAMES DATABASE ===================== */
     const gameDataMap = {
       "non-fidarti": { title: "Non Fidarti", cat: "investigazione", genre: "Investigative Thriller", img: "non-fidarti", desc: "Read the chats, uncover hidden clues and make the right choices.", url: "https://mastersabba.github.io/Non-Fidarti/" },
       "color-clash": { title: "Unos", cat: "carte", mp: true, genre: "Card Arcade · 1v1", img: "unos", desc: "Outsmart rivals with color combos and fast reflexes.", url: "https://mastersabba.github.io/MasterUno/" },
@@ -1573,7 +1532,6 @@
       "Snake": [{ n: "Tommy;)", s: 120 }, { n: "Ludo", s: 90 }, { n: "Gio09", s: 60 }]
     };
 
-    /* ===================== USER STATE ===================== */
     const defaultState = {
       username: "Guest",
       avatar: "⚡",
@@ -1605,7 +1563,8 @@
       const base = JSON.parse(JSON.stringify(defaultState));
       const src = raw && typeof raw === "object" ? raw : {};
       return {
-        ...base, ...src,
+        ...base,
+        ...src,
         xp: Math.max(0, Number(src.xp) || 0),
         gamesPlayed: Math.max(0, Number(src.gamesPlayed) || 0),
         achievements: { ...base.achievements, ...(src.achievements || {}) },
@@ -1614,12 +1573,17 @@
       };
     }
 
-    let userState = normalizeState(JSON.parse(localStorage.getItem("mastersabba_arcade_v2")));
+    let userState;
+    try {
+      userState = normalizeState(JSON.parse(localStorage.getItem("mastersabba_arcade_v2")));
+    } catch {
+      userState = normalizeState(defaultState);
+    }
 
-    /* ===================== HELPERS ===================== */
     let toastTimer;
     function showToast(msg) {
       const t = document.getElementById("toast");
+      if (!t) return;
       t.textContent = msg;
       t.classList.add("is-visible");
       clearTimeout(toastTimer);
@@ -1632,11 +1596,15 @@
       if (id === "catalogModal") renderCatalog("all");
       if (id === "leaderboardModal") buildLeaderboards();
       if (id === "questModal") renderQuests();
+      if (id === "shopModal") updateUI();
     }
 
     function closeModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.remove("is-open");
+      document.querySelectorAll("#sidebarNav .nav-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.nav === "dashboard");
+      });
     }
 
     function getScopedKey(baseKey) {
@@ -1660,14 +1628,15 @@
 
     function saveState() {
       userState = normalizeState(userState);
-      localStorage.setItem("mastersabba_arcade_v2", JSON.stringify(userState));
+      try {
+        localStorage.setItem("mastersabba_arcade_v2", JSON.stringify(userState));
+      } catch {}
       if (isFirebaseActive && currentUser && db) {
         db.ref("users/" + currentUser.uid).update(userState).catch(() => {});
       }
       updateUI();
     }
 
-    /* ===================== WEEKLY TOURNAMENT ===================== */
     function getWeekNumber(d) {
       d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
       d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
@@ -1687,7 +1656,7 @@
     }
 
     function findGameIdByTitle(title) {
-      const entry = Object.entries(gameDataMap).find(([, g]) => g.title.toLowerCase() === String(title).toLowerCase());
+      const entry = Object.entries(gameDataMap).find(([, g]) => g.title.toLowerCase() === String(title || "").toLowerCase());
       return entry ? entry[0] : "non-fidarti";
     }
 
@@ -1698,24 +1667,36 @@
       const parts = g.title.split(" ");
       const l1 = parts[0];
       const l2 = parts.slice(1).join(" ") || "ARCADE";
-      document.getElementById("heroTitle").innerHTML = `<span class="line-white">${l1}</span><span class="line-purple">${l2}</span>`;
-      document.getElementById("heroGenre").textContent = g.genre;
-      document.getElementById("heroDesc").textContent = g.desc;
-      document.getElementById("missionChapter").innerHTML = isTourney ? `${g.title.toUpperCase()}<br/>TOURNAMENT` : `${g.title.toUpperCase()}<br/>MASTERY`;
+
+      const titleEl = document.getElementById("heroTitle");
+      if (titleEl) titleEl.innerHTML = `<span class="line-white">${l1}</span><span class="line-purple">${l2}</span>`;
+      const genreEl = document.getElementById("heroGenre");
+      if (genreEl) genreEl.textContent = g.genre;
+      const descEl = document.getElementById("heroDesc");
+      if (descEl) descEl.textContent = g.desc;
+      const chapEl = document.getElementById("missionChapter");
+      if (chapEl) chapEl.innerHTML = isTourney ? `${g.title.toUpperCase()}<br/>TOURNAMENT` : `${g.title.toUpperCase()}<br/>MASTERY`;
 
       const bg = document.getElementById("heroBgImg");
-      bg.dataset.basename = g.img;
-      bg.dataset.attempt = "0";
-      bg.style.display = "block";
-      bg.src = `Image/${g.img}.png`;
+      if (bg) {
+        bg.dataset.basename = g.img;
+        bg.dataset.attempt = "0";
+        bg.style.display = "block";
+        bg.src = `Image/${g.img}.png`;
+      }
 
       const score = Number(userState.bestScoresPerGame?.[g.title]) || 0;
       const tourneyPts = Number(userState.tournamentScores?.[getWeekKey()]) || 0;
       const pct = Math.min(100, Math.round(((isTourney ? tourneyPts : score) / 500) * 100));
-      document.getElementById("missionRing").style.setProperty("--pct", pct);
-      document.getElementById("missionPct").textContent = pct + "%";
-      document.getElementById("missionObjRatio").textContent = isTourney ? `${tourneyPts} / 500 Tourney Pts` : `${score} / 500 Best Pts`;
-      document.getElementById("missionBestScore").textContent = `${score} pts`;
+
+      const ring = document.getElementById("missionRing");
+      if (ring) ring.style.setProperty("--pct", pct);
+      const pctEl = document.getElementById("missionPct");
+      if (pctEl) pctEl.textContent = pct + "%";
+      const ratioEl = document.getElementById("missionObjRatio");
+      if (ratioEl) ratioEl.textContent = isTourney ? `${tourneyPts} / 500 Tourney Pts` : `${score} / 500 Best Pts`;
+      const bestEl = document.getElementById("missionBestScore");
+      if (bestEl) bestEl.textContent = `${score} pts`;
     }
 
     function startTimers() {
@@ -1728,10 +1709,11 @@
         const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
         const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
         const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-        document.getElementById("tourneyTimer").textContent = `${d}d ${h}:${m}:${s}`;
+        const tEl = document.getElementById("tourneyTimer");
+        if (tEl) tEl.textContent = `${d}d ${h}:${m}:${s}`;
 
-        // Booster timer
         const pill = document.getElementById("hubBoosterTimer");
+        if (!pill) return;
         const hasB = userState.boosterUntil && Date.now() < userState.boosterUntil;
         const hasW = userState.wheelMultiplierUntil && Date.now() < userState.wheelMultiplierUntil;
         if (!hasB && !hasW) { pill.style.display = "none"; return; }
@@ -1744,7 +1726,6 @@
       }, 1000);
     }
 
-    /* ===================== GAME LAUNCH & SYNC ===================== */
     function buildLaunchUrl(baseUrl) {
       if (!baseUrl || baseUrl === "#") return "#";
       const uid = (currentUser && currentUser.uid) || localStorage.getItem("masterhub_logged_user") || "guest";
@@ -1764,23 +1745,34 @@
 
       const todayKey = new Date().toDateString();
       const dailyKey = getScopedKey("arcade_daily_activity");
-      let daily = JSON.parse(localStorage.getItem(dailyKey)) || { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
+      let daily;
+      try {
+        daily = JSON.parse(localStorage.getItem(dailyKey));
+      } catch { daily = null; }
+      if (!daily || daily.date !== todayKey) {
+        daily = { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
+      }
       if (!daily.playedGames.includes(gameId)) daily.playedGames.push(gameId);
       if (gameId === "neural-glitch") daily.testedLab = true;
-      localStorage.setItem(dailyKey, JSON.stringify(daily));
+      try { localStorage.setItem(dailyKey, JSON.stringify(daily)); } catch {}
       saveState();
 
       const overlay = document.getElementById("gameLaunchOverlay");
       const fill = document.getElementById("gameLaunchFill");
-      document.getElementById("gameLaunchTitle").textContent = g.title;
-      fill.style.width = "0%";
-      overlay.classList.add("is-open");
-      requestAnimationFrame(() => { fill.style.width = "100%"; });
-      setTimeout(() => {
-        overlay.classList.remove("is-open");
-        if (g.url && g.url !== "#") window.open(buildLaunchUrl(g.url), "_blank");
-        else showToast("🧪 Neural Glitch lab run recorded!");
-      }, 650);
+      const titleEl = document.getElementById("gameLaunchTitle");
+      if (titleEl) titleEl.textContent = g.title;
+      if (overlay && fill) {
+        fill.style.width = "0%";
+        overlay.classList.add("is-open");
+        requestAnimationFrame(() => { fill.style.width = "100%"; });
+        setTimeout(() => {
+          overlay.classList.remove("is-open");
+          if (g.url && g.url !== "#") window.open(buildLaunchUrl(g.url), "_blank", "noopener,noreferrer");
+          else showToast("🧪 Neural Glitch lab run recorded!");
+        }, 600);
+      } else if (g.url && g.url !== "#") {
+        window.open(buildLaunchUrl(g.url), "_blank", "noopener,noreferrer");
+      }
     }
 
     function registerWin(gameTitle, pointsAwarded = 50, gameScore = null) {
@@ -1809,10 +1801,14 @@
 
       const todayKey = new Date().toDateString();
       const dailyKey = getScopedKey("arcade_daily_activity");
-      let daily = JSON.parse(localStorage.getItem(dailyKey)) || { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
+      let daily;
+      try { daily = JSON.parse(localStorage.getItem(dailyKey)); } catch { daily = null; }
+      if (!daily || daily.date !== todayKey) {
+        daily = { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
+      }
       daily.wins = (daily.wins || 0) + 1;
       if (!daily.wonGames.includes(gameTitle)) daily.wonGames.push(gameTitle);
-      localStorage.setItem(dailyKey, JSON.stringify(daily));
+      try { localStorage.setItem(dailyKey, JSON.stringify(daily)); } catch {}
 
       saveState();
       showToast(`🏆 ${gameTitle}: +${earnedXp} XP!`);
@@ -1829,7 +1825,6 @@
       registerWin(title, Number(p.xp || p.points || 50), p.score || p.points || null);
     });
 
-    /* ===================== SHOP & WHEEL ===================== */
     function getShopPrice(k) {
       if (k === "booster_2x") return 5000 + (userState.purchaseCounts.booster_2x || 0) * 2500;
       if (k === "booster_3x") return 10000 + (userState.purchaseCounts.booster_3x || 0) * 5000;
@@ -1849,7 +1844,7 @@
       } else if (key === "booster_3x") {
         userState.xp -= cost; userState.purchaseCounts.booster_3x++;
         userState.boosterMultiplier = 3; userState.boosterUntil = Date.now() + 600000;
-        showToast("🔥 3x XP Booster active for 10 min!");
+        showToast("🔥 3x XP Super Booster active for 10 min!");
       } else if (key === "level_upgrade") {
         if (userState.levelUpgrade >= MAX_LEVEL_UPGRADE) return;
         userState.xp -= cost; userState.levelUpgrade++;
@@ -1884,17 +1879,21 @@
 
     async function redeemPromoCode() {
       const input = document.getElementById("promoCodeInput");
-      const code = (input.value || "").trim().toUpperCase();
+      const code = (input?.value || "").trim().toUpperCase();
       if (!code || userState.redeemedCodes[code]) { showToast("❌ Invalid or already redeemed code."); return; }
       if (!isFirebaseActive || !db) { showToast("⚠️ Firebase offline."); return; }
-      const snap = await db.ref("promoCodes/" + code).once("value");
-      if (!snap.exists()) { showToast("❌ Code not found."); return; }
-      const data = snap.val();
-      const xpVal = typeof data === "object" ? Number(data.xp) : Number(data);
-      if (typeof data !== "object" || data.singleUse !== false) await db.ref("promoCodes/" + code).remove();
-      const reward = applyLevelMultiplier(xpVal);
-      userState.xp += reward; userState.redeemedCodes[code] = true; input.value = "";
-      saveState(); showToast(`🎉 Promo redeemed: +${reward} XP!`);
+      try {
+        const snap = await db.ref("promoCodes/" + code).once("value");
+        if (!snap.exists()) { showToast("❌ Code not found."); return; }
+        const data = snap.val();
+        const xpVal = typeof data === "object" ? Number(data.xp) : Number(data);
+        if (typeof data !== "object" || data.singleUse !== false) await db.ref("promoCodes/" + code).remove();
+        const reward = applyLevelMultiplier(xpVal);
+        userState.xp += reward; userState.redeemedCodes[code] = true; input.value = "";
+        saveState(); showToast(`🎉 Promo redeemed: +${reward} XP!`);
+      } catch {
+        showToast("❌ Error redeeming code.");
+      }
     }
 
     function spinWheel() {
@@ -1911,7 +1910,8 @@
         { type: "mult", mult: 2, a: 210 }, { type: "mult", mult: 3, a: 270 }, { type: "xp", xp: 5000, a: 330 }
       ];
       const win = rewards[Math.floor(Math.random() * rewards.length)];
-      document.getElementById("wheelBox").style.transform = `rotate(${1800 + (360 - win.a)}deg)`;
+      const disc = document.getElementById("wheelBox");
+      if (disc) disc.style.transform = `rotate(${1800 + (360 - win.a)}deg)`;
       setTimeout(() => {
         isSpinning = false;
         userState.lastGachaClaim = Date.now();
@@ -1926,11 +1926,11 @@
       }, 3600);
     }
 
-    /* ===================== QUESTS ===================== */
     function getOrUpdateDailyQuests() {
       const key = getScopedKey(STORAGE_KEY_QUESTS);
       const today = new Date().toDateString();
-      let saved = JSON.parse(localStorage.getItem(key));
+      let saved;
+      try { saved = JSON.parse(localStorage.getItem(key)); } catch { saved = null; }
       if (!saved || Date.now() - saved.lastResetTimestamp >= 86400000 || saved.dateKey !== today) {
         const lvl = Math.floor(userState.xp / 300) + 1;
         const base = 50 + lvl * 5;
@@ -1943,7 +1943,7 @@
             { id: `q4_${today}_${userState.rerollCount}`, title: "🏆 Scout: Check Global Leaderboard", reward: base, target: 1, type: "leaderboard" }
           ]
         };
-        localStorage.setItem(key, JSON.stringify(saved));
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
       }
       return saved;
     }
@@ -1952,13 +1952,17 @@
       const data = getOrUpdateDailyQuests();
       const container = document.getElementById("questContainer");
       const todayKey = new Date().toDateString();
-      const daily = JSON.parse(localStorage.getItem(getScopedKey("arcade_daily_activity"))) || { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
+      let daily;
+      try { daily = JSON.parse(localStorage.getItem(getScopedKey("arcade_daily_activity"))); } catch { daily = null; }
+      if (!daily || daily.date !== todayKey) {
+        daily = { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
+      }
 
       let claimable = false, completedCount = 0;
-      container.innerHTML = "";
+      if (container) container.innerHTML = "";
 
       data.quests.forEach((q) => {
-        const done = data.completedIds.includes(q.id) || userState.claimedQuests[q.id];
+        const done = data.completedIds.includes(q.id) || Boolean(userState.claimedQuests[q.id]);
         if (done) completedCount++;
         let val = 0;
         if (q.type === "unique_plays") val = daily.playedGames.length;
@@ -1969,32 +1973,42 @@
         const canClaim = val >= q.target && !done;
         if (canClaim) claimable = true;
 
-        const row = document.createElement("div");
-        row.className = "ms-item-row";
-        row.innerHTML = `
-          <div><h4>${q.title}</h4><p>Progress: ${Math.min(val, q.target)}/${q.target} · +${applyLevelMultiplier(q.reward)} XP</p></div>
-          <button class="ms-btn ${canClaim ? "is-green" : "is-ghost"}" ${canClaim ? "" : "disabled"} onclick="claimQuestReward('${q.id}')">${done ? "Claimed" : canClaim ? "Claim" : "In Progress"}</button>
-        `;
-        container.appendChild(row);
+        if (container) {
+          const row = document.createElement("div");
+          row.className = "ms-item-row";
+          row.innerHTML = `
+            <div><h4>${q.title}</h4><p>Progress: ${Math.min(val, q.target)}/${q.target} · +${applyLevelMultiplier(q.reward)} XP</p></div>
+            <button class="ms-btn ${canClaim ? "is-green" : "is-ghost"}" ${canClaim ? "" : "disabled"} onclick="claimQuestReward('${q.id}')">${done ? "Claimed" : canClaim ? "Claim" : "In Progress"}</button>
+          `;
+          container.appendChild(row);
+        }
       });
 
-      document.getElementById("questNotificationDot").style.display = claimable ? "block" : "none";
+      const dot = document.getElementById("questNotificationDot");
+      if (dot) dot.style.display = claimable ? "block" : "none";
       const pct = Math.round((completedCount / data.quests.length) * 100);
-      document.getElementById("homeQuestSummaryBtn").textContent = `${completedCount} / ${data.quests.length} COMPLETED`;
-      document.getElementById("homeQuestFill").style.width = pct + "%";
-      document.getElementById("homeQuestPctText").textContent = `Daily Quests: ${pct}%`;
+      const sumBtn = document.getElementById("homeQuestSummaryBtn");
+      if (sumBtn) sumBtn.textContent = `${completedCount} / ${data.quests.length} COMPLETED`;
+      const qFill = document.getElementById("homeQuestFill");
+      if (qFill) qFill.style.width = pct + "%";
+      const qPct = document.getElementById("homeQuestPctText");
+      if (qPct) qPct.textContent = `Daily Quests: ${pct}%`;
 
       const used = userState.lastFreeRerollDate === todayKey;
       const rBtn = document.getElementById("dailyRerollBtn");
-      rBtn.disabled = used;
-      rBtn.textContent = used ? "✅ Free Reroll Used (0/1)" : "🔄 Free Daily Reroll (1/1)";
+      if (rBtn) {
+        rBtn.disabled = used;
+        rBtn.textContent = used ? "✅ Free Reroll Used (0/1)" : "🔄 Free Daily Reroll (1/1)";
+      }
 
       if (resetTimerInterval) clearInterval(resetTimerInterval);
       const tick = () => {
         const diff = Math.max(0, data.lastResetTimestamp + 86400000 - Date.now());
         const str = `${String(Math.floor(diff / 3600000)).padStart(2, "0")}:${String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0")}:${String(Math.floor((diff % 60000) / 1000)).padStart(2, "0")}`;
-        document.getElementById("quest-timer").textContent = "Resets in: " + str;
-        document.getElementById("homeQuestResetShort").textContent = "Resets in " + str;
+        const qt = document.getElementById("quest-timer");
+        if (qt) qt.textContent = "Resets in: " + str;
+        const hs = document.getElementById("homeQuestResetShort");
+        if (hs) hs.textContent = "Resets in " + str;
       };
       tick();
       resetTimerInterval = setInterval(tick, 1000);
@@ -2002,14 +2016,15 @@
 
     function claimQuestReward(id) {
       const key = getScopedKey(STORAGE_KEY_QUESTS);
-      const saved = JSON.parse(localStorage.getItem(key));
+      let saved;
+      try { saved = JSON.parse(localStorage.getItem(key)); } catch { saved = null; }
       const q = saved?.quests.find((x) => x.id === id);
       if (!q || saved.completedIds.includes(id)) return;
       const reward = applyLevelMultiplier(q.reward) * getActiveXpMultiplier();
       userState.xp += reward;
       saved.completedIds.push(id);
       userState.claimedQuests[id] = true;
-      localStorage.setItem(key, JSON.stringify(saved));
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
       saveState(); renderQuests();
       showToast(`🎯 Challenge claimed: +${reward} XP!`);
     }
@@ -2019,33 +2034,40 @@
       if (userState.lastFreeRerollDate === today) return;
       userState.lastFreeRerollDate = today;
       userState.rerollCount++;
-      localStorage.removeItem(getScopedKey(STORAGE_KEY_QUESTS));
+      try { localStorage.removeItem(getScopedKey(STORAGE_KEY_QUESTS)); } catch {}
       saveState(); renderQuests();
       showToast("🔄 Daily challenges rerolled!");
     }
 
-    /* ===================== LEADERBOARD ===================== */
     function switchLbView(v) {
       currentLbView = v;
-      document.getElementById("lbTabGlobal").classList.toggle("is-active", v === "global");
-      document.getElementById("lbTabGames").classList.toggle("is-active", v === "games");
+      document.getElementById("lbTabGlobal")?.classList.toggle("is-active", v === "global");
+      document.getElementById("lbTabGames")?.classList.toggle("is-active", v === "games");
       buildLeaderboards();
     }
 
     function buildLeaderboards() {
       const todayKey = new Date().toDateString();
       const dailyKey = getScopedKey("arcade_daily_activity");
-      let daily = JSON.parse(localStorage.getItem(dailyKey)) || { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
+      let daily;
+      try { daily = JSON.parse(localStorage.getItem(dailyKey)); } catch { daily = null; }
+      if (!daily || daily.date !== todayKey) {
+        daily = { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
+      }
       daily.checkedLb = true;
-      localStorage.setItem(dailyKey, JSON.stringify(daily));
+      try { localStorage.setItem(dailyKey, JSON.stringify(daily)); } catch {}
 
       const container = document.getElementById("leaderboardScoresContainer");
+      if (!container) return;
+
       const render = (players) => {
         const me = userState.username || "Guest";
         players[me] = Math.max(Number(players[me]) || 0, userState.xp);
         const sorted = Object.entries(players).map(([n, s]) => ({ n, s: Number(s) || 0 })).sort((a, b) => b.s - a.s);
-        document.getElementById("globalOverlordName").textContent = (sorted[0]?.n || "-").toUpperCase();
-        document.getElementById("globalOverlordScore").textContent = `${(sorted[0]?.s || 0).toLocaleString()} XP`;
+        const ovName = document.getElementById("globalOverlordName");
+        if (ovName) ovName.textContent = (sorted[0]?.n || "-").toUpperCase();
+        const ovScore = document.getElementById("globalOverlordScore");
+        if (ovScore) ovScore.textContent = `${(sorted[0]?.s || 0).toLocaleString()} XP`;
         container.innerHTML = "";
 
         if (currentLbView === "global") {
@@ -2078,15 +2100,15 @@
           const map = { "Tommy;)": 1200, "Ludo": 950, "Gio09": 800 };
           if (snap.exists()) snap.forEach((c) => { const u = c.val(); if (u && !u.banned && u.username) map[u.username] = Number(u.xp) || 0; });
           render(map);
-        }).catch(() => render({ "Tommy;)": 1200, "Ludo": 950 }));
+        }).catch(() => render({ "Tommy;)": 1200, "Ludo": 950, "Gio09": 800 }));
       } else {
         render({ "Tommy;)": 1200, "Ludo": 950, "Gio09": 800 });
       }
     }
 
-    /* ===================== CATALOG MODAL ===================== */
     function renderCatalog(filter = "all") {
       const grid = document.getElementById("catalogGrid");
+      if (!grid) return;
       const activeTourney = getActiveTournamentGame().toLowerCase();
       grid.innerHTML = "";
       Object.entries(gameDataMap).forEach(([id, g]) => {
@@ -2099,6 +2121,7 @@
         card.innerHTML = `
           <div class="catalog-media">
             <img src="Image/${g.img}.png" data-basename="${g.img}" alt="${g.title}" onerror="smartImgFallback(this)" />
+            <span class="thumb-fallback">${g.title}</span>
           </div>
           <div class="catalog-body">
             <h4>${g.title} ${isT ? "⚔️" : ""}</h4>
@@ -2133,11 +2156,13 @@
       renderCatalog("all");
     }
 
-    /* ===================== AUTH & PROFILE ===================== */
     function showAuthUI(loggedIn) {
-      document.getElementById("authSection").style.display = loggedIn ? "none" : "flex";
-      document.getElementById("userSection").style.display = loggedIn ? "flex" : "none";
-      document.getElementById("profileModalTitle").textContent = loggedIn ? "Player Account" : "Sign In / Register";
+      const authSec = document.getElementById("authSection");
+      const userSec = document.getElementById("userSection");
+      const title = document.getElementById("profileModalTitle");
+      if (authSec) authSec.style.display = loggedIn ? "none" : "flex";
+      if (userSec) userSec.style.display = loggedIn ? "flex" : "none";
+      if (title) title.textContent = loggedIn ? "Player Account" : "Sign In / Register";
     }
 
     function toggleAuthMode() {
@@ -2188,7 +2213,7 @@
       if (auth) auth.signOut().catch(() => {});
       currentUser = null;
       userState = normalizeState(defaultState);
-      localStorage.removeItem("mastersabba_arcade_v2");
+      try { localStorage.removeItem("mastersabba_arcade_v2"); } catch {}
       showAuthUI(false); updateUI();
       showToast("Signed out.");
     }
@@ -2216,10 +2241,10 @@
       else showToast("Use your browser menu -> Add to Home Screen.");
     }
 
-    /* ===================== MASTERBOT & BUG REPORT ===================== */
     function toggleBugForm() {
       const f = document.getElementById("bugReportForm");
       const inp = document.getElementById("chatInputGroup");
+      if (!f || !inp) return;
       const open = f.style.display === "flex";
       f.style.display = open ? "none" : "flex";
       inp.style.display = open ? "flex" : "none";
@@ -2227,6 +2252,7 @@
 
     function appendChat(text, who) {
       const log = document.getElementById("chatMessages");
+      if (!log) return;
       const d = document.createElement("div");
       d.className = "chat-msg " + who;
       d.textContent = text;
@@ -2234,10 +2260,15 @@
       log.scrollTop = log.scrollHeight;
     }
 
-    function sendQuickMsg(txt) { document.getElementById("chatInput").value = txt; sendChatMessage(); }
+    function sendQuickMsg(txt) {
+      const inp = document.getElementById("chatInput");
+      if (inp) inp.value = txt;
+      sendChatMessage();
+    }
 
     function sendChatMessage() {
       const inp = document.getElementById("chatInput");
+      if (!inp) return;
       const txt = inp.value.trim();
       if (!txt) return;
       appendChat(txt, "user");
@@ -2259,16 +2290,15 @@
       const fd = new FormData(form);
       fd.append("access_key", "6e6208b4-87b9-4d2b-9786-686f4b0c32e7");
       fd.append("player_username", userState.username);
-      btn.disabled = true; btn.textContent = "Sending...";
+      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
       try {
         const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
         if (res.ok) { showToast("✉️ Bug report sent!"); form.reset(); toggleBugForm(); }
         else showToast("❌ Failed to send report.");
       } catch { showToast("❌ Network error."); }
-      btn.disabled = false; btn.textContent = "Send Bug Report";
+      if (btn) { btn.disabled = false; btn.textContent = "Send Bug Report"; }
     }
 
-    /* ===================== ADMIN COMMAND CENTER ===================== */
     function handleLogoClick() {
       logoClickCount++;
       clearTimeout(logoClickTimer);
@@ -2303,7 +2333,7 @@
           db.ref("users/" + c.key).update({ xp: next });
           showToast(`💎 Updated ${target} to ${next} XP`);
         }
-      }));
+      })).catch(() => {});
     }
     function adminBanUserAction(ban) {
       const target = document.getElementById("adminBanUser").value.trim().toLowerCase();
@@ -2313,18 +2343,18 @@
           db.ref("users/" + c.key).update({ banned: ban });
           showToast(ban ? `🚫 Banned ${target}` : `✅ Unbanned ${target}`);
         }
-      }));
+      })).catch(() => {});
     }
     function sendInAppOnly() {
       const msg = document.getElementById("adminMsgInApp").value.trim();
       if (!msg || !db) return;
-      db.ref("broadcast").set({ title: "📢 Hub Announcement", message: msg, timestamp: Date.now() });
+      db.ref("broadcast").set({ title: "📢 Hub Announcement", message: msg, timestamp: Date.now() }).catch(() => {});
       document.getElementById("adminMsgInApp").value = "";
       showToast("📢 Broadcast sent!");
     }
     function adminSetTournamentGame() {
       const g = document.getElementById("adminGameSelector").value;
-      localStorage.setItem("forced_tournament_game", g);
+      try { localStorage.setItem("forced_tournament_game", g); } catch {}
       window.forcedTournamentGame = g;
       if (db) db.ref("settings/forcedTournament").set(g).catch(() => {});
       setHeroGame(findGameIdByTitle(g), true);
@@ -2334,11 +2364,10 @@
       const c = document.getElementById("newPromoCode").value.trim().toUpperCase();
       const v = parseInt(document.getElementById("newPromoVal").value, 10);
       if (!c || !v || !db) return;
-      db.ref("promoCodes/" + c).set({ xp: v, singleUse: true, createdAt: Date.now() });
+      db.ref("promoCodes/" + c).set({ xp: v, singleUse: true, createdAt: Date.now() }).catch(() => {});
       showToast(`🔑 Promo ${c} (+${v} XP) created!`);
     }
 
-    /* ===================== UI SYNC ===================== */
     function updateUI() {
       const xp = userState.xp;
       const lvl = Math.floor(xp / 300) + 1;
@@ -2352,40 +2381,45 @@
       if (lvl >= 15) rank = "[0x04] Sabba Singularity";
       if (userState.inventory.title_hacker) rank = "[ROOT] Network Architect";
 
-      document.getElementById("homeUsername").textContent = userState.username;
-      document.getElementById("cardUsername").textContent = userState.username;
-      document.getElementById("usernameInput").value = userState.username;
-      document.getElementById("homeRankBadge").textContent = rank.split("] ")[1] || rank;
-      document.getElementById("cardRank").textContent = rank;
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
-      document.getElementById("homeLevelText").textContent = `Level ${lvl}`;
-      document.getElementById("homeLevelPct").textContent = `${pct}%`;
-      document.getElementById("homeXpText").textContent = `${curXp} / 300 XP`;
-      document.getElementById("homeXpBar").style.width = `${pct}%`;
+      setText("homeUsername", userState.username);
+      setText("cardUsername", userState.username);
+      const uInp = document.getElementById("usernameInput");
+      if (uInp) uInp.value = userState.username;
+      setText("homeRankBadge", rank.split("] ")[1] || rank);
+      setText("cardRank", rank);
+
+      setText("homeLevelText", `Level ${lvl}`);
+      setText("homeLevelPct", `${pct}%`);
+      setText("homeXpText", `${curXp} / 300 XP`);
+      const xpBar = document.getElementById("homeXpBar");
+      if (xpBar) xpBar.style.width = `${pct}%`;
 
       const totalWins = Object.values(userState.winsPerGame).reduce((a, b) => a + (Number(b) || 0), 0);
       const winrate = userState.gamesPlayed > 0 ? Math.min(100, Math.round((totalWins / userState.gamesPlayed) * 100)) : 0;
-      document.getElementById("stXp").textContent = xp.toLocaleString();
-      document.getElementById("stGames").textContent = userState.gamesPlayed;
-      document.getElementById("stWins").textContent = totalWins;
-      document.getElementById("stWinrate").textContent = `${winrate}%`;
-      document.getElementById("shopXpDisplay").textContent = `${xp.toLocaleString()} XP`;
+      setText("stXp", xp.toLocaleString());
+      setText("stGames", userState.gamesPlayed);
+      setText("stWins", totalWins);
+      setText("stWinrate", `${winrate}%`);
+      setText("shopXpDisplay", `${xp.toLocaleString()} XP`);
 
-      // Favorite game
       let fav = "Non Fidarti", maxP = 0;
       Object.entries(userState.playsPerGame).forEach(([g, p]) => { if (p > maxP) { maxP = p; fav = g; } });
-      document.getElementById("cardTopGame").textContent = fav;
-      document.getElementById("cardTopPlays").textContent = `${maxP} plays`;
+      setText("cardTopGame", fav);
+      setText("cardTopPlays", `${maxP} plays`);
       const favId = findGameIdByTitle(fav);
       const favGame = gameDataMap[favId] || gameDataMap["non-fidarti"];
       const topImg = document.getElementById("topPlayedImg");
-      topImg.dataset.basename = favGame.img;
-      topImg.dataset.attempt = "0";
-      topImg.style.display = "block";
-      topImg.src = `Image/${favGame.img}.png`;
-      document.getElementById("topPlayedBtn").onclick = (e) => registerPlay(e, favId);
+      if (topImg) {
+        topImg.dataset.basename = favGame.img;
+        topImg.dataset.attempt = "0";
+        topImg.style.display = "block";
+        topImg.src = `Image/${favGame.img}.png`;
+      }
+      const topBtn = document.getElementById("topPlayedBtn");
+      if (topBtn) topBtn.onclick = (e) => registerPlay(e, favId);
 
-      // Collection bars
       ["color-clash", "last-spark", "WORD-RUSH", "master-murder"].forEach((gid) => {
         const g = gameDataMap[gid];
         const wins = Number(userState.winsPerGame[g.title]) || 0;
@@ -2396,59 +2430,57 @@
         if (txt) txt.textContent = `Mastery ${pctM}%`;
       });
 
-      // Recent Activities counters
       const cbWins = Number(userState.winsPerGame["Code Breaker"]) || 0;
       const fkWins = Number(userState.winsPerGame["Free the Key"]) || 0;
       const trWins = Number(userState.winsPerGame["Tris Battle"]) || 0;
       const labRuns = Number(userState.playsPerGame["Neural Glitch"]) || 0;
 
-      document.getElementById("act-code-breaker").textContent = `${cbWins} wins`;
-      document.getElementById("act-free-key").textContent = `${fkWins} wins`;
-      document.getElementById("act-tris").textContent = `${trWins} wins`;
-      document.getElementById("act-lab").textContent = `${labRuns} runs`;
+      setText("act-code-breaker", `${cbWins} wins`);
+      setText("act-free-key", `${fkWins} wins`);
+      setText("act-tris", `${trWins} wins`);
+      setText("act-lab", `${labRuns} runs`);
 
-      document.getElementById("actbar-code-breaker").style.width = Math.min(100, 15 + cbWins * 15) + "%";
-      document.getElementById("actbar-free-key").style.width = Math.min(100, 15 + fkWins * 15) + "%";
-      document.getElementById("actbar-tris").style.width = Math.min(100, 15 + trWins * 15) + "%";
-      document.getElementById("actbar-lab").style.width = Math.min(100, 15 + labRuns * 20) + "%";
+      const setW = (id, w) => { const el = document.getElementById(id); if (el) el.style.width = w; };
+      setW("actbar-code-breaker", Math.min(100, 15 + cbWins * 15) + "%");
+      setW("actbar-free-key", Math.min(100, 15 + fkWins * 15) + "%");
+      setW("actbar-tris", Math.min(100, 15 + trWins * 15) + "%");
+      setW("actbar-lab", Math.min(100, 15 + labRuns * 20) + "%");
 
-      // Shop UI
-      document.getElementById("count_2x").textContent = userState.purchaseCounts.booster_2x || 0;
-      document.getElementById("count_3x").textContent = userState.purchaseCounts.booster_3x || 0;
-      document.getElementById("levelUpgradeVal").textContent = userState.levelUpgrade || 1;
-      document.getElementById("btn_shop_2x").textContent = `${getShopPrice("booster_2x").toLocaleString()} XP`;
-      document.getElementById("btn_shop_3x").textContent = `${getShopPrice("booster_3x").toLocaleString()} XP`;
+      setText("count_2x", userState.purchaseCounts.booster_2x || 0);
+      setText("count_3x", userState.purchaseCounts.booster_3x || 0);
+      setText("levelUpgradeVal", userState.levelUpgrade || 1);
+      setText("btn_shop_2x", `${getShopPrice("booster_2x").toLocaleString()} XP`);
+      setText("btn_shop_3x", `${getShopPrice("booster_3x").toLocaleString()} XP`);
 
       const lvlUpBtn = document.getElementById("btn_shop_lvl");
-      if (userState.levelUpgrade >= MAX_LEVEL_UPGRADE) {
-        lvlUpBtn.textContent = "MAXED";
-        lvlUpBtn.disabled = true;
-      } else {
-        lvlUpBtn.textContent = `${getShopPrice("level_upgrade").toLocaleString()} XP`;
-        lvlUpBtn.disabled = false;
+      if (lvlUpBtn) {
+        if (userState.levelUpgrade >= MAX_LEVEL_UPGRADE) {
+          lvlUpBtn.textContent = "MAXED";
+          lvlUpBtn.disabled = true;
+        } else {
+          lvlUpBtn.textContent = `${getShopPrice("level_upgrade").toLocaleString()} XP`;
+          lvlUpBtn.disabled = false;
+        }
       }
 
       const hackBtn = document.getElementById("btn_shop_hacker");
-      if (userState.inventory.title_hacker) {
+      if (hackBtn && userState.inventory.title_hacker) {
         hackBtn.textContent = "UNLOCKED";
         hackBtn.disabled = true;
       }
 
       ["matrix", "synthwave", "gold"].forEach((tKey) => {
         const b = document.getElementById("btn_theme_" + tKey);
-        if (!b) return;
-        if (userState.inventory["theme_" + tKey]) {
+        if (b && userState.inventory["theme_" + tKey]) {
           b.textContent = userState.activeTheme === tKey ? "EQUIPPED" : "EQUIP";
         }
       });
 
-      // Theme class
       document.body.classList.remove("theme-matrix", "theme-synthwave", "theme-gold");
       if (userState.activeTheme && userState.activeTheme !== "default") {
         document.body.classList.add("theme-" + userState.activeTheme);
       }
 
-      // Achievements badges
       const achMap = {
         firstPlay: "ach-firstPlay",
         firstVote: "ach-firstVote",
@@ -2461,27 +2493,24 @@
         if (el) el.classList.toggle("is-locked", !userState.achievements?.[k]);
       });
 
-      // 24H Wheel status
       const cd = 86400000;
       const wheelSub = document.getElementById("homeWheelStatus");
       const notifWheel = document.getElementById("notifWheelSub");
       if (userState.lastGachaClaim && Date.now() - userState.lastGachaClaim < cd) {
         const rem = cd - (Date.now() - userState.lastGachaClaim);
         const txt = `Next spin in ${Math.floor(rem / 3600000)}h ${Math.floor((rem % 3600000) / 60000)}m`;
-        wheelSub.textContent = txt;
+        if (wheelSub) wheelSub.textContent = txt;
         if (notifWheel) notifWheel.textContent = txt;
       } else {
-        wheelSub.textContent = "Free spin ready · Win up to +5,000 XP or 3x Booster";
+        if (wheelSub) wheelSub.textContent = "Free spin ready · Win up to +5,000 XP or 3x Booster";
         if (notifWheel) notifWheel.textContent = "Your daily spin is ready!";
       }
 
-      // Active hero sync
       const tourneyTitle = getActiveTournamentGame();
-      document.getElementById("notifTourneyTitle").textContent = `Weekly Tournament: ${tourneyTitle}`;
+      setText("notifTourneyTitle", `Weekly Tournament: ${tourneyTitle}`);
       setHeroGame(activeHeroGameId, activeHeroGameId === findGameIdByTitle(tourneyTitle));
     }
 
-    /* ===================== NAVIGATION & EVENTS ===================== */
     function setupNavigation() {
       document.querySelectorAll("#sidebarNav .nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2489,7 +2518,8 @@
           btn.classList.add("is-active");
           const nav = btn.dataset.nav;
           if (nav === "dashboard") {
-            setHeroGame(findGameIdByTitle(getActiveTournamentGame()), true);
+            const tid = findGameIdByTitle(getActiveTournamentGame());
+            setHeroGame(tid, true);
           } else if (nav === "games") {
             openModal("catalogModal");
           } else if (nav === "challenges") {
@@ -2517,35 +2547,37 @@
         });
       });
 
-      document.getElementById("launchGameBtn").addEventListener("click", (e) => {
+      document.getElementById("launchGameBtn")?.addEventListener("click", (e) => {
         registerPlay(e, activeHeroGameId);
       });
 
-      document.getElementById("bookmarkBtn").addEventListener("click", () => {
+      document.getElementById("bookmarkBtn")?.addEventListener("click", () => {
         const b = document.getElementById("bookmarkBtn");
+        if (!b) return;
         b.classList.toggle("is-saved");
         showToast(b.classList.contains("is-saved") ? "🔖 Bookmarked!" : "Removed bookmark");
       });
 
-      document.getElementById("notifBtn").addEventListener("click", (e) => {
+      document.getElementById("notifBtn")?.addEventListener("click", (e) => {
         e.stopPropagation();
-        document.getElementById("notifPopover").classList.toggle("is-open");
+        document.getElementById("notifPopover")?.classList.toggle("is-open");
       });
 
       document.addEventListener("click", (e) => {
         const pop = document.getElementById("notifPopover");
-        if (pop && !pop.contains(e.target) && !document.getElementById("notifBtn").contains(e.target)) {
+        const btn = document.getElementById("notifBtn");
+        if (pop && !pop.contains(e.target) && btn && !btn.contains(e.target)) {
           pop.classList.remove("is-open");
         }
       });
 
       document.querySelectorAll(".ms-modal-overlay").forEach((ov) => {
         ov.addEventListener("click", (e) => {
-          if (e.target === ov) ov.classList.remove("is-open");
+          if (e.target === ov) closeModal(ov.id);
         });
       });
 
-      document.getElementById("searchInput").addEventListener("input", (e) => {
+      document.getElementById("searchInput")?.addEventListener("input", (e) => {
         const q = e.target.value.trim().toLowerCase();
         if (!q) return;
         const match = Object.entries(gameDataMap).find(([, g]) => g.title.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q));
@@ -2555,7 +2587,6 @@
       });
     }
 
-    /* ===================== FIREBASE LISTENERS & INIT ===================== */
     function initFirebaseListeners() {
       if (!isFirebaseActive || !auth || !db) {
         showAuthUI(false);
@@ -2565,13 +2596,13 @@
       db.ref("settings/forcedTournament").on("value", (snap) => {
         if (snap.exists() && snap.val()) {
           window.forcedTournamentGame = snap.val();
-          localStorage.setItem("forced_tournament_game", snap.val());
+          try { localStorage.setItem("forced_tournament_game", snap.val()); } catch {}
           const tid = findGameIdByTitle(snap.val());
           activeHeroGameId = tid;
           setHeroGame(tid, true);
           updateUI();
         }
-      });
+      }, () => {});
 
       db.ref("broadcast").on("value", (snap) => {
         if (!snap.exists()) return;
@@ -2579,12 +2610,12 @@
         if (b && b.timestamp && Date.now() - b.timestamp < 3600000) {
           showToast(`${b.title || "📢"}: ${b.message}`);
         }
-      });
+      }, () => {});
 
       auth.onAuthStateChanged((user) => {
         if (user) {
           currentUser = user;
-          localStorage.setItem("masterhub_logged_user", user.uid);
+          try { localStorage.setItem("masterhub_logged_user", user.uid); } catch {}
           showAuthUI(true);
           db.ref("users/" + user.uid).on("value", (snap) => {
             if (!snap.exists()) return;
@@ -2595,10 +2626,10 @@
               return;
             }
             userState = normalizeState({ ...userState, ...remote });
-            localStorage.setItem("mastersabba_arcade_v2", JSON.stringify(userState));
+            try { localStorage.setItem("mastersabba_arcade_v2", JSON.stringify(userState)); } catch {}
             updateUI();
             renderQuests();
-          });
+          }, () => {});
         } else {
           currentUser = null;
           showAuthUI(false);

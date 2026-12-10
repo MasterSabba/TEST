@@ -1,1825 +1,1930 @@
-<div class="ms-app">
-  <!-- SIDEBAR SINISTRA -->
-  <aside class="ms-sidebar">
-    <div class="ms-brand">
-      <img
-        src="Image/Arcade_new_logo.png"
-        alt="MASTER SABBA"
-        class="ms-logo-img"
-        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-      />
-      <div class="ms-logo-fallback">
-        <span>MASTER</span>
-        <strong>SABBA</strong>
-      </div>
-    </div>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Gaming Dashboard</title>
+  <style>
+    :root {
+      --bg-deep: #050610;
+      --bg-panel: #090d1c;
+      --bg-inner: #11182b;
+      --purple: #8428e8;
+      --purple-electric: #a335ff;
+      --magenta: #d02dff;
+      --cyan: #21d9f5;
+      --green-neon: #20e69a;
+      --orange: #ff8a2a;
+      --amber: #f5b82e;
+      --red-neon: #ff3b5c;
+      --text-main: #f2f1fa;
+      --text-muted: #9296aa;
+      --border-subtle: rgba(163, 53, 255, 0.28);
+      --border-glow: rgba(163, 53, 255, 0.65);
+    }
 
-    <nav class="ms-nav">
-      <button type="button" class="ms-nav-item is-active" data-view="home">
-        <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5L12 3z" />
-        </svg>
-        <span>Dashboard</span>
-      </button>
-      <button type="button" class="ms-nav-item" data-view="arcade">
-        <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6 6h12a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-2a5 5 0 0 1 5-5zm1.5 3.5v2H5.5v2h2v2h2v-2h2v-2h-2v-2h-2zm9 1a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm2 2a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z" />
-        </svg>
-        <span>Arcade / Giochi</span>
-      </button>
-      <button type="button" class="ms-nav-item" data-view="masterlab">
-        <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 3h8v2h-1v4.6l4.7 8.4A2 2 0 0 1 18 21H6a2 2 0 0 1-1.7-3L9 9.6V5H8V3zm3 2v5.1L6.2 18.6l-.1.4h11.8l-.1-.4L13 10.1V5h-2z" />
-        </svg>
-        <span>MasterLab</span>
-      </button>
-      <button type="button" class="ms-nav-item" data-view="challenges">
-        <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8V2zm0 4a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4V6zm1 1.6L19.4 2l1.1 1.1-4.6 4.6 1.5 1.5-1.4 1.4-2.8-2.8 1.4-1.4 1.2 1.2 4.6-4.6L17.4 2l-4.4 5.6z" />
-        </svg>
-        <span>Sfide</span>
-      </button>
-      <button type="button" class="ms-nav-item" data-view="leaderboard">
-        <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6 4h12v6a6 6 0 0 1-5 5.91V18h4v2H7v-2h4v-2.09A6 6 0 0 1 6 10V4zm-2 2h1v4.5a7 7 0 0 0 .35 2.2A4 4 0 0 1 2 9V8a2 2 0 0 1 2-2zm15 0h1a2 2 0 0 1 2 2v1a4 4 0 0 1-3.35 3.7A7 7 0 0 0 19 10.5V6z" />
-        </svg>
-        <span>Classifica</span>
-      </button>
-      <button type="button" class="ms-nav-item" data-view="shop">
-        <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M3 4h2.6l.8 3H21l-2.1 7.5a2 2 0 0 1-1.92 1.5H8.3a2 2 0 0 1-1.95-1.58L4.1 6H3V4zm6 13.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5zm8 0a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5z" />
-        </svg>
-        <span>Shop</span>
-      </button>
-      <button type="button" class="ms-nav-item" data-view="vault">
-        <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2.2l8.5 4.8v10L12 21.8 3.5 17V7L12 2.2zm0 2.3L5.7 8 12 11.6 18.3 8 12 4.5zm-1 9L5.5 10.3v5.5L11 19v-5.5zm2 0V19l5.5-3.2v-5.5L13 13.5z" />
-        </svg>
-        <span>Vault</span>
-      </button>
-      <button type="button" class="ms-nav-item" data-view="community">
-        <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M9 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7.5 1a2.75 2.75 0 1 0 0-5.5 2.75 2.75 0 0 0 0 5.5zM9 13.5c-3.3 0-6 2.1-6 4.7V20h12v-1.8c0-2.6-2.7-4.7-6-4.7zm7.5 1c-.9 0-1.7.2-2.4.5 1.1 1 1.9 2.2 1.9 3.7V20h5v-1.5c0-2.2-2-4-4.5-4z" />
-        </svg>
-        <span>Community</span>
-      </button>
-      <button type="button" class="ms-nav-item" data-view="profile">
-        <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.3V21h16v-1.7c0-2.9-3.6-5.3-8-5.3z" />
-        </svg>
-        <span>Profilo</span>
-      </button>
-      <button type="button" class="ms-nav-item" data-view="settings">
-        <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54a.48.48 0 0 0-.48-.42h-3.84a.48.48 0 0 0-.48.42l-.36 2.54c-.59.23-1.14.55-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.43.34.69.24l2.39-.96c.49.39 1.04.71 1.63.94l.36 2.54c.05.24.25.42.48.42h3.84c.23 0 .43-.18.48-.42l.36-2.54c.59-.23 1.14-.55 1.63-.94l2.39.96c.25.1.54 0 .69-.24l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" />
-        </svg>
-        <span>Impostazioni</span>
-      </button>
-    </nav>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <div class="ms-sidebar-divider"></div>
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
 
-    <!-- LIVELLO, ICONA E BARRA SENZA RIQUADRO -->
-    <div class="ms-level-footer">
-      <div class="ms-level-top">
-        <img
-          src="Image/rank-emblem.png"
-          alt=""
-          class="ms-level-img"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-        />
-        <div class="ms-level-fallback">◆</div>
-        <div class="ms-level-name" id="homeLevelText">Level 28</div>
-      </div>
-      <div class="ms-xp-sub" id="homeXpText">XP 12,450 / 15,000</div>
-      <div class="ms-progress">
-        <div class="ms-progress-bar" id="homeXpBar" style="width: 82%;"></div>
-      </div>
-    </div>
-  </aside>
+    .dashboard-shell {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(132, 40, 232, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(208, 45, 255, 0.09), transparent 38%),
+        radial-gradient(circle at 60% 88%, rgba(33, 217, 245, 0.06), transparent 40%),
+        var(--bg-deep);
+    }
 
-  <!-- CONTENUTO PRINCIPALE -->
-  <div class="ms-content">
-    <!-- TOP BAR -->
-    <header class="ms-topbar">
-      <div class="ms-welcome">
-        <span class="ms-welcome-kicker">WELCOME BACK,</span>
-        <div class="ms-welcome-line">
-          <strong class="ms-user-name" id="homeUsername">Alex</strong>
-          <span class="ms-rank-badge" id="homeRankBadge">Legend</span>
+    /* ===================== SIDEBAR ===================== */
+    .sidebar {
+      width: 196px;
+      flex: 0 0 196px;
+      background: linear-gradient(180deg, #070a17 0%, #090d1c 100%);
+      border-right: 1px solid rgba(163, 53, 255, 0.22);
+      padding: 26px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 20;
+    }
+
+    .brand-emblem {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-emblem svg {
+      width: 68px;
+      height: 68px;
+      filter: drop-shadow(0 0 14px rgba(163, 53, 255, 0.72));
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+      background: rgba(163, 53, 255, 0.08);
+    }
+
+    .nav-btn.is-active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(132, 40, 232, 0.55) 0%, rgba(163, 53, 255, 0.22) 100%);
+      border-color: var(--purple-electric);
+      box-shadow:
+        0 0 16px rgba(163, 53, 255, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(146, 150, 170, 0.16);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .level-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .level-badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #a335ff, #4c1d95);
+      border: 1.5px solid rgba(208, 45, 255, 0.75);
+      box-shadow: 0 0 12px rgba(163, 53, 255, 0.5);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .level-badge-icon svg {
+      width: 17px;
+      height: 17px;
+      fill: #ffffff;
+    }
+
+    .level-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .level-meta strong {
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .level-meta span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .xp-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #171e36;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 75%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
+      box-shadow: 0 0 10px rgba(208, 45, 255, 0.65);
+    }
+
+    /* ===================== MAIN AREA ===================== */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      padding: 16px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* HEADER */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .welcome-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .welcome-kicker {
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .welcome-name-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .welcome-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .legend-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #d8b4fe;
+      background: rgba(132, 40, 232, 0.3);
+      border: 1px solid rgba(163, 53, 255, 0.55);
+      padding: 2px 9px;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(132, 40, 232, 0.25);
+    }
+
+    .search-bar {
+      width: 345px;
+      max-width: 42%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(9, 13, 28, 0.9);
+      border: 1px solid rgba(146, 150, 170, 0.24);
+      border-radius: 10px;
+      padding: 8px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--purple-electric);
+      box-shadow: 0 0 14px rgba(163, 53, 255, 0.28);
+    }
+
+    .search-bar svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .search-bar input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 0.82rem;
+    }
+
+    .search-bar input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .icon-circle-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-panel);
+      border: 1px solid rgba(146, 150, 170, 0.25);
+      color: #b4b9cf;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .icon-circle-btn:hover {
+      border-color: var(--purple-electric);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(163, 53, 255, 0.4);
+    }
+
+    .icon-circle-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--magenta);
+      box-shadow: 0 0 8px var(--magenta);
+      border: 1.5px solid var(--bg-panel);
+    }
+
+    .header-avatar-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--purple-electric);
+      box-shadow: 0 0 14px rgba(163, 53, 255, 0.55);
+      background: var(--bg-inner);
+      padding: 0;
+      cursor: pointer;
+      overflow: visible;
+    }
+
+    .header-avatar-btn .avatar-svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .online-dot {
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--green-neon);
+      box-shadow: 0 0 8px rgba(32, 230, 154, 0.9);
+      border: 2px solid var(--bg-deep);
+    }
+
+    /* NOTIFICATION POPOVER */
+    .notif-popover {
+      position: absolute;
+      top: 48px;
+      right: 44px;
+      width: 260px;
+      background: #0d1226;
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 50;
+    }
+
+    .notif-popover.is-open {
+      display: flex;
+    }
+
+    .notif-item {
+      font-size: 0.74rem;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(17, 24, 43, 0.9);
+      border: 1px solid rgba(163, 53, 255, 0.2);
+    }
+
+    .notif-item strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .notif-item span {
+      color: var(--text-muted);
+      font-size: 0.68rem;
+    }
+
+    /* ===================== GRID STRUCTURE ===================== */
+    .top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+      gap: 14px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(11, 16, 34, 0.95) 0%, rgba(9, 13, 28, 0.97) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      min-width: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .view-all-btn {
+      background: transparent;
+      border: none;
+      color: var(--purple-electric);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .view-all-btn:hover {
+      color: var(--magenta);
+      text-decoration: underline;
+    }
+
+    /* ===================== NOW PLAYING BANNER ===================== */
+    .hero-banner {
+      position: relative;
+      border-radius: 14px;
+      border: 1px solid rgba(163, 53, 255, 0.48);
+      overflow: hidden;
+      min-height: 277px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 16px;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.55),
+        0 0 24px rgba(132, 40, 232, 0.18);
+      background: #080b18;
+    }
+
+    .hero-bg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(5, 6, 16, 0.92) 0%, rgba(5, 6, 16, 0.48) 50%, rgba(5, 6, 16, 0.72) 100%),
+        linear-gradient(180deg, rgba(5, 6, 16, 0.15) 0%, rgba(5, 6, 16, 0.84) 100%);
+      pointer-events: none;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 310px;
+    }
+
+    .now-playing-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #dff8ff;
+      background: rgba(33, 217, 245, 0.22);
+      border: 1px solid rgba(33, 217, 245, 0.65);
+      box-shadow: 0 0 12px rgba(33, 217, 245, 0.25);
+    }
+
+    .hero-title-block {
+      margin: 10px 0 8px;
+    }
+
+    .hero-title {
+      font-size: 2.25rem;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      font-style: italic;
+      text-transform: uppercase;
+    }
+
+    .hero-title .line-white {
+      display: block;
+      color: #ffffff;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-title .line-purple {
+      display: block;
+      background: linear-gradient(90deg, #b85cff 0%, #d02dff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 14px rgba(208, 45, 255, 0.45));
+    }
+
+    .hero-genre {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e4e6f5;
+    }
+
+    .hero-desc {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      color: #b4b9cf;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(163, 53, 255, 0.65);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .launch-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(208, 45, 255, 0.85);
+    }
+
+    .bookmark-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(163, 53, 255, 0.45);
+      background: rgba(9, 13, 28, 0.82);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .bookmark-btn.is-saved {
+      background: rgba(132, 40, 232, 0.45);
+      border-color: var(--magenta);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(208, 45, 255, 0.5);
+    }
+
+    /* MISSION PROGRESS PANEL */
+    .mission-card {
+      position: relative;
+      z-index: 2;
+      width: 176px;
+      flex: 0 0 176px;
+      background: rgba(9, 13, 28, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(163, 53, 255, 0.35);
+      border-radius: 12px;
+      padding: 13px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .mission-kicker {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+    }
+
+    .mission-chapter {
+      margin-top: 3px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .mission-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: conic-gradient(var(--purple-electric) calc(var(--pct) * 1%), rgba(255, 255, 255, 0.08) 0);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(163, 53, 255, 0.35);
+      position: relative;
+      margin: 6px 0;
+    }
+
+    .mission-ring::before {
+      content: "";
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #0b1022;
+      position: absolute;
+    }
+
+    .mission-ring span {
+      position: relative;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .mission-meta-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid rgba(146, 150, 170, 0.16);
+      padding-top: 8px;
+    }
+
+    .mission-meta-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+    }
+
+    .mission-meta-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-muted);
+    }
+
+    .mission-meta-label svg {
+      width: 12px;
+      height: 12px;
+      stroke: var(--purple-electric);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .mission-meta-item strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* ===================== MY COLLECTION ===================== */
+    .collection-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .collection-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: var(--bg-inner);
+      border: 1px solid rgba(163, 53, 255, 0.2);
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .collection-card:hover,
+    .collection-card.is-selected {
+      border-color: var(--purple-electric);
+      box-shadow: 0 0 14px rgba(163, 53, 255, 0.24);
+    }
+
+    .game-thumb {
+      width: 74px;
+      height: 46px;
+      border-radius: 7px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .game-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .game-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .game-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .game-genre {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .game-prog-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mini-track {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .game-prog-text {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .dots-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    /* ===================== RECENT ACTIVITIES ===================== */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .activity-card {
+      border-radius: 11px;
+      padding: 13px 9px 11px;
+      background:
+        radial-gradient(circle at 50% 18%, var(--act-glow), transparent 65%),
+        var(--bg-inner);
+      border: 1px solid var(--act-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .activity-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(5, 6, 16, 0.55);
+      border: 1.5px solid var(--act-color);
+      box-shadow: 0 0 14px var(--act-glow);
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+    }
+
+    .activity-icon-wrap svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--act-color);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .activity-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      min-height: 26px;
+      display: flex;
+      align-items: center;
+    }
+
+    .activity-desc {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      min-height: 24px;
+    }
+
+    .activity-ratio {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .activity-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .activity-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--act-color);
+      box-shadow: 0 0 8px var(--act-glow);
+    }
+
+    .activity-time {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ===================== DOWNLOADING ===================== */
+    .downloading-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-inner);
+      border: 1px solid rgba(163, 53, 255, 0.22);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .dl-thumb {
+      width: 92px;
+      height: 56px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .dl-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .dl-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dl-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .dl-genre {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .dl-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .dl-fill {
+      height: 100%;
+      width: 43%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
+      box-shadow: 0 0 10px rgba(208, 45, 255, 0.6);
+      transition: width 0.4s ease;
+    }
+
+    .dl-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .dl-control {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .pause-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(163, 53, 255, 0.5);
+      background: rgba(9, 13, 28, 0.9);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .pause-btn:hover {
+      border-color: var(--magenta);
+      box-shadow: 0 0 12px rgba(208, 45, 255, 0.45);
+    }
+
+    .dl-pct {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ===================== PLAYER PROFILE ===================== */
+    .profile-panel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .energy-waves {
+      position: absolute;
+      inset: 34px 0 54px 0;
+      width: 100%;
+      height: 110px;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .period-select {
+      background: rgba(17, 24, 43, 0.9);
+      border: 1px solid rgba(163, 53, 255, 0.35);
+      color: var(--text-main);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .profile-main {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .profile-avatar-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--purple-electric), var(--magenta));
+      box-shadow: 0 0 22px rgba(163, 53, 255, 0.6);
+      flex-shrink: 0;
+    }
+
+    .profile-avatar-ring svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .profile-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .profile-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .verify-badge {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--purple-electric);
+      color: #ffffff;
+      font-size: 0.62rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 8px rgba(163, 53, 255, 0.75);
+    }
+
+    .profile-rank {
+      font-size: 0.74rem;
+      color: #c792ff;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-box span {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+    }
+
+    .top-played-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: rgba(17, 24, 43, 0.92);
+      border: 1px solid rgba(163, 53, 255, 0.25);
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+
+    .top-played-thumb {
+      width: 44px;
+      height: 30px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .top-played-meta small {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .top-played-meta strong {
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .top-played-time {
+      margin-left: auto;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .play-circle-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--purple), var(--magenta));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(163, 53, 255, 0.65);
+    }
+
+    /* ===================== RECENT ACHIEVEMENTS ===================== */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .ach-card {
+      border-radius: 11px;
+      padding: 11px 6px 9px;
+      background:
+        radial-gradient(circle at 50% 28%, var(--ach-glow), transparent 68%),
+        var(--bg-inner);
+      border: 1px solid var(--ach-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .ach-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(5, 6, 16, 0.55);
+      border: 1px solid var(--ach-color);
+      box-shadow: 0 0 12px var(--ach-glow);
+      display: grid;
+      place-items: center;
+    }
+
+    .ach-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--ach-color);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .ach-name {
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      min-height: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ach-xp {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--ach-color);
+    }
+
+    /* TOAST FEEDBACK */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      background: #10162d;
+      border: 1px solid var(--purple-electric);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 0 16px rgba(163, 53, 255, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .top-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-shell">
+    <!-- SIDEBAR SINISTRA -->
+    <aside class="sidebar">
+      <div>
+        <!-- LOGO GEOMETRICO GUERRIERO INCAPPUCCIATO -->
+        <div class="brand-emblem" title="Nexus Gaming">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#A335FF" />
+                <stop offset="100%" stop-color="#D02DFF" />
+              </linearGradient>
+            </defs>
+            <polygon points="50,4 88,24 94,58 50,96 6,58 12,24" fill="#0B0F22" stroke="url(#logoPurple)" stroke-width="3.2" />
+            <polygon points="50,14 78,30 72,68 50,84 28,68 22,30" fill="#121830" stroke="#A335FF" stroke-width="1.5" />
+            <!-- Cappuccio e silhouette -->
+            <path d="M50 20 L71 42 L64 72 L50 80 L36 72 L29 42 Z" fill="#F2F1FA" />
+            <path d="M50 29 L63 45 L58 67 L50 72 L42 67 L37 45 Z" fill="#070A17" />
+            <!-- Occhi luminosi -->
+            <polygon points="41,50 47,53 42,55" fill="#D02DFF" />
+            <polygon points="59,50 53,53 58,55" fill="#D02DFF" />
+            <!-- Dettagli laterali appuntiti -->
+            <polygon points="6,46 18,38 15,54" fill="url(#logoPurple)" />
+            <polygon points="94,46 82,38 85,54" fill="url(#logoPurple)" />
+          </svg>
         </div>
-      </div>
 
-      <div class="ms-search">
-        <svg class="ms-icon is-sm" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M10.5 3a7.5 7.5 0 1 0 4.74 13.32l4.22 4.22 1.41-1.41-4.22-4.22A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z" />
-        </svg>
-        <input type="search" id="homeSearchInput" placeholder="Search games, challenges, achievements..." />
-      </div>
-
-      <div class="ms-top-right">
-        <button type="button" class="ms-top-btn is-round" id="topArcadeBtn" title="Vai ai giochi">
-          <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6 6h12a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-2a5 5 0 0 1 5-5zm1.5 3.5v2H5.5v2h2v2h2v-2h2v-2h-2v-2h-2zm9 1a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm2 2a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z" />
-          </svg>
-        </button>
-
-        <button type="button" class="ms-top-btn is-round ms-notif-btn is-lit" id="topNotifBtn" title="Notifiche">
-          <svg class="ms-icon is-bell" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2a5 5 0 0 0-5 5v3.5l-1.8 2.4A1 1 0 0 0 6 14.5h12a1 1 0 0 0 .8-1.6L17 10.5V7a5 5 0 0 0-5-5zm0 19a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 21z" />
-          </svg>
-          <span class="ms-purple-dot" aria-hidden="true"></span>
-        </button>
-
-        <div class="ms-top-avatar-wrap">
-          <button type="button" class="ms-top-avatar" id="topProfileBtn" title="Profilo">
-            <img
-              src="Image/avatar-profile.png"
-              alt=""
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <span class="ms-avatar-fallback">A</span>
+        <!-- 9 VOCI DI NAVIGAZIONE -->
+        <nav class="nav-list" id="sidebarNav">
+          <button type="button" class="nav-btn is-active" data-section="Dashboard">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Dashboard</span>
           </button>
-          <span class="ms-green-dot" aria-hidden="true"></span>
-        </div>
-      </div>
-    </header>
-
-    <!-- VISTA HOME -->
-    <main class="ms-home" id="view-home">
-      <div class="ms-top-row">
-        <!-- SEZIONE TORNEO + MISSION PROGRESS INGRANDITO -->
-        <section class="ms-card ms-tourney-hub">
-          <img src="Image/non-fidarti.png" alt="" class="ms-tourney-img" onerror="this.style.display='none'" />
-          <div class="ms-tourney-shade"></div>
-
-          <div class="ms-tourney-layout">
-            <div class="ms-tourney-hero">
-              <div class="ms-tourney-badges">
-                <span class="ms-tourney-pill">TORNEO ATTIVO</span>
-                <span class="ms-xp-chip" id="tourneyXpBadge">+20,000 XP</span>
-              </div>
-
-              <div class="ms-tourney-info">
-                <h1 class="ms-tourney-title" id="tourneyGameTitle">NON FIDARSI</h1>
-                <p class="ms-tourney-sub" id="tourneyGameDesc">Avventura Investigativa &amp; Cyber Thriller</p>
-                <p class="ms-tourney-copy" id="tourneyGameCopy">
-                  Scopri i segreti del distretto, supera le prove del torneo e resta nella Top 5 prima della scadenza.
-                </p>
-
-                <div class="ms-tourney-bar">
-                  <div class="ms-tourney-actions">
-                    <button type="button" class="ms-btn-primary" id="homeLaunchTourneyBtn">▶ LAUNCH GAME</button>
-                    <button type="button" class="ms-btn-heart" id="homeFavTourneyBtn" title="Preferito">♡</button>
-                  </div>
-                  <div class="ms-tourney-time" id="tourneyCountdown">
-                    <span>MANCA</span>
-                    <strong>01:20:500</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- PANNELLO LATERALE MISSION PROGRESS INGRANDITO -->
-            <div class="ms-tourney-side">
-              <div class="ms-mission-head">
-                <div>
-                  <div class="ms-label">MISSION PROGRESS</div>
-                  <div class="ms-game-label" id="missionGameName">NON FIDARSI</div>
-                </div>
-                <div class="ms-ring" style="--pct: 72%;">
-                  <span id="missionPctText">72%</span>
-                </div>
-              </div>
-
-              <div class="ms-mission-bar-wrap">
-                <div class="ms-progress is-lg">
-                  <div class="ms-progress-bar" style="width: 72%;"></div>
-                </div>
-              </div>
-
-              <div class="ms-top5">
-                <div class="ms-top5-head">TOP-5 TOURNAMENT PLAYERS</div>
-                <ol class="ms-top5-list" id="homeGameTop5List">
-                  <li><span>1. SabbaKing</span><strong>9,840 pts</strong></li>
-                  <li><span>2. NeonViper</span><strong>8,510 pts</strong></li>
-                  <li><span>3. KairoX</span><strong>7,920 pts</strong></li>
-                  <li><span>4. ShadowByte</span><strong>6,450 pts</strong></li>
-                  <li><span>5. NovaPulse</span><strong>5,890 pts</strong></li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- MY COLLECTION AFFIANCATO AL TORNEO -->
-        <section class="ms-card ms-collection">
-          <div class="ms-head">
-            <h2>MY COLLECTION</h2>
-            <button type="button" class="ms-plain-link" data-go="arcade">VIEW ALL</button>
-          </div>
-
-          <div class="ms-col-grid" id="homeCollectionList">
-            <div class="ms-col-tile">
-              <div class="ms-col-media">
-                <img
-                  src="Image/unos.png"
-                  alt=""
-                  class="ms-col-img"
-                  onerror="this.style.display='none'; this.parentElement.querySelector('.ms-col-fallback').style.display='flex';"
-                />
-                <span class="ms-col-fallback">UNOS</span>
-              </div>
-              <div class="ms-col-foot">
-                <div class="ms-col-txt">
-                  <div class="ms-col-name">UNOS</div>
-                  <div class="ms-col-sub">Card Arcade</div>
-                </div>
-                <button type="button" class="ms-btn-play" data-game="unos">▶ PLAY</button>
-              </div>
-            </div>
-
-            <div class="ms-col-tile">
-              <div class="ms-col-media">
-                <img
-                  src="Image/exploding-bomb.png"
-                  alt=""
-                  class="ms-col-img"
-                  onerror="this.style.display='none'; this.parentElement.querySelector('.ms-col-fallback').style.display='flex';"
-                />
-                <span class="ms-col-fallback">BOMB</span>
-              </div>
-              <div class="ms-col-foot">
-                <div class="ms-col-txt">
-                  <div class="ms-col-name">EXPLODING BOMB</div>
-                  <div class="ms-col-sub">Fast Reflex</div>
-                </div>
-                <button type="button" class="ms-btn-play" data-game="bomb">▶ PLAY</button>
-              </div>
-            </div>
-
-            <div class="ms-col-tile">
-              <div class="ms-col-media">
-                <img
-                  src="Image/word-rush.png"
-                  alt=""
-                  class="ms-col-img"
-                  onerror="this.style.display='none'; this.parentElement.querySelector('.ms-col-fallback').style.display='flex';"
-                />
-                <span class="ms-col-fallback">WORD RUSH</span>
-              </div>
-              <div class="ms-col-foot">
-                <div class="ms-col-txt">
-                  <div class="ms-col-name">WORD RUSH</div>
-                  <div class="ms-col-sub">Word Challenge</div>
-                </div>
-                <button type="button" class="ms-btn-play" data-game="wordrush">▶ PLAY</button>
-              </div>
-            </div>
-
-            <div class="ms-col-tile">
-              <div class="ms-col-media">
-                <img
-                  src="Image/impostore.png"
-                  alt=""
-                  class="ms-col-img"
-                  onerror="this.style.display='none'; this.parentElement.querySelector('.ms-col-fallback').style.display='flex';"
-                />
-                <span class="ms-col-fallback">IMPOSTORE</span>
-              </div>
-              <div class="ms-col-foot">
-                <div class="ms-col-txt">
-                  <div class="ms-col-name">IMPOSTORE</div>
-                  <div class="ms-col-sub">Social Party</div>
-                </div>
-                <button type="button" class="ms-btn-play" data-game="impostore">▶ PLAY</button>
-              </div>
-            </div>
-          </div>
-        </section>
+          <button type="button" class="nav-btn" data-section="Playground">
+            <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"/></svg>
+            <span>Playground</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="Quests">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+            <span>Quests</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="Armory">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg>
+            <span>Armory</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="Rankings">
+            <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM4 5h3v3a3 3 0 0 1-3-3zM20 5h-3v3a3 3 0 0 0 3-3z"/></svg>
+            <span>Rankings</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="Vault">
+            <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>
+            <span>Vault</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="Community">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.4.4 4.5 2 4.5 4.8"/></svg>
+            <span>Community</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="Shop">
+            <svg viewBox="0 0 24 24"><path d="M6 7h15l-1.5 8.5H8L6 4H3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17.5" cy="19.5" r="1.2"/></svg>
+            <span>Shop</span>
+          </button>
+          <button type="button" class="nav-btn" data-section="Settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 0 0-1.9.3 1.7 1.7 0 0 0-.6 1.5V22h-4v-.2a1.7 1.7 0 0 0-.6-1.5 1.7 1.7 0 0 0-1.9-.3l-.2.1-2-3.4.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.4-1H2v-4h.2a1.7 1.7 0 0 0 1.5-.6 1.7 1.7 0 0 0 .3-1.9l-.1-.2 2-3.4.2.1a1.7 1.7 0 0 0 1.9-.3A1.7 1.7 0 0 0 8.6 2V2h4v.2a1.7 1.7 0 0 0 .6 1.5 1.7 1.7 0 0 0 1.9.3l.2-.1 2 3.4-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.4 1H22v4h-.2a1.7 1.7 0 0 0-1.5.6z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
       </div>
 
-      <!-- SEZIONE SOTTO ALLINEATA IN BASSO -->
-      <div class="ms-bottom-row">
-        <div class="ms-bottom-left">
-          <!-- RECENT ACTIVITIES IN STILE QUEST CON RIQUADRI SFUMATI -->
-          <section class="ms-card ms-activities">
-            <div class="ms-head">
-              <h2>RECENT ACTIVITIES</h2>
-              <button type="button" class="ms-plain-link" data-go="challenges">VIEW ALL</button>
+      <!-- PROFILO E LIVELLO IN BASSO -->
+      <div class="sidebar-footer">
+        <div class="level-row">
+          <div class="level-badge-icon">
+            <svg viewBox="0 0 24 24"><polygon points="12,2 21,9 17,21 7,21 3,9"/></svg>
+          </div>
+          <div class="level-meta">
+            <strong>Level 28</strong>
+            <span>XP 12,450</span>
+          </div>
+        </div>
+        <div class="xp-track">
+          <div class="xp-fill" style="width: 75%;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- AREA PRINCIPALE -->
+    <main class="main-area">
+      <!-- HEADER SUPERIORE -->
+      <header class="topbar">
+        <div class="welcome-box">
+          <span class="welcome-kicker">WELCOME BACK</span>
+          <div class="welcome-name-row">
+            <span class="welcome-name">Alex</span>
+            <span class="legend-pill">Legend</span>
+          </div>
+        </div>
+
+        <label class="search-bar">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" placeholder="Search games, friends, achievements..." />
+        </label>
+
+        <div class="header-actions">
+          <button type="button" class="icon-circle-btn" id="gamepadBtn" title="Playground">
+            <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"/></svg>
+          </button>
+          <button type="button" class="icon-circle-btn" id="notifBtn" title="Notifiche">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+          <button type="button" class="header-avatar-btn" id="headerAvatarBtn" title="Profilo Alex">
+            <svg class="avatar-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="avBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3B1578" />
+                  <stop offset="100%" stop-color="#11182B" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="50" fill="url(#avBg)" />
+              <path d="M22 95 C26 70, 74 70, 78 95 Z" fill="#0B0F1F" />
+              <circle cx="50" cy="46" r="18" fill="#F1D4C6" />
+              <path d="M29 44 C30 22, 70 22, 71 44 C66 34, 58 31, 50 31 C42 31, 34 35, 29 44 Z" fill="#131626" />
+              <path d="M31 38 L26 52 L34 48 Z" fill="#131626" />
+              <path d="M69 38 L74 52 L66 48 Z" fill="#131626" />
+              <circle cx="43" cy="48" r="2.2" fill="#21D9F5" />
+              <circle cx="57" cy="48" r="2.2" fill="#21D9F5" />
+            </svg>
+            <span class="online-dot"></span>
+          </button>
+
+          <div class="notif-popover" id="notifPopover">
+            <div class="notif-item">
+              <strong>Nexus Frontier – Chapter 3</strong>
+              <span>Nuova ricompensa disponibile: +500 XP</span>
             </div>
-            <div class="ms-quests" id="homeQuestsGrid">
-              <article class="ms-quest is-q1">
-                <span class="ms-q-tag">QUEST</span>
-                <img
-                  src="Image/code-breaker.png"
-                  alt=""
-                  class="ms-quest-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ms-q-icon">◎</span>
-                <div class="ms-q-title">CODE BREAKER</div>
-                <div class="ms-q-sub">Crack 50 codes</div>
-                <div class="ms-q-num">42 / 50</div>
-                <div class="ms-progress"><div class="ms-progress-bar" style="width: 84%;"></div></div>
-                <span class="ms-q-time">2h ago</span>
+            <div class="notif-item">
+              <strong>Squad Invite</strong>
+              <span>NeonViper ti ha invitato in lobby</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- RIGA SUPERIORE: BANNER NOW PLAYING + MY COLLECTION -->
+      <section class="top-grid">
+        <!-- BANNER PRINCIPALE -->
+        <article class="hero-banner" id="heroBanner">
+          <!-- Illustrazione cinematografica sci-fi -->
+          <svg class="hero-bg-art" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0C0A24" />
+                <stop offset="50%" stop-color="#221048" />
+                <stop offset="100%" stop-color="#090D1C" />
+              </linearGradient>
+              <radialGradient id="moonGlow" cx="56%" cy="28%" r="34%">
+                <stop offset="0%" stop-color="#D02DFF" stop-opacity="0.85" />
+                <stop offset="55%" stop-color="#8428E8" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#090D1C" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="800" height="360" fill="url(#skyGrad)" />
+            <circle cx="450" cy="95" r="140" fill="url(#moonGlow)" />
+            <circle cx="455" cy="95" r="64" fill="#B65CFF" opacity="0.72" />
+            <circle cx="472" cy="84" r="56" fill="#2C1357" opacity="0.38" />
+            <!-- Skyline cyberpunk -->
+            <g fill="#0A0E22" opacity="0.92">
+              <rect x="40" y="160" width="42" height="200" />
+              <rect x="92" y="130" width="55" height="230" />
+              <rect x="160" y="175" width="38" height="185" />
+              <rect x="215" y="120" width="60" height="240" />
+              <rect x="520" y="135" width="52" height="225" />
+              <rect x="585" y="105" width="64" height="255" />
+              <rect x="665" y="150" width="48" height="210" />
+              <rect x="725" y="125" width="55" height="235" />
+            </g>
+            <!-- Luci neon skyline -->
+            <g fill="#21D9F5" opacity="0.55">
+              <rect x="104" y="148" width="6" height="18" />
+              <rect x="232" y="142" width="12" height="4" />
+              <rect x="600" y="130" width="14" height="4" />
+              <rect x="600" y="146" width="14" height="4" />
+              <rect x="680" y="170" width="8" height="22" />
+            </g>
+            <!-- Guerriero futuristico di spalle -->
+            <g transform="translate(360, 128)">
+              <path d="M52 24 C66 24, 74 36, 72 52 L88 68 L96 155 L78 230 L26 230 L8 155 L16 68 L32 52 C30 36, 38 24, 52 24 Z" fill="#0B0E1D" stroke="#A335FF" stroke-width="1.5" />
+              <!-- Zaino tecnologico -->
+              <rect x="31" y="68" width="42" height="58" rx="8" fill="#141C33" stroke="#21D9F5" stroke-width="1.4" />
+              <rect x="44" y="78" width="16" height="6" rx="3" fill="#D02DFF" />
+              <rect x="47" y="92" width="10" height="22" rx="4" fill="#21D9F5" opacity="0.85" />
+            </g>
+          </svg>
+          <div class="hero-vignette"></div>
+
+          <div class="hero-left">
+            <span class="now-playing-badge">NOW PLAYING</span>
+
+            <div class="hero-title-block">
+              <h1 class="hero-title" id="heroTitle">
+                <span class="line-white">NEXUS</span>
+                <span class="line-purple">FRONTIER</span>
+              </h1>
+              <div class="hero-genre" id="heroGenre">Online Co-op Shooter</div>
+              <p class="hero-desc" id="heroDesc">Unite. Fight. Conquer.<br />The frontier is calling.</p>
+            </div>
+
+            <div class="hero-cta-row">
+              <button type="button" class="launch-btn" id="launchGameBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                <span>LAUNCH GAME</span>
+              </button>
+              <button type="button" class="bookmark-btn" id="bookmarkBtn" title="Salva gioco">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- MISSION PROGRESS -->
+          <div class="mission-card">
+            <div>
+              <div class="mission-kicker">MISSION PROGRESS</div>
+              <div class="mission-chapter" id="missionChapter">CHAPTER 3<br />BREAKTHROUGH</div>
+            </div>
+
+            <div class="mission-ring" id="missionRing" style="--pct: 72;">
+              <span id="missionPct">72%</span>
+            </div>
+
+            <div class="mission-meta-list">
+              <div class="mission-meta-item">
+                <span class="mission-meta-label">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Time Played
+                </span>
+                <strong id="missionTime">36h 15m</strong>
+              </div>
+              <div class="mission-meta-item">
+                <span class="mission-meta-label">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                  Last Played
+                </span>
+                <strong id="missionLast">Today</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- MY COLLECTION -->
+        <aside class="panel">
+          <div class="section-head">
+            <h2 class="section-title">MY COLLECTION</h2>
+            <button type="button" class="view-all-btn" data-view-all="My Collection">VIEW ALL</button>
+          </div>
+
+          <div class="collection-list" id="collectionList">
+            <div class="collection-card is-selected" data-game="nexus">
+              <div class="game-thumb">
+                <svg viewBox="0 0 120 72"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B1578"/><stop offset="100%" stop-color="#14234A"/></linearGradient></defs><rect width="120" height="72" fill="url(#g1)"/><circle cx="62" cy="24" r="14" fill="#A335FF" opacity="0.65"/><path d="M46 72 L56 36 L66 36 L76 72 Z" fill="#090D1C"/></svg>
+              </div>
+              <div class="game-info">
+                <div class="game-title">NEXUS FRONTIER</div>
+                <div class="game-genre">Online Co-op Shooter</div>
+                <div class="game-prog-row">
+                  <div class="mini-track"><div class="mini-fill" style="width: 72%; background: linear-gradient(90deg, #5b6cff, #a335ff);"></div></div>
+                  <span class="game-prog-text">Progress: 72%</span>
+                </div>
+              </div>
+              <button type="button" class="dots-btn" aria-label="Opzioni">⋮</button>
+            </div>
+
+            <div class="collection-card" data-game="shadow">
+              <div class="game-thumb">
+                <svg viewBox="0 0 120 72"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4A1808"/><stop offset="100%" stop-color="#FF6A00"/></linearGradient></defs><rect width="120" height="72" fill="url(#g2)"/><circle cx="80" cy="24" r="18" fill="#FFB347" opacity="0.5"/><path d="M36 72 L50 28 L64 72 Z" fill="#0B0910"/></svg>
+              </div>
+              <div class="game-info">
+                <div class="game-title">SHADOW ORIGINS</div>
+                <div class="game-genre">Stealth Action</div>
+                <div class="game-prog-row">
+                  <div class="mini-track"><div class="mini-fill" style="width: 58%; background: #ff8a2a;"></div></div>
+                  <span class="game-prog-text">Progress: 58%</span>
+                </div>
+              </div>
+              <button type="button" class="dots-btn" aria-label="Opzioni">⋮</button>
+            </div>
+
+            <div class="collection-card" data-game="galaxy">
+              <div class="game-thumb">
+                <svg viewBox="0 0 120 72"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#072E3A"/><stop offset="100%" stop-color="#20E69A"/></linearGradient></defs><rect width="120" height="72" fill="url(#g3)"/><polygon points="18,54 78,34 102,48 44,62" fill="#081622" stroke="#21D9F5" stroke-width="2"/></svg>
+              </div>
+              <div class="game-info">
+                <div class="game-title">GALAXY RACERS</div>
+                <div class="game-genre">Arcade Racing</div>
+                <div class="game-prog-row">
+                  <div class="mini-track"><div class="mini-fill" style="width: 91%; background: #20e69a;"></div></div>
+                  <span class="game-prog-text">Progress: 91%</span>
+                </div>
+              </div>
+              <button type="button" class="dots-btn" aria-label="Opzioni">⋮</button>
+            </div>
+
+            <div class="collection-card" data-game="arcane">
+              <div class="game-thumb">
+                <svg viewBox="0 0 120 72"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2B0E4E"/><stop offset="100%" stop-color="#D02DFF"/></linearGradient></defs><rect width="120" height="72" fill="url(#g4)"/><polygon points="60,12 74,42 60,64 46,42" fill="#F2F1FA" opacity="0.25" stroke="#E0A3FF" stroke-width="1.5"/></svg>
+              </div>
+              <div class="game-info">
+                <div class="game-title">ARCANE REALM</div>
+                <div class="game-genre">Magic Adventure</div>
+                <div class="game-prog-row">
+                  <div class="mini-track"><div class="mini-fill" style="width: 63%; background: #a335ff;"></div></div>
+                  <span class="game-prog-text">Progress: 63%</span>
+                </div>
+              </div>
+              <button type="button" class="dots-btn" aria-label="Opzioni">⋮</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- RIGA INFERIORE: SINISTRA (RECENT ACTIVITIES + DOWNLOADING) / DESTRA (PLAYER PROFILE + RECENT ACHIEVEMENTS) -->
+      <section class="bottom-grid">
+        <!-- COLONNA SINISTRA -->
+        <div class="col-stack">
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="section-title">RECENT ACTIVITIES</h2>
+              <button type="button" class="view-all-btn" data-view-all="Recent Activities">VIEW ALL</button>
+            </div>
+
+            <div class="activities-grid" id="activitiesGrid">
+              <article class="activity-card" style="--act-color:#21d9f5; --act-glow:rgba(33,217,245,0.22); --act-border:rgba(33,217,245,0.34);">
+                <div class="activity-icon-wrap">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                </div>
+                <div class="activity-title">HEADSHOT CHAMPION</div>
+                <div class="activity-desc">Get 50 headshots</div>
+                <div class="activity-ratio">42 / 50</div>
+                <div class="activity-track"><div class="activity-fill" style="width: 84%;"></div></div>
+                <div class="activity-time">2h ago</div>
               </article>
 
-              <article class="ms-quest is-q2">
-                <span class="ms-q-tag">QUEST</span>
-                <img
-                  src="Image/free-the-key.png"
-                  alt=""
-                  class="ms-quest-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ms-q-icon">★</span>
-                <div class="ms-q-title">FREE THE KEY</div>
-                <div class="ms-q-sub">Unlock 20 vaults</div>
-                <div class="ms-q-num">13 / 20</div>
-                <div class="ms-progress"><div class="ms-progress-bar" style="width: 65%;"></div></div>
-                <span class="ms-q-time">5h ago</span>
+              <article class="activity-card" style="--act-color:#ff8a2a; --act-glow:rgba(255,138,42,0.22); --act-border:rgba(255,138,42,0.34);">
+                <div class="activity-icon-wrap">
+                  <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><polygon points="12,8 13.4,11 16.6,11.4 14.2,13.6 14.9,16.8 12,15.2 9.1,16.8 9.8,13.6 7.4,11.4 10.6,11"/></svg>
+                </div>
+                <div class="activity-title">LOOT HUNTER</div>
+                <div class="activity-desc">Open 20 crates</div>
+                <div class="activity-ratio">13 / 20</div>
+                <div class="activity-track"><div class="activity-fill" style="width: 65%;"></div></div>
+                <div class="activity-time">5h ago</div>
               </article>
 
-              <article class="ms-quest is-q3">
-                <span class="ms-q-tag">QUEST</span>
-                <img
-                  src="Image/tris-battle.png"
-                  alt=""
-                  class="ms-quest-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ms-q-icon">✦</span>
-                <div class="ms-q-title">TRIS BATTLE</div>
-                <div class="ms-q-sub">Win 5 squad matches</div>
-                <div class="ms-q-num">3 / 5</div>
-                <div class="ms-progress"><div class="ms-progress-bar" style="width: 60%;"></div></div>
-                <span class="ms-q-time">Yesterday</span>
+              <article class="activity-card" style="--act-color:#20e69a; --act-glow:rgba(32,230,154,0.22); --act-border:rgba(32,230,154,0.34);">
+                <div class="activity-icon-wrap">
+                  <svg viewBox="0 0 24 24"><path d="M7 11l3-3a3 3 0 0 1 4 0l3 3"/><path d="M3 13l4-4 5 5 5-5 4 4"/><path d="M8 15l4 4 4-4"/></svg>
+                </div>
+                <div class="activity-title">TEAM PLAYER</div>
+                <div class="activity-desc">Play 5 matches in a squad</div>
+                <div class="activity-ratio">3 / 5</div>
+                <div class="activity-track"><div class="activity-fill" style="width: 60%;"></div></div>
+                <div class="activity-time">Yesterday</div>
               </article>
 
-              <article class="ms-quest is-q4">
-                <span class="ms-q-tag">QUEST</span>
-                <img
-                  src="Image/neural-glitch.png"
-                  alt=""
-                  class="ms-quest-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ms-q-icon">◆</span>
-                <div class="ms-q-title">NEURAL GLITCH</div>
-                <div class="ms-q-sub">Clear 3 daily runs</div>
-                <div class="ms-q-num">2 / 3</div>
-                <div class="ms-progress"><div class="ms-progress-bar" style="width: 66%;"></div></div>
-                <span class="ms-q-time">Yesterday</span>
+              <article class="activity-card" style="--act-color:#a335ff; --act-glow:rgba(163,53,255,0.24); --act-border:rgba(163,53,255,0.38);">
+                <div class="activity-icon-wrap">
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4.2-3.2 7.2-8 8.5-4.8-1.3-8-4.3-8-8.5V7l8-4z"/><polygon points="12,7.5 13.3,10.5 16.5,10.8 14,13 14.8,16.2 12,14.5 9.2,16.2 10,13 7.5,10.8 10.7,10.5"/></svg>
+                </div>
+                <div class="activity-title">DAILY WARRIOR</div>
+                <div class="activity-desc">Complete 3 daily challenges</div>
+                <div class="activity-ratio">2 / 3</div>
+                <div class="activity-track"><div class="activity-fill" style="width: 66%;"></div></div>
+                <div class="activity-time">Yesterday</div>
               </article>
             </div>
-          </section>
+          </div>
 
-          <!-- BARRA SFIDE & RUOTA 24H MIGLIORATA -->
-          <section class="ms-card ms-wheel-bar">
-            <div class="ms-wheel-left">
-              <img
-                src="Image/fanta-classe.png"
-                alt=""
-                class="ms-wheel-img"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <span class="ms-wheel-icon">🎡</span>
-              <div class="ms-wheel-info">
-                <div class="ms-wheel-title">SFIDE &amp; RUOTA 24H</div>
-                <div class="ms-wheel-sub" id="homeWheelStatus">Cooldown / Spin disponibile</div>
-                <div class="ms-progress is-wheel">
-                  <div class="ms-progress-bar" style="width: 40%;"></div>
+          <!-- DOWNLOADING -->
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="section-title">DOWNLOADING</h2>
+            </div>
+
+            <div class="downloading-box">
+              <div class="dl-thumb">
+                <svg viewBox="0 0 140 84"><defs><linearGradient id="dlG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07193B"/><stop offset="100%" stop-color="#1E6FD9"/></linearGradient></defs><rect width="140" height="84" fill="url(#dlG)"/><circle cx="100" cy="26" r="18" fill="#21D9F5" opacity="0.35"/><path d="M44 84 L58 32 L78 32 L92 84 Z" fill="#080D1C"/></svg>
+              </div>
+              <div class="dl-info">
+                <div class="dl-title">VOID RUNNERS</div>
+                <div class="dl-genre">Battle Royale</div>
+                <div class="dl-track"><div class="dl-fill" id="dlFill"></div></div>
+                <div class="dl-stats">
+                  <span id="dlSize">24.6 GB / 56.8 GB</span>
+                  <span id="dlSpeed">18.7 MB/s</span>
+                </div>
+              </div>
+              <div class="dl-control">
+                <button type="button" class="pause-btn" id="pauseDlBtn" title="Pausa / Riprendi">❚❚</button>
+                <span class="dl-pct" id="dlPct">43%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLONNA DESTRA -->
+        <div class="col-stack">
+          <!-- PLAYER PROFILE -->
+          <div class="panel profile-panel">
+            <div class="section-head">
+              <h2 class="section-title">PLAYER PROFILE</h2>
+              <select class="period-select" id="periodSelect" aria-label="Periodo">
+                <option value="week" selected>This Week ▾</option>
+                <option value="month">This Month ▾</option>
+                <option value="all">All Time ▾</option>
+              </select>
+            </div>
+
+            <!-- DECORAZIONE ONDE LUMINOSE DI ENERGIA -->
+            <svg class="energy-waves" viewBox="0 0 500 120" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="w1" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#21D9F5" stop-opacity="0" />
+                  <stop offset="35%" stop-color="#21D9F5" stop-opacity="0.7" />
+                  <stop offset="70%" stop-color="#A335FF" stop-opacity="0.8" />
+                  <stop offset="100%" stop-color="#D02DFF" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="w2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8428E8" stop-opacity="0" />
+                  <stop offset="45%" stop-color="#D02DFF" stop-opacity="0.75" />
+                  <stop offset="80%" stop-color="#21D9F5" stop-opacity="0.6" />
+                  <stop offset="100%" stop-color="#21D9F5" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M0,78 C95,24 190,105 290,52 C370,12 435,88 500,40" fill="none" stroke="url(#w1)" stroke-width="2.5" />
+              <path d="M0,56 C110,98 210,18 320,76 C395,112 450,36 500,66" fill="none" stroke="url(#w2)" stroke-width="2" />
+            </svg>
+
+            <div class="profile-main">
+              <div class="profile-avatar-ring">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="50" fill="#2A1259" />
+                  <path d="M22 95 C26 70, 74 70, 78 95 Z" fill="#0B0F1F" />
+                  <circle cx="50" cy="46" r="18" fill="#F1D4C6" />
+                  <path d="M29 44 C30 22, 70 22, 71 44 C66 34, 58 31, 50 31 C42 31, 34 35, 29 44 Z" fill="#131626" />
+                  <circle cx="43" cy="48" r="2.2" fill="#21D9F5" />
+                  <circle cx="57" cy="48" r="2.2" fill="#21D9F5" />
+                </svg>
+              </div>
+
+              <div class="profile-details">
+                <div class="profile-name-row">
+                  <span class="profile-name">Alex</span>
+                  <span class="verify-badge" title="Verified Legend">✓</span>
+                </div>
+                <div class="profile-rank">Legend</div>
+
+                <div class="profile-stats-grid">
+                  <div class="stat-box"><strong id="stTime">128h 45m</strong><span>Play Time</span></div>
+                  <div class="stat-box"><strong id="stGames">47</strong><span>Games</span></div>
+                  <div class="stat-box"><strong id="stAch">320</strong><span>Achievements</span></div>
+                  <div class="stat-box"><strong id="stScore">4.2K</strong><span>Score</span></div>
                 </div>
               </div>
             </div>
-            <div class="ms-wheel-right">
-              <span class="ms-plain-label">Quick Challenges</span>
-              <strong id="homeQuickQuestCount">2/5</strong>
-              <button type="button" class="ms-btn-small" id="homeOpenWheelBtn">Apri</button>
-            </div>
-          </section>
-        </div>
 
-        <div class="ms-bottom-right">
-          <!-- PLAYER PROFILE CON ICONA TONDA + ALONE VIOLA + SIMBOLO ACCANTO A THIS WEEK -->
-          <section class="ms-card ms-profile">
-            <div class="ms-head">
-              <h2>PLAYER PROFILE</h2>
-              <div class="ms-period-wrap">
-                <select class="ms-period-select" id="profilePeriodSelect" aria-label="Periodo Player Profile">
-                  <option value="all">Sempre</option>
-                  <option value="week" selected>This Week</option>
-                  <option value="lastweek">Scorsa Week</option>
-                </select>
-                <span class="ms-period-symbol" aria-hidden="true">▾</span>
+            <div class="top-played-bar">
+              <div class="top-played-thumb">
+                <svg viewBox="0 0 80 54"><rect width="80" height="54" fill="#2B125E"/><circle cx="42" cy="20" r="12" fill="#D02DFF" opacity="0.55"/></svg>
               </div>
-            </div>
-
-            <div class="ms-profile-top">
-              <div class="ms-profile-ring">
-                <img
-                  src="Image/avatar-profile.png"
-                  alt=""
-                  class="ms-profile-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ms-profile-fallback">A</span>
-              </div>
-              <div>
-                <div class="ms-profile-name" id="cardUsername">Alex</div>
-                <div class="ms-profile-rank" id="cardRank">Legend</div>
-              </div>
-            </div>
-
-            <div class="ms-stats">
-              <div><strong id="statPlayTime">128h 45m</strong><span>Play Time</span></div>
-              <div><strong id="statGames">47</strong><span>Games</span></div>
-              <div><strong id="statAch">320</strong><span>Achievements</span></div>
-              <div><strong id="statScore">4.2K</strong><span>Score</span></div>
-            </div>
-
-            <div class="ms-top-played">
-              <img
-                src="Image/non-fidarti.png"
-                alt=""
-                class="ms-tp-img"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <span class="ms-tp-fallback">NF</span>
-              <div>
+              <div class="top-played-meta">
                 <small>TOP PLAYED</small>
-                <strong id="cardTopGame">NON FIDARSI</strong>
+                <strong>NEXUS FRONTIER</strong>
               </div>
-              <span class="ms-tp-time">36h 15m</span>
+              <span class="top-played-time">36h 15m</span>
+              <button type="button" class="play-circle-btn" id="topPlayedBtn" title="Avvia Nexus Frontier">▶</button>
             </div>
-          </section>
+          </div>
 
-          <!-- RECENT ACHIEVEMENTS ALLINEATO IN BASSO -->
-          <section class="ms-card ms-ach">
-            <div class="ms-head">
-              <h2>RECENT ACHIEVEMENTS</h2>
-              <button type="button" class="ms-plain-link" data-go="profile">VIEW ALL</button>
+          <!-- RECENT ACHIEVEMENTS -->
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="section-title">RECENT ACHIEVEMENTS</h2>
+              <button type="button" class="view-all-btn" data-view-all="Recent Achievements">VIEW ALL</button>
             </div>
 
-            <div class="ms-ach-grid" id="homeAchRow">
-              <div class="ms-ach-box">
-                <img
-                  src="Image/blackjack.png"
-                  alt=""
-                  class="ms-ach-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ms-ach-fallback">⚡</span>
-                <span>Blackjack</span>
-                <small>25 XP</small>
+            <div class="achievements-grid">
+              <div class="ach-card" style="--ach-color:#21d9f5; --ach-glow:rgba(33,217,245,0.22); --ach-border:rgba(33,217,245,0.34);">
+                <div class="ach-icon">
+                  <svg viewBox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg>
+                </div>
+                <div class="ach-name">RAPID STRIKE</div>
+                <div class="ach-xp">25 XP</div>
               </div>
-              <div class="ms-ach-box">
-                <img
-                  src="Image/royal-chess.png"
-                  alt=""
-                  class="ms-ach-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ms-ach-fallback">🛡</span>
-                <span>Royal Chess</span>
-                <small>50 XP</small>
+
+              <div class="ach-card" style="--ach-color:#f5b82e; --ach-glow:rgba(245,184,46,0.22); --ach-border:rgba(245,184,46,0.34);">
+                <div class="ach-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <div class="ach-name">SURVIVOR</div>
+                <div class="ach-xp">50 XP</div>
               </div>
-              <div class="ms-ach-box">
-                <img
-                  src="Image/snake.png"
-                  alt=""
-                  class="ms-ach-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ms-ach-fallback">💎</span>
-                <span>Snake</span>
-                <small>30 XP</small>
+
+              <div class="ach-card" style="--ach-color:#20e69a; --ach-glow:rgba(32,230,154,0.22); --ach-border:rgba(32,230,154,0.34);">
+                <div class="ach-icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 13h18M10 13v3h4v-3"/></svg>
+                </div>
+                <div class="ach-name">TREASURE SEEKER</div>
+                <div class="ach-xp">30 XP</div>
               </div>
-              <div class="ms-ach-box">
-                <img
-                  src="Image/sudoku.png"
-                  alt=""
-                  class="ms-ach-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ms-ach-fallback">👑</span>
-                <span>Sudoku</span>
-                <small>40 XP</small>
+
+              <div class="ach-card" style="--ach-color:#a335ff; --ach-glow:rgba(163,53,255,0.24); --ach-border:rgba(163,53,255,0.38);">
+                <div class="ach-icon">
+                  <svg viewBox="0 0 24 24"><path d="M7 4h2v3h2V4h2v3h2V4h2v5l-2 2v7h2v2H7v-2h2v-7L7 9V4z"/></svg>
+                </div>
+                <div class="ach-name">MASTER TACTICIAN</div>
+                <div class="ach-xp">40 XP</div>
               </div>
-              <div class="ms-ach-box">
-                <img
-                  src="Image/tetra-block.png"
-                  alt=""
-                  class="ms-ach-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="ms-ach-fallback">🔥</span>
-                <span>Tetra Block</span>
-                <small>60 XP</small>
+
+              <div class="ach-card" style="--ach-color:#ff3b5c; --ach-glow:rgba(255,59,92,0.22); --ach-border:rgba(255,59,92,0.34);">
+                <div class="ach-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7c0 2.6 1.4 4.8 3.5 6v3h7v-3C17.6 14.8 19 12.6 19 10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.2"/><circle cx="14.5" cy="10.5" r="1.2"/></svg>
+                </div>
+                <div class="ach-name">UNSTOPPABLE</div>
+                <div class="ach-xp">60 XP</div>
               </div>
             </div>
-          </section>
+          </div>
         </div>
-      </div>
+      </section>
     </main>
   </div>
-</div>
 
-<!-- CATALOGO COMPLETO PER VISTA ARCADE / GIOCHI (INCLUSO word-duel.png) -->
-<section class="ms-card ms-catalog-ref" id="view-arcade" style="display: none;">
-  <div class="ms-head">
-    <h2>ARCADE CATALOG</h2>
-    <button type="button" class="ms-plain-link" data-go="home">TORNA ALLA HOME</button>
-  </div>
-  <div class="ms-col-grid">
-    <div class="ms-col-tile">
-      <div class="ms-col-media">
-        <img src="Image/word-duel.png" alt="" class="ms-col-img" onerror="this.style.display='none'; this.parentElement.querySelector('.ms-col-fallback').style.display='flex';" />
-        <span class="ms-col-fallback">WORD DUEL</span>
-      </div>
-      <div class="ms-col-foot">
-        <div class="ms-col-txt">
-          <div class="ms-col-name">WORD DUEL</div>
-          <div class="ms-col-sub">Word Battle</div>
-        </div>
-        <button type="button" class="ms-btn-play" data-game="wordduel">▶ PLAY</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-  :root {
-    --bg: #04050c;
-    --panel: rgba(11, 14, 28, 0.94);
-    --card: rgba(16, 19, 38, 0.96);
-    --brand-purple: #7c3aed;
-    --brand-violet: #8b5cf6;
-    --brand-lilac: #c4b5fd;
-    --brand-glow: rgba(124, 58, 237, 0.45);
-    --border: rgba(167, 139, 250, 0.56);
-    --green-dot: #22c55e;
-    --purple-dot: #a855f7;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --idle: #9ca3af;
-    --active: #ffffff;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html,
-  body {
-    background-color: #04050c;
-    color: var(--text);
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    min-height: 100vh;
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-
-  .ms-app {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    width: 100%;
-    max-width: 100vw;
-    min-height: 100vh;
-    overflow-x: hidden;
-    background:
-      radial-gradient(circle at 14% 14%, rgba(124, 58, 237, 0.17), transparent 42%),
-      radial-gradient(circle at 86% 18%, rgba(139, 92, 246, 0.12), transparent 40%),
-      radial-gradient(circle at 68% 82%, rgba(168, 85, 247, 0.08), transparent 42%),
-      var(--bg);
-  }
-
-  /* SIMBOLI PIENI INGRANDITI */
-  .ms-icon {
-    width: 21px;
-    height: 21px;
-    flex: 0 0 21px;
-    color: var(--idle);
-    transition: color 0.16s ease, filter 0.16s ease;
-  }
-
-  .ms-icon.is-sm {
-    width: 17px;
-    height: 17px;
-    flex: 0 0 17px;
-  }
-
-  .ms-nav-item.is-active .ms-icon,
-  .ms-nav-item:hover .ms-icon,
-  .ms-top-btn:hover .ms-icon {
-    color: var(--active);
-    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
-  }
-
-  /* SIDEBAR SINISTRA + LIVELLO SENZA RIQUADRO */
-  .ms-sidebar {
-    width: 215px;
-    flex: 0 0 215px;
-    background: rgba(6, 7, 16, 0.98);
-    border-right: 1px solid rgba(167, 139, 250, 0.38);
-    box-shadow: 4px 0 26px rgba(124, 58, 237, 0.14);
-    padding: 14px 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
-    min-width: 0;
-  }
-
-  .ms-brand {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 52px;
-    flex-shrink: 0;
-    padding: 2px 4px;
-  }
-
-  .ms-logo-img {
-    max-width: 158px;
-    max-height: 50px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 0 14px var(--brand-glow));
-  }
-
-  .ms-logo-fallback {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    padding: 6px 14px;
-    border-radius: 8px;
-    border: 1px solid rgba(167, 139, 250, 0.72);
-    background: rgba(124, 58, 237, 0.24);
-    box-shadow: 0 0 16px var(--brand-glow);
-    line-height: 1.05;
-  }
-
-  .ms-logo-fallback span {
-    font-size: 0.68rem;
-    letter-spacing: 0.15em;
-    color: #ede9fe;
-  }
-
-  .ms-logo-fallback strong {
-    font-size: 1.12rem;
-    letter-spacing: 0.08em;
-    color: #ffffff;
-  }
-
-  .ms-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 2px 0;
-  }
-
-  .ms-nav-item {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    width: 100%;
-    padding: 7px 11px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--idle);
-    font-size: 0.84rem;
-    font-weight: 500;
-    cursor: pointer;
-    text-align: left;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: 0.16s ease;
-  }
-
-  .ms-nav-item:hover {
-    color: #e5e7eb;
-    background: rgba(255, 255, 255, 0.04);
-  }
-
-  .ms-nav-item.is-active {
-    color: var(--active);
-    background: linear-gradient(90deg, rgba(124, 58, 237, 0.52), rgba(139, 92, 246, 0.24));
-    border-color: rgba(167, 139, 250, 0.72);
-    box-shadow: 0 0 18px var(--brand-glow);
-  }
-
-  .ms-sidebar-divider {
-    width: 100%;
-    height: 1px;
-    flex-shrink: 0;
-    background: rgba(167, 139, 250, 0.24);
-  }
-
-  /* LIVELLO SENZA RIQUADRO */
-  .ms-level-footer {
-    flex-shrink: 0;
-    padding: 4px 4px 2px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .ms-level-top {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .ms-level-img,
-  .ms-level-fallback {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    flex-shrink: 0;
-  }
-
-  .ms-level-img {
-    object-fit: cover;
-    display: block;
-  }
-
-  .ms-level-fallback {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: rgba(124, 58, 237, 0.28);
-    border: 1px solid rgba(167, 139, 250, 0.55);
-    color: #ede9fe;
-  }
-
-  .ms-level-name {
-    font-size: 0.84rem;
-    font-weight: 700;
-  }
-
-  .ms-xp-sub {
-    font-size: 0.68rem;
-    color: var(--muted);
-  }
-
-  .ms-progress {
-    width: 100%;
-    height: 6px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.08);
-    overflow: hidden;
-  }
-
-  .ms-progress.is-lg {
-    height: 8px;
-  }
-
-  .ms-progress.is-wheel {
-    height: 6px;
-    margin-top: 6px;
-    max-width: 240px;
-  }
-
-  .ms-progress-bar {
-    height: 100%;
-    border-radius: 4px;
-    background: linear-gradient(90deg, #6d28d9, var(--brand-purple), var(--brand-lilac));
-  }
-
-  /* CONTENUTO PRINCIPALE + TOP BAR */
-  .ms-content {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 12px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    overflow-x: hidden;
-  }
-
-  .ms-topbar {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-shrink: 0;
-    min-width: 0;
-  }
-
-  .ms-welcome {
-    flex-shrink: 0;
-  }
-
-  .ms-welcome-kicker {
-    font-size: 0.64rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-  }
-
-  .ms-welcome-line {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 2px;
-  }
-
-  .ms-user-name {
-    font-size: 1.28rem;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-
-  .ms-rank-badge {
-    font-size: 0.68rem;
-    font-weight: 600;
-    padding: 3px 11px;
-    border-radius: 6px;
-    transform: skewX(-12deg);
-    display: inline-block;
-    background: rgba(124, 58, 237, 0.36);
-    border: 1px solid rgba(167, 139, 250, 0.72);
-    box-shadow: 0 0 12px rgba(124, 58, 237, 0.35);
-    color: #ede9fe;
-  }
-
-  .ms-search {
-    flex: 1 1 auto;
-    min-width: 160px;
-    max-width: 440px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(11, 14, 28, 0.72);
-    opacity: 0.84;
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 10px;
-    padding: 7px 14px;
-  }
-
-  .ms-search input {
-    width: 100%;
-    min-width: 0;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--text);
-    font-size: 0.82rem;
-  }
-
-  .ms-top-right {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    flex-shrink: 0;
-  }
-
-  .ms-top-btn.is-round {
-    position: relative;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid rgba(148, 163, 184, 0.24);
-    background: var(--panel);
-    color: var(--idle);
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-  }
-
-  .ms-top-btn.is-round:hover {
-    border-color: rgba(167, 139, 250, 0.7);
-    box-shadow: 0 0 14px rgba(124, 58, 237, 0.36);
-  }
-
-  .ms-top-btn.is-lit {
-    border-color: rgba(196, 181, 253, 0.85);
-    box-shadow: 0 0 18px rgba(139, 92, 246, 0.65), inset 0 0 10px rgba(167, 139, 250, 0.25);
-  }
-
-  .ms-top-btn.is-lit .ms-icon.is-bell {
-    color: #f3e8ff;
-    filter: drop-shadow(0 0 9px rgba(196, 181, 253, 0.95));
-  }
-
-  .ms-purple-dot {
-    position: absolute;
-    bottom: 1px;
-    right: 1px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--purple-dot);
-    box-shadow: 0 0 12px rgba(192, 132, 252, 1), 0 0 20px rgba(139, 92, 246, 0.85);
-    border: 1.5px solid #060711;
-  }
-
-  .ms-top-avatar-wrap {
-    position: relative;
-    width: 40px;
-    height: 40px;
-  }
-
-  .ms-top-avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    padding: 2px;
-    border: 2px solid var(--brand-violet);
-    box-shadow: 0 0 15px var(--brand-glow);
-    background: var(--card);
-    cursor: pointer;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-  }
-
-  .ms-top-avatar img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .ms-avatar-fallback {
-    display: none;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .ms-green-dot {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--green-dot);
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
-    border: 1.5px solid #060711;
-  }
-
-  /* HOME ALLINEATA IN ALTO E IN BASSO */
-  .ms-home {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .ms-top-row {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  .ms-bottom-row {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 12px;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .ms-bottom-left {
-    flex: 1.55 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .ms-bottom-right {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .ms-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    box-shadow: 0 10px 26px rgba(2, 3, 9, 0.68), 0 0 14px rgba(124, 58, 237, 0.14);
-    border-radius: 14px;
-    padding: 11px 13px;
-    min-width: 0;
-    overflow: hidden;
-  }
-
-  .ms-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 8px;
-    flex-shrink: 0;
-  }
-
-  .ms-head h2 {
-    font-size: 0.76rem;
-    letter-spacing: 0.07em;
-    color: #e2e8f0;
-  }
-
-  .ms-plain-link {
-    background: transparent;
-    border: none;
-    padding: 0;
-    color: var(--brand-lilac);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-  }
-
-  .ms-plain-link:hover {
-    color: #ffffff;
-    text-decoration: underline;
-  }
-
-  .ms-plain-label {
-    color: var(--brand-lilac);
-    font-size: 0.7rem;
-    font-weight: 600;
-  }
-
-  .ms-btn-primary {
-    background: linear-gradient(90deg, var(--brand-purple), var(--brand-violet));
-    color: #ffffff;
-    border: 1px solid rgba(196, 181, 253, 0.58);
-    border-radius: 8px;
-    padding: 7px 14px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 0 18px var(--brand-glow);
-  }
-
-  .ms-btn-heart {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    border: 1px solid rgba(167, 139, 250, 0.58);
-    background: rgba(12, 16, 34, 0.88);
-    color: #ffffff;
-    font-size: 0.92rem;
-    cursor: pointer;
-  }
-
-  .ms-btn-heart.is-fav {
-    color: #e9d5ff;
-    background: rgba(124, 58, 237, 0.35);
-    border-color: #c4b5fd;
-  }
-
-  .ms-btn-small {
-    background: linear-gradient(90deg, var(--brand-purple), var(--brand-violet));
-    color: #ffffff;
-    border: 1px solid rgba(196, 181, 253, 0.58);
-    border-radius: 8px;
-    padding: 5px 13px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .ms-btn-play {
-    flex: 0 0 auto;
-    background: linear-gradient(90deg, var(--brand-purple), var(--brand-violet));
-    color: #ffffff;
-    border: 1px solid rgba(196, 181, 253, 0.58);
-    border-radius: 8px;
-    padding: 4px 9px;
-    font-size: 0.58rem;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  /* TORNEO + MISSION PROGRESS */
-  .ms-tourney-hub {
-    flex: 1.55 1 0;
-    min-width: 0;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    border-color: rgba(196, 181, 253, 0.72);
-    box-shadow: 0 0 26px rgba(124, 58, 237, 0.28);
-    background:
-      linear-gradient(120deg, rgba(124, 58, 237, 0.26), rgba(168, 85, 247, 0.1) 55%, rgba(6, 8, 18, 0.95)),
-      #090c1a;
-  }
-
-  .ms-tourney-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    display: block;
-  }
-
-  .ms-tourney-shade {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(90deg, rgba(4, 5, 12, 0.94) 0%, rgba(4, 5, 12, 0.72) 52%, rgba(4, 5, 12, 0.9) 100%);
-  }
-
-  .ms-tourney-layout {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 12px;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .ms-tourney-hero {
-    flex: 1.18 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .ms-tourney-badges {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .ms-tourney-pill {
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: rgba(124, 58, 237, 0.42);
-    border: 1px solid rgba(167, 139, 250, 0.7);
-    color: #ede9fe;
-  }
-
-  .ms-xp-chip {
-    color: var(--brand-lilac);
-    font-size: 0.74rem;
-    font-weight: 700;
-  }
-
-  .ms-tourney-info {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .ms-tourney-title {
-    font-size: 1.54rem;
-    line-height: 1.06;
-    letter-spacing: 0.02em;
-    text-shadow: 0 0 18px rgba(124, 58, 237, 0.45);
-  }
-
-  .ms-tourney-sub {
-    font-size: 0.8rem;
-    color: #e2e8f0;
-    font-weight: 500;
-  }
-
-  .ms-tourney-copy {
-    font-size: 0.7rem;
-    color: var(--muted);
-    max-width: 360px;
-    margin-bottom: 4px;
-  }
-
-  .ms-tourney-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .ms-tourney-actions {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .ms-tourney-time {
-    text-align: right;
-    font-size: 0.62rem;
-    background: rgba(4, 5, 12, 0.88);
-    border: 1px solid rgba(167, 139, 250, 0.58);
-    padding: 4px 10px;
-    border-radius: 8px;
-    line-height: 1.25;
-  }
-
-  .ms-tourney-time span {
-    display: block;
-    color: var(--brand-lilac);
-    font-size: 0.56rem;
-    letter-spacing: 0.06em;
-  }
-
-  .ms-tourney-time strong {
-    font-size: 0.74rem;
-    color: #ffffff;
-  }
-
-  .ms-tourney-side {
-    flex: 1 1 0;
-    min-width: 0;
-    background: linear-gradient(165deg, rgba(124, 58, 237, 0.14), rgba(8, 10, 22, 0.9));
-    border: 1px solid rgba(167, 139, 250, 0.52);
-    border-radius: 12px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 7px;
-  }
-
-  .ms-mission-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .ms-label {
-    font-size: 0.64rem;
-    color: var(--brand-lilac);
-    letter-spacing: 0.08em;
-    font-weight: 700;
-  }
-
-  .ms-game-label {
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: #ffffff;
-    margin-top: 2px;
-  }
-
-  .ms-ring {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    position: relative;
-    background: conic-gradient(var(--brand-violet) calc(var(--pct) * 1%), rgba(255, 255, 255, 0.1) 0);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
-  }
-
-  .ms-ring::before {
-    content: "";
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: #0a0d1b;
-    position: absolute;
-  }
-
-  .ms-ring span {
-    position: relative;
-    font-size: 0.78rem;
-    font-weight: 800;
-  }
-
-  .ms-top5-head {
-    font-size: 0.64rem;
-    letter-spacing: 0.07em;
-    color: var(--brand-lilac);
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .ms-top5-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    font-size: 0.7rem;
-  }
-
-  .ms-top5-list li {
-    display: flex;
-    justify-content: space-between;
-    padding: 3px 9px;
-    border-radius: 8px;
-    background: rgba(124, 58, 237, 0.18);
-    border: 1px solid rgba(167, 139, 250, 0.36);
-  }
-
-  /* MY COLLECTION */
-  .ms-collection {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .ms-col-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    flex: 1 1 auto;
-    min-height: 0;
-  }
-
-  .ms-col-tile {
-    background: var(--card);
-    border: 1px solid rgba(167, 139, 250, 0.44);
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .ms-col-media {
-    position: relative;
-    height: 70px;
-    flex-shrink: 0;
-    overflow: hidden;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.36), rgba(168, 85, 247, 0.14));
-  }
-
-  .ms-col-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(6, 7, 16, 0.12) 0%, rgba(6, 7, 16, 0.78) 100%);
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .ms-col-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    position: relative;
-    z-index: 0;
-  }
-
-  .ms-col-fallback {
-    display: none;
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    color: #ede9fe;
-  }
-
-  .ms-col-foot {
-    padding: 5px 7px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-    min-width: 0;
-  }
-
-  .ms-col-txt {
-    min-width: 0;
-  }
-
-  .ms-col-name {
-    font-size: 0.66rem;
-    font-weight: 700;
-    line-height: 1.15;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .ms-col-sub {
-    font-size: 0.56rem;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* RECENT ACTIVITIES IN STILE QUEST CON RIQUADRI SFUMATI */
-  .ms-activities {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .ms-quests {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    flex: 1 1 auto;
-  }
-
-  .ms-quest {
-    min-width: 0;
-    border: 1px solid rgba(167, 139, 250, 0.48);
-    border-radius: 12px;
-    padding: 9px 7px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 4px;
-  }
-
-  .ms-quest.is-q1 {
-    background: linear-gradient(165deg, rgba(124, 58, 237, 0.24), rgba(14, 17, 35, 0.96));
-    box-shadow: inset 0 2px 0 #c4b5fd, 0 0 14px rgba(124, 58, 237, 0.18);
-  }
-
-  .ms-quest.is-q2 {
-    background: linear-gradient(165deg, rgba(139, 92, 246, 0.22), rgba(14, 17, 35, 0.96));
-    box-shadow: inset 0 2px 0 #a78bfa, 0 0 14px rgba(139, 92, 246, 0.18);
-  }
-
-  .ms-quest.is-q3 {
-    background: linear-gradient(165deg, rgba(109, 40, 217, 0.24), rgba(14, 17, 35, 0.96));
-    box-shadow: inset 0 2px 0 #8b5cf6, 0 0 14px rgba(109, 40, 217, 0.18);
-  }
-
-  .ms-quest.is-q4 {
-    background: linear-gradient(165deg, rgba(168, 85, 247, 0.22), rgba(14, 17, 35, 0.96));
-    box-shadow: inset 0 2px 0 #d8b4fe, 0 0 14px rgba(168, 85, 247, 0.18);
-  }
-
-  .ms-q-tag {
-    font-size: 0.54rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: var(--brand-lilac);
-  }
-
-  .ms-quest-img,
-  .ms-q-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    flex-shrink: 0;
-  }
-
-  .ms-quest-img {
-    object-fit: cover;
-    display: block;
-  }
-
-  .ms-q-icon {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: rgba(124, 58, 237, 0.28);
-    border: 1px solid rgba(167, 139, 250, 0.45);
-    font-size: 0.88rem;
-  }
-
-  .ms-q-title {
-    font-size: 0.68rem;
-    font-weight: 700;
-    line-height: 1.15;
-    width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .ms-q-sub {
-    font-size: 0.62rem;
-    color: var(--muted);
-    line-height: 1.2;
-  }
-
-  .ms-q-num {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--brand-lilac);
-    margin-top: auto;
-  }
-
-  .ms-q-time {
-    font-size: 0.58rem;
-    color: var(--muted);
-  }
-
-  /* BARRA SFIDE & RUOTA 24H */
-  .ms-wheel-bar {
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: linear-gradient(90deg, rgba(124, 58, 237, 0.16), rgba(11, 14, 28, 0.96));
-  }
-
-  .ms-wheel-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .ms-wheel-info {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .ms-wheel-img,
-  .ms-wheel-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    flex-shrink: 0;
-  }
-
-  .ms-wheel-img {
-    object-fit: cover;
-    display: block;
-  }
-
-  .ms-wheel-icon {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: rgba(124, 58, 237, 0.28);
-    border: 1px solid rgba(167, 139, 250, 0.45);
-  }
-
-  .ms-wheel-title {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .ms-wheel-sub {
-    font-size: 0.66rem;
-    color: var(--brand-lilac);
-  }
-
-  .ms-wheel-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.72rem;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  /* PLAYER PROFILE */
-  .ms-profile {
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 6px;
-  }
-
-  .ms-period-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    color: var(--brand-lilac);
-  }
-
-  .ms-period-select {
-    background: transparent;
-    color: var(--brand-lilac);
-    border: none;
-    appearance: none;
-    -webkit-appearance: none;
-    padding: 0;
-    font-size: 0.68rem;
-    font-weight: 700;
-    outline: none;
-    cursor: pointer;
-  }
-
-  .ms-period-symbol {
-    font-size: 0.76rem;
-    line-height: 1;
-    color: #a78bfa;
-    filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.7));
-    pointer-events: none;
-  }
-
-  .ms-period-select option {
-    background: #0b0e1c;
-    color: #f8fafc;
-  }
-
-  .ms-profile-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .ms-profile-ring {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    padding: 2px;
-    flex-shrink: 0;
-    border: 2px solid var(--brand-violet);
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.24), 0 0 18px rgba(139, 92, 246, 0.65);
-    background: rgba(124, 58, 237, 0.22);
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-  }
-
-  .ms-profile-img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .ms-profile-fallback {
-    display: none;
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .ms-profile-name {
-    font-size: 0.88rem;
-    font-weight: 700;
-  }
-
-  .ms-profile-rank {
-    font-size: 0.68rem;
-    color: var(--brand-lilac);
-  }
-
-  .ms-stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-    text-align: center;
-    padding: 6px 0;
-    border-top: 1px solid rgba(167, 139, 250, 0.22);
-    border-bottom: 1px solid rgba(167, 139, 250, 0.22);
-  }
-
-  .ms-stats strong {
-    display: block;
-    font-size: 0.72rem;
-    white-space: nowrap;
-  }
-
-  .ms-stats span {
-    font-size: 0.58rem;
-    color: var(--muted);
-  }
-
-  .ms-top-played {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--card);
-    border: 1px solid rgba(167, 139, 250, 0.34);
-    padding: 6px 8px;
-    border-radius: 10px;
-    min-width: 0;
-  }
-
-  .ms-tp-img,
-  .ms-tp-fallback {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    flex-shrink: 0;
-  }
-
-  .ms-tp-img {
-    object-fit: cover;
-    display: block;
-  }
-
-  .ms-tp-fallback {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: rgba(124, 58, 237, 0.26);
-    font-size: 0.66rem;
-    font-weight: 700;
-  }
-
-  .ms-top-played small {
-    display: block;
-    font-size: 0.56rem;
-    color: var(--muted);
-  }
-
-  .ms-top-played strong {
-    font-size: 0.7rem;
-  }
-
-  .ms-tp-time {
-    margin-left: auto;
-    font-size: 0.66rem;
-    color: var(--brand-lilac);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  /* RECENT ACHIEVEMENTS ALLINEATO IN BASSO */
-  .ms-ach {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .ms-ach-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 6px;
-    flex: 1 1 auto;
-  }
-
-  .ms-ach-box {
-    min-width: 0;
-    background: var(--card);
-    border: 1px solid rgba(167, 139, 250, 0.42);
-    border-radius: 12px;
-    padding: 7px 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 3px;
-  }
-
-  .ms-ach-img,
-  .ms-ach-fallback {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    flex-shrink: 0;
-  }
-
-  .ms-ach-img {
-    object-fit: cover;
-    display: block;
-  }
-
-  .ms-ach-fallback {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: rgba(124, 58, 237, 0.24);
-    border: 1px solid rgba(167, 139, 250, 0.45);
-    font-size: 0.84rem;
-  }
-
-  .ms-ach-box span {
-    font-size: 0.58rem;
-    font-weight: 600;
-    line-height: 1.15;
-    width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .ms-ach-box small {
-    font-size: 0.56rem;
-    color: var(--brand-lilac);
-    font-weight: 600;
-  }
-</style>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const gamesData = {
+      nexus: {
+        line1: "NEXUS",
+        line2: "FRONTIER",
+        genre: "Online Co-op Shooter",
+        desc: "Unite. Fight. Conquer.<br />The frontier is calling.",
+        chapter: "CHAPTER 3<br />BREAKTHROUGH",
+        pct: 72,
+        time: "36h 15m",
+        last: "Today"
+      },
+      shadow: {
+        line1: "SHADOW",
+        line2: "ORIGINS",
+        genre: "Stealth Action",
+        desc: "Strike from the dark.<br />Leave no trace behind.",
+        chapter: "ACT II<br />CRIMSON ASH",
+        pct: 58,
+        time: "24h 10m",
+        last: "Yesterday"
+      },
+      galaxy: {
+        line1: "GALAXY",
+        line2: "RACERS",
+        genre: "Arcade Racing",
+        desc: "Hyper-speed circuits.<br />Rule the neon starway.",
+        chapter: "CUP 9<br />HYPER DRIFT",
+        pct: 91,
+        time: "41h 05m",
+        last: "2d ago"
+      },
+      arcane: {
+        line1: "ARCANE",
+        line2: "REALM",
+        genre: "Magic Adventure",
+        desc: "Master ancient runes.<br />Awaken the astral core.",
+        chapter: "REALM IV<br />ASTRAL GATE",
+        pct: 63,
+        time: "19h 40m",
+        last: "3d ago"
+      }
+    };
+
+    const periodStats = {
+      week: { time: "128h 45m", games: "47", ach: "320", score: "4.2K" },
+      month: { time: "412h 20m", games: "54", ach: "348", score: "16.8K" },
+      all: { time: "1,480h", games: "89", ach: "612", score: "64.5K" }
+    };
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
+    }
+
+    // Sidebar navigation
+    document.querySelectorAll("#sidebarNav .nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#sidebarNav .nav-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        showToast("Sezione aperta: " + btn.dataset.section);
+      });
+    });
+
+    // Game collection selection -> updates Now Playing & Mission Progress
+    document.querySelectorAll(".collection-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".collection-card").forEach((c) => c.classList.remove("is-selected"));
+        card.classList.add("is-selected");
+        const g = gamesData[card.dataset.game];
+        if (!g) return;
+        document.getElementById("heroTitle").innerHTML = `<span class="line-white">${g.line1}</span><span class="line-purple">${g.line2}</span>`;
+        document.getElementById("heroGenre").textContent = g.genre;
+        document.getElementById("heroDesc").innerHTML = g.desc;
+        document.getElementById("missionChapter").innerHTML = g.chapter;
+        document.getElementById("missionRing").style.setProperty("--pct", g.pct);
+        document.getElementById("missionPct").textContent = g.pct + "%";
+        document.getElementById("missionTime").textContent = g.time;
+        document.getElementById("missionLast").textContent = g.last;
+      });
+    });
+
+    // Launch & Bookmark
+    document.getElementById("launchGameBtn").addEventListener("click", () => {
+      const title = document.getElementById("heroTitle").textContent.trim().replace(/\s+/g, " ");
+      showToast("Avvio di " + title + " in corso...");
+    });
+
+    document.getElementById("bookmarkBtn").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      btn.classList.toggle("is-saved");
+      showToast(btn.classList.contains("is-saved") ? "Gioco salvato nei preferiti" : "Rimosso dai preferiti");
+    });
+
+    // Period filter
+    document.getElementById("periodSelect").addEventListener("change", (e) => {
+      const data = periodStats[e.target.value];
+      document.getElementById("stTime").textContent = data.time;
+      document.getElementById("stGames").textContent = data.games;
+      document.getElementById("stAch").textContent = data.ach;
+      document.getElementById("stScore").textContent = data.score;
+    });
+
+    // Download pause/resume + live simulation
+    let isDownloading = true;
+    let dlPercent = 43;
+    const pauseBtn = document.getElementById("pauseDlBtn");
+    pauseBtn.addEventListener("click", () => {
+      isDownloading = !isDownloading;
+      pauseBtn.textContent = isDownloading ? "❚❚" : "▶";
+      document.getElementById("dlSpeed").textContent = isDownloading ? "18.7 MB/s" : "Paused";
+      showToast(isDownloading ? "Download ripreso" : "Download in pausa");
+    });
+
+    setInterval(() => {
+      if (!isDownloading || dlPercent >= 100) return;
+      dlPercent = Math.min(100, +(dlPercent + 0.2).toFixed(1));
+      const gb = ((dlPercent / 100) * 56.8).toFixed(1);
+      document.getElementById("dlFill").style.width = dlPercent + "%";
+      document.getElementById("dlPct").textContent = Math.floor(dlPercent) + "%";
+      document.getElementById("dlSize").textContent = `${gb} GB / 56.8 GB`;
+    }, 2500);
+
+    // Search filter
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll(".collection-card, .activity-card").forEach((el) => {
+        el.style.opacity = !q || el.textContent.toLowerCase().includes(q) ? "1" : "0.28";
+      });
+    });
+
+    // Notifications popover
+    const notifPopover = document.getElementById("notifPopover");
+    document.getElementById("notifBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      notifPopover.classList.toggle("is-open");
+    });
+    document.addEventListener("click", () => notifPopover.classList.remove("is-open"));
+
+    // View All & Quick buttons
+    document.querySelectorAll("[data-view-all]").forEach((btn) => {
+      btn.addEventListener("click", () => showToast("Elenco completo: " + btn.dataset.viewAll));
+    });
+    document.getElementById("topPlayedBtn").addEventListener("click", () => showToast("Avvio rapido: NEXUS FRONTIER"));
+    document.getElementById("headerAvatarBtn").addEventListener("click", () => showToast("Profilo utente: Alex (Legend)"));
+    document.getElementById("gamepadBtn").addEventListener("click", () => showToast("Apertura Playground"));
+  </script>
+</body>
+</html>

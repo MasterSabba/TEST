@@ -32,39 +32,38 @@
       --text-main: #f2f1fa;
       --text-muted: #9296aa;
       --border-subtle: rgba(163, 53, 255, 0.28);
-      --border-glow: rgba(163, 53, 255, 0.65);
+      --border-glow: rgba(163, 53, 255, 0.72);
     }
 
-    /* Theme Palettes */
     body.theme-matrix {
       --purple: #00b84c;
       --purple-electric: #00ff66;
       --magenta: #18e0a8;
       --border-subtle: rgba(0, 255, 102, 0.28);
-      --border-glow: rgba(0, 255, 102, 0.65);
+      --border-glow: rgba(0, 255, 102, 0.72);
     }
     body.theme-synthwave {
       --purple: #ff2a85;
       --purple-electric: #ff5ca8;
       --magenta: #ff9900;
       --border-subtle: rgba(255, 42, 133, 0.32);
-      --border-glow: rgba(255, 42, 133, 0.7);
+      --border-glow: rgba(255, 42, 133, 0.75);
     }
     body.theme-gold {
       --purple: #d49b00;
       --purple-electric: #ffd700;
       --magenta: #ff9900;
       --border-subtle: rgba(255, 215, 0, 0.3);
-      --border-glow: rgba(255, 215, 0, 0.7);
+      --border-glow: rgba(255, 215, 0, 0.75);
     }
 
-    /* Optional Dashboard Behavior States */
     body.no-glow * {
       box-shadow: none !important;
       text-shadow: none !important;
+      filter: none !important;
     }
     body.compact-mode .panel {
-      padding: 11px 13px;
+      padding: 11px 14px;
     }
     body.compact-mode .main-area {
       padding: 12px 16px 14px;
@@ -91,18 +90,18 @@
       width: 100%;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 18% 12%, rgba(132, 40, 232, 0.14), transparent 36%),
-        radial-gradient(circle at 82% 18%, rgba(208, 45, 255, 0.09), transparent 38%),
-        radial-gradient(circle at 60% 88%, rgba(33, 217, 245, 0.06), transparent 40%),
+        radial-gradient(circle at 18% 12%, rgba(132, 40, 232, 0.16), transparent 38%),
+        radial-gradient(circle at 82% 18%, rgba(208, 45, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 60% 88%, rgba(33, 217, 245, 0.08), transparent 44%),
         var(--bg-deep);
     }
 
     /* Sidebar */
     .sidebar {
-      width: 224px;
-      flex: 0 0 224px;
-      background: linear-gradient(180deg, #050610 0%, #070a17 22%, #090d1c 100%);
-      border-right: 1px solid rgba(163, 53, 255, 0.22);
+      width: 228px;
+      flex: 0 0 228px;
+      background: linear-gradient(180deg, #050610 0%, #070a17 24%, #090d1c 100%);
+      border-right: 1px solid rgba(163, 53, 255, 0.24);
       padding: 14px 15px 18px;
       display: flex;
       flex-direction: column;
@@ -110,7 +109,7 @@
       position: sticky;
       top: 0;
       height: 100vh;
-      z-index: 20;
+      z-index: 35;
     }
 
     .brand-emblem {
@@ -118,8 +117,8 @@
       justify-content: center;
       align-items: center;
       width: 100%;
-      height: 112px;
-      margin-bottom: 8px;
+      height: 104px;
+      margin-bottom: 6px;
       position: relative;
       overflow: hidden;
       cursor: pointer;
@@ -135,7 +134,7 @@
       mix-blend-mode: lighten;
       -webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 56%, transparent 98%);
       mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 56%, transparent 98%);
-      filter: contrast(1.08) drop-shadow(0 0 18px rgba(163, 53, 255, 0.65));
+      filter: contrast(1.08) drop-shadow(0 0 18px rgba(163, 53, 255, 0.7));
     }
 
     .brand-logo-fallback {
@@ -156,18 +155,18 @@
     .nav-list {
       display: flex;
       flex-direction: column;
-      justify-content: space-evenly;
       gap: 5px;
       flex: 1;
       padding: 6px 0;
+      overflow-y: auto;
     }
 
     .nav-btn {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       width: 100%;
-      padding: 10px 13px;
+      padding: 10px 12px;
       border-radius: 11px;
       border: 1px solid transparent;
       background: transparent;
@@ -176,36 +175,27 @@
       font-weight: 500;
       cursor: pointer;
       text-align: left;
-      position: relative;
       transition: all 0.18s ease;
     }
 
     .nav-btn svg {
-      width: 19px; height: 19px; flex-shrink: 0;
+      width: 18px; height: 18px; flex-shrink: 0;
       stroke: currentColor; fill: none; stroke-width: 1.85;
       stroke-linecap: round; stroke-linejoin: round;
     }
 
-    .nav-btn:hover { color: var(--text-main); background: rgba(163, 53, 255, 0.09); }
+    .nav-btn:hover { color: var(--text-main); background: rgba(163, 53, 255, 0.1); }
 
     .nav-btn.is-active {
       color: #ffffff;
-      background: linear-gradient(90deg, rgba(132, 40, 232, 0.58) 0%, rgba(163, 53, 255, 0.24) 100%);
+      background: linear-gradient(90deg, rgba(132, 40, 232, 0.65) 0%, rgba(163, 53, 255, 0.25) 100%);
       border-color: var(--purple-electric);
       box-shadow: 0 0 18px rgba(163, 53, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    .nav-badge-dot {
-      display: none;
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--magenta);
-      box-shadow: 0 0 8px var(--magenta);
-      margin-left: auto;
-    }
-
     .sidebar-footer {
       border-top: 1px solid rgba(146, 150, 170, 0.16);
-      padding-top: 14px;
+      padding-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -225,7 +215,7 @@
 
     .level-meta { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1; }
     .level-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .level-meta strong { font-size: 0.86rem; color: var(--text-main); }
+    .level-meta strong { font-size: 0.85rem; color: var(--text-main); }
     .level-pct-tag { font-size: 0.66rem; font-weight: 700; color: #d8b4fe; }
     .level-meta span.xp-detail { font-size: 0.68rem; color: var(--text-muted); }
 
@@ -254,21 +244,23 @@
       justify-content: space-between;
       gap: 16px;
       flex-shrink: 0;
+      position: relative;
+      z-index: 45;
     }
 
     .welcome-box { display: flex; flex-direction: column; gap: 2px; }
     .welcome-kicker { font-size: 0.64rem; letter-spacing: 0.12em; color: var(--text-muted); font-weight: 600; }
-    .welcome-name-row { display: flex; align-items: center; gap: 10px; }
+    .welcome-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .welcome-name { font-size: 1.4rem; font-weight: 800; line-height: 1.1; }
     .legend-pill {
-      font-size: 0.68rem; font-weight: 700; color: #d8b4fe;
-      background: rgba(132, 40, 232, 0.3);
-      border: 1px solid rgba(163, 53, 255, 0.55);
+      font-size: 0.68rem; font-weight: 700; color: #e9d5ff;
+      background: rgba(132, 40, 232, 0.32);
+      border: 1px solid rgba(163, 53, 255, 0.6);
       padding: 2px 9px; border-radius: 6px;
     }
 
     .search-bar {
-      width: 340px; max-width: 38%;
+      width: 330px; max-width: 36%;
       display: flex; align-items: center; gap: 10px;
       background: rgba(9, 13, 28, 0.9);
       border: 1px solid rgba(146, 150, 170, 0.24);
@@ -333,18 +325,19 @@
     }
 
     .notif-popover {
-      position: absolute; top: 48px; right: 44px; width: 270px;
-      background: #0d1226; border: 1px solid var(--border-glow);
-      border-radius: 12px; padding: 12px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
-      display: none; flex-direction: column; gap: 8px; z-index: 50;
+      position: absolute; top: 50px; right: 48px; width: 275px;
+      background: linear-gradient(180deg, #0e142c 0%, #090d1c 100%);
+      border: 1px solid var(--border-glow);
+      border-radius: 13px; padding: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 22px rgba(163, 53, 255, 0.25);
+      display: none; flex-direction: column; gap: 8px; z-index: 120;
     }
     .notif-popover.is-open { display: flex; }
     .notif-item { font-size: 0.74rem; padding: 7px 9px; border-radius: 8px; background: rgba(17, 24, 43, 0.9); border: 1px solid rgba(163, 53, 255, 0.2); }
     .notif-item strong { display: block; color: var(--text-main); margin-bottom: 2px; }
     .notif-item span { color: var(--text-muted); font-size: 0.68rem; }
 
-    /* View Containers */
+    /* Views */
     .view-container {
       display: none;
       flex: 1;
@@ -352,11 +345,9 @@
       gap: 14px;
       min-width: 0;
     }
-    .view-container.is-active {
-      display: flex;
-    }
+    .view-container.is-active { display: flex; }
 
-    /* Dashboard Grid */
+    /* Dashboard Grids */
     .top-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.82fr) minmax(310px, 1fr);
@@ -372,38 +363,40 @@
     .col-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; height: 100%; }
 
     .panel {
-      background: linear-gradient(180deg, rgba(11, 16, 34, 0.95) 0%, rgba(9, 13, 28, 0.97) 100%);
+      background: linear-gradient(180deg, rgba(11, 16, 34, 0.96) 0%, rgba(9, 13, 28, 0.98) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: 13px; padding: 15px 17px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
       min-width: 0; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
     }
     .panel.is-grow { flex: 1; }
 
-    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-shrink: 0; flex-wrap: wrap; }
-    .section-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; color: var(--text-main); text-transform: uppercase; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-shrink: 0; flex-wrap: wrap; }
+    .section-title { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; color: var(--text-main); text-transform: uppercase; }
+    .section-explain { font-size: 0.68rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.35; }
     .view-all-btn {
       background: transparent; border: none; color: var(--purple-electric);
       font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; text-transform: uppercase;
     }
     .view-all-btn:hover, .view-all-btn.is-active { color: var(--cyan); text-decoration: underline; }
 
-    /* Hero Banner */
+    /* Hero Banner (Non-modifiable tournament) */
     .hero-banner {
-      position: relative; border-radius: 14px; border: 1px solid rgba(163, 53, 255, 0.48);
-      overflow: hidden; min-height: 282px; padding: 20px 22px;
+      position: relative; border-radius: 14px; border: 1px solid rgba(163, 53, 255, 0.52);
+      overflow: hidden; min-height: 292px; padding: 20px 22px;
       display: flex; justify-content: space-between; align-items: stretch; gap: 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(132, 40, 232, 0.18);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.58), 0 0 26px rgba(132, 40, 232, 0.22);
       background: linear-gradient(135deg, #160d35 0%, #090d1c 100%);
     }
     .hero-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; display: block; }
     .hero-vignette {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(5, 6, 16, 0.93) 0%, rgba(5, 6, 16, 0.52) 52%, rgba(5, 6, 16, 0.78) 100%),
-        linear-gradient(180deg, rgba(5, 6, 16, 0.15) 0%, rgba(5, 6, 16, 0.85) 100%);
+        linear-gradient(90deg, rgba(5, 6, 16, 0.94) 0%, rgba(5, 6, 16, 0.56) 54%, rgba(5, 6, 16, 0.8) 100%),
+        linear-gradient(180deg, rgba(5, 6, 16, 0.15) 0%, rgba(5, 6, 16, 0.88) 100%);
     }
-    .hero-left { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; max-width: 375px; flex: 1; }
+    .hero-left { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; max-width: 400px; flex: 1; }
     .hero-badges-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .tourney-badge {
       display: inline-flex; align-items: center; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.11em;
@@ -411,22 +404,22 @@
       background: rgba(33, 217, 245, 0.22); border: 1px solid rgba(33, 217, 245, 0.65);
     }
     .tourney-xp-chip {
-      font-size: 0.66rem; font-weight: 800; color: #d8b4fe;
-      background: rgba(132, 40, 232, 0.35); border: 1px solid rgba(163, 53, 255, 0.55);
+      font-size: 0.66rem; font-weight: 800; color: #e9d5ff;
+      background: rgba(132, 40, 232, 0.38); border: 1px solid rgba(163, 53, 255, 0.6);
       padding: 3px 9px; border-radius: 6px;
     }
 
-    .hero-title-block { margin: 10px 0 8px; }
-    .hero-title { font-size: 2.22rem; font-weight: 900; line-height: 0.96; letter-spacing: 0.03em; font-style: italic; text-transform: uppercase; }
+    .hero-title-block { margin: 10px 0 6px; }
+    .hero-title { font-size: 2.18rem; font-weight: 900; line-height: 0.96; letter-spacing: 0.03em; font-style: italic; text-transform: uppercase; }
     .hero-title .line-white { display: block; color: #ffffff; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65); }
     .hero-title .line-purple {
       display: block; background: linear-gradient(90deg, #b85cff 0%, #d02dff 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 14px rgba(208, 45, 255, 0.45));
     }
-    .hero-genre { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: #e4e6f5; }
-    .hero-desc { margin-top: 6px; font-size: 0.74rem; line-height: 1.42; color: #b4b9cf; }
-    .hero-cta-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+    .hero-genre { margin-top: 7px; font-size: 0.82rem; font-weight: 600; color: #e4e6f5; }
+    .hero-desc { margin-top: 5px; font-size: 0.74rem; line-height: 1.4; color: #b4b9cf; }
+    .hero-cta-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
 
     .launch-btn {
       display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px;
@@ -445,28 +438,31 @@
     .bookmark-btn.is-saved { background: rgba(132, 40, 232, 0.45); border-color: var(--magenta); color: #fff; }
 
     .mission-card {
-      position: relative; z-index: 2; width: 196px; flex: 0 0 196px;
-      background: rgba(9, 13, 28, 0.82); backdrop-filter: blur(8px);
-      border: 1px solid rgba(163, 53, 255, 0.38); border-radius: 12px;
-      padding: 14px 13px; display: flex; flex-direction: column;
+      position: relative; z-index: 2; width: 204px; flex: 0 0 204px;
+      background: rgba(9, 13, 28, 0.86); backdrop-filter: blur(8px);
+      border: 1px solid rgba(163, 53, 255, 0.42); border-radius: 12px;
+      padding: 13px 12px; display: flex; flex-direction: column;
       align-items: center; justify-content: space-between; text-align: center;
     }
     .mission-kicker { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.09em; color: var(--text-muted); }
-    .mission-chapter { margin-top: 3px; font-size: 0.78rem; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+    .mission-chapter { margin-top: 3px; font-size: 0.75rem; font-weight: 800; color: var(--text-main); line-height: 1.25; }
     .mission-ring {
-      width: 84px; height: 84px; border-radius: 50%;
+      width: 80px; height: 80px; border-radius: 50%;
       background: conic-gradient(var(--purple-electric) calc(var(--pct) * 1%), rgba(255, 255, 255, 0.08) 0);
       display: grid; place-items: center; box-shadow: 0 0 20px rgba(163, 53, 255, 0.35);
       position: relative; margin: 6px 0 4px;
     }
-    .mission-ring::before { content: ""; width: 66px; height: 66px; border-radius: 50%; background: #0b1022; position: absolute; }
-    .mission-ring span { position: relative; font-size: 1.15rem; font-weight: 800; color: #fff; }
-    .mission-ratio-label { font-size: 0.64rem; font-weight: 600; color: #c792ff; margin-bottom: 4px; }
-    .mission-meta-list { width: 100%; display: flex; flex-direction: column; gap: 7px; border-top: 1px solid rgba(146, 150, 170, 0.16); padding-top: 9px; }
-    .mission-meta-item { display: flex; align-items: center; justify-content: space-between; font-size: 0.7rem; }
-    .mission-meta-label { display: flex; align-items: center; gap: 5px; color: var(--text-muted); }
+    .mission-ring::before { content: ""; width: 62px; height: 62px; border-radius: 50%; background: #0b1022; position: absolute; }
+    .mission-ring span { position: relative; font-size: 1.1rem; font-weight: 800; color: #fff; }
+    .mission-ratio-label { font-size: 0.63rem; font-weight: 600; color: #c792ff; margin-bottom: 4px; }
+    .mission-meta-list { width: 100%; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(146, 150, 170, 0.16); padding-top: 8px; }
+    .mission-meta-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 0.68rem; white-space: nowrap;
+    }
+    .mission-meta-label { display: flex; align-items: center; gap: 4px; color: var(--text-muted); flex-shrink: 0; }
     .mission-meta-label svg { width: 13px; height: 13px; stroke: var(--cyan); fill: none; stroke-width: 2; }
-    .mission-meta-item strong { color: var(--text-main); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .mission-meta-item strong { color: var(--text-main); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .mission-meta-item strong.is-timer { color: #dff8ff; text-shadow: 0 0 10px rgba(33, 217, 245, 0.45); }
 
     /* Collection List */
@@ -478,12 +474,12 @@
     }
     .collection-card:hover, .collection-card.is-selected { border-color: var(--purple-electric); box-shadow: 0 0 14px rgba(163, 53, 255, 0.24); }
     .game-thumb {
-      width: 72px; height: 46px; border-radius: 7px; overflow: hidden; flex-shrink: 0;
+      width: 70px; height: 45px; border-radius: 7px; overflow: hidden; flex-shrink: 0;
       background: linear-gradient(135deg, rgba(132, 40, 232, 0.4), rgba(17, 24, 43, 0.95));
       display: grid; place-items: center;
     }
     .game-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb-fallback { display: none; font-size: 0.66rem; font-weight: 800; color: #d8b4fe; }
+    .thumb-fallback { display: none; font-size: 0.64rem; font-weight: 800; color: #d8b4fe; }
     .game-info { flex: 1; min-width: 0; }
     .game-title { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .game-genre { font-size: 0.62rem; color: var(--text-muted); margin-bottom: 5px; }
@@ -501,21 +497,21 @@
     /* Recent Activities */
     .activities-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; flex: 1; }
     .activity-card {
-      border-radius: 11px; padding: 14px 9px 12px;
+      border-radius: 11px; padding: 12px 9px 10px;
       background: radial-gradient(circle at 50% 18%, var(--act-glow), transparent 65%), var(--bg-inner);
       border: 1px solid var(--act-border);
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; gap: 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; gap: 5px;
       cursor: pointer;
     }
     .activity-icon-wrap {
-      width: 46px; height: 46px; border-radius: 50%; background: rgba(5, 6, 16, 0.55);
+      width: 44px; height: 44px; border-radius: 50%; background: rgba(5, 6, 16, 0.55);
       border: 1.5px solid var(--act-color); box-shadow: 0 0 14px var(--act-glow);
       display: grid; place-items: center; overflow: hidden;
     }
     .activity-icon-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .act-fallback { display: none; color: var(--act-color); font-size: 1rem; font-weight: 800; }
     .activity-title { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.03em; line-height: 1.2; }
-    .activity-desc { font-size: 0.62rem; color: var(--text-muted); line-height: 1.25; }
+    .activity-desc { font-size: 0.61rem; color: var(--text-muted); line-height: 1.25; }
     .activity-ratio { font-size: 0.72rem; font-weight: 700; color: var(--text-main); }
     .activity-track { width: 100%; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
     .activity-fill { height: 100%; border-radius: 999px; background: var(--act-color); box-shadow: 0 0 8px var(--act-glow); }
@@ -526,13 +522,13 @@
       display: flex; align-items: center; gap: 14px; background: var(--bg-inner);
       border: 1px solid rgba(163, 53, 255, 0.25); border-radius: 11px; padding: 12px 14px; flex: 1;
     }
-    .wheel-thumb { width: 84px; height: 56px; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: rgba(132, 40, 232, 0.28); display: grid; place-items: center; }
+    .wheel-thumb { width: 82px; height: 54px; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: rgba(132, 40, 232, 0.28); display: grid; place-items: center; }
     .wheel-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .wheel-info { flex: 1; min-width: 0; }
     .wheel-title { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; }
     .wheel-sub { font-size: 0.66rem; color: #c792ff; margin-bottom: 7px; }
     .wheel-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; margin-bottom: 5px; }
-    .wheel-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%); transition: width 0.35s ease; }
+    .wheel-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%); transition: width 0.35s ease; }
     .wheel-stats { display: flex; justify-content: space-between; font-size: 0.64rem; color: var(--text-muted); }
     .wheel-action-btn {
       flex-shrink: 0; background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
@@ -581,24 +577,24 @@
     /* Achievements */
     .achievements-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; flex: 1; }
     .ach-card {
-      border-radius: 11px; padding: 12px 6px 10px;
+      border-radius: 11px; padding: 11px 6px 9px;
       background: radial-gradient(circle at 50% 26%, var(--ach-glow), transparent 68%), var(--bg-inner);
       border: 1px solid var(--ach-border);
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; gap: 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; gap: 5px;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .ach-card.is-locked { opacity: 0.48; filter: grayscale(0.5); }
+    .ach-card.is-locked { opacity: 0.5; filter: grayscale(0.45); }
     .ach-icon {
-      width: 40px; height: 40px; border-radius: 10px; background: rgba(5, 6, 16, 0.65);
+      width: 38px; height: 38px; border-radius: 10px; background: rgba(5, 6, 16, 0.65);
       border: 1.5px solid var(--ach-color); box-shadow: 0 0 14px var(--ach-glow);
       display: grid; place-items: center;
     }
-    .ach-icon svg { width: 21px; height: 21px; stroke: var(--ach-color); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .ach-name { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.03em; line-height: 1.2; min-height: 22px; display: flex; align-items: center; }
+    .ach-icon svg { width: 20px; height: 20px; stroke: var(--ach-color); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ach-name { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.03em; line-height: 1.2; min-height: 20px; display: flex; align-items: center; }
     .ach-tier { font-size: 0.54rem; color: var(--text-muted); line-height: 1.2; }
     .ach-xp { font-size: 0.62rem; font-weight: 800; color: var(--ach-color); }
 
-    /* Full-Screen Views Shared Elements */
+    /* Shared Full-Screen Components */
     .page-header-bar {
       display: flex;
       align-items: center;
@@ -607,20 +603,17 @@
       flex-wrap: wrap;
     }
     .page-main-title {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 900;
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
-    .page-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
+    .page-sub { font-size: 0.78rem; color: var(--text-muted); }
 
     .ms-input {
-      width: 100%; padding: 10px 12px; border-radius: 9px;
-      background: #0d1328; border: 1px solid rgba(163, 53, 255, 0.3);
-      color: #fff; font-size: 0.84rem; outline: none;
+      width: 100%; padding: 11px 13px; border-radius: 9px;
+      background: #0d1328; border: 1px solid rgba(163, 53, 255, 0.32);
+      color: #fff; font-size: 0.85rem; outline: none;
     }
     .ms-input:focus { border-color: var(--purple-electric); box-shadow: 0 0 12px rgba(163, 53, 255, 0.25); }
 
@@ -629,19 +622,164 @@
       background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
       color: #fff; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.05em;
       cursor: pointer; text-transform: uppercase; white-space: nowrap;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .ms-btn:hover { box-shadow: 0 0 16px rgba(208, 45, 255, 0.55); }
-    .ms-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .ms-btn:hover { transform: translateY(-1px); box-shadow: 0 0 16px rgba(208, 45, 255, 0.55); }
+    .ms-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; transform: none; }
     .ms-btn.is-ghost { background: var(--bg-inner); border-color: rgba(163, 53, 255, 0.35); color: var(--text-main); }
     .ms-btn.is-danger { background: linear-gradient(90deg, #b8143c, #ff3b5c); }
     .ms-btn.is-green { background: linear-gradient(90deg, #10b981, #20e69a); color: #050610; }
 
+    /* Screenshot 1 inspired login button */
+    .login-gradient-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #a828ff 0%, #24e2f2 100%);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(168, 40, 255, 0.35);
+    }
+
+    /* Screenshot 2 inspired Leaderboard: stacked large buttons (Per Gioco below Generale) + purple Champion card */
+    .lb-stacked-modes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+    .lb-big-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(146, 150, 170, 0.28);
+      background: var(--bg-inner);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lb-big-btn.is-active {
+      border-color: var(--cyan);
+      background: rgba(33, 217, 245, 0.14);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(33, 217, 245, 0.28);
+    }
+
+    .champion-spotlight-box {
+      border: 2px solid var(--purple-electric);
+      background: linear-gradient(180deg, rgba(98, 22, 189, 0.42), rgba(24, 12, 54, 0.92));
+      border-radius: 13px;
+      padding: 16px 18px;
+      text-align: center;
+      box-shadow: 0 0 24px rgba(163, 53, 255, 0.38);
+    }
+    .champion-label-top {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #f5b82e;
+      letter-spacing: 0.04em;
+    }
+    .champion-name-bold {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+    .champion-xp-sub {
+      font-size: 0.84rem;
+      color: #d1d5db;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Screenshot 3 inspired Profile Modal layout */
+    .old-profile-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .old-stat-box {
+      background: #0d1328;
+      border: 1px solid rgba(146, 150, 170, 0.2);
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .old-stat-box strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+    .old-stat-box span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .old-life-box {
+      background: #0d1328;
+      border: 1px solid rgba(146, 150, 170, 0.22);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .old-life-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .old-badge-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+    }
+    .old-badge-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--cyan);
+      background: rgba(33, 217, 245, 0.08);
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .old-badge-pill.is-locked {
+      border-color: rgba(146, 150, 170, 0.25);
+      background: rgba(17, 24, 43, 0.6);
+      color: var(--text-muted);
+    }
+    .old-footer-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .old-foot-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: #0d1328;
+      border: 1px solid rgba(146, 150, 170, 0.25);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+
     .ms-item-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 11px 14px; border-radius: 10px;
-      background: var(--bg-inner); border: 1px solid rgba(163, 53, 255, 0.2);
+      padding: 12px 14px; border-radius: 10px;
+      background: var(--bg-inner); border: 1px solid rgba(163, 53, 255, 0.22);
+      flex-wrap: wrap;
     }
-    .ms-item-row h4 { font-size: 0.84rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .ms-item-row h4 { font-size: 0.85rem; font-weight: 800; color: #fff; margin-bottom: 2px; }
     .ms-item-row p { font-size: 0.72rem; color: var(--text-muted); }
 
     .ms-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -650,7 +788,7 @@
       background: var(--bg-inner); border: 1px solid rgba(163, 53, 255, 0.25);
       color: var(--text-muted); cursor: pointer;
     }
-    .ms-tab.is-active { background: rgba(132, 40, 232, 0.45); border-color: var(--purple-electric); color: #fff; }
+    .ms-tab.is-active { background: rgba(132, 40, 232, 0.48); border-color: var(--purple-electric); color: #fff; }
 
     .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
     .catalog-card {
@@ -669,94 +807,49 @@
 
     /* Profile Full-Screen Specifics */
     .profile-hero-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      padding: 18px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; flex-wrap: wrap; padding: 18px 20px;
     }
-    .profile-hero-left {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
+    .profile-hero-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
     .profile-big-avatar {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      padding: 3px;
+      width: 92px; height: 92px; border-radius: 50%; padding: 3px;
       background: linear-gradient(135deg, var(--purple-electric), var(--magenta), var(--cyan));
       box-shadow: 0 0 26px rgba(163, 53, 255, 0.65);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex-shrink: 0;
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
     }
     .profile-big-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
     .profile-big-emoji { font-size: 2.5rem; line-height: 1; }
 
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-    }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
     .kpi-card {
-      background: var(--bg-inner);
-      border: 1px solid rgba(163, 53, 255, 0.24);
-      border-radius: 11px;
-      padding: 12px 14px;
+      background: var(--bg-inner); border: 1px solid rgba(163, 53, 255, 0.24);
+      border-radius: 11px; padding: 12px 14px;
     }
     .kpi-card span { display: block; font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .kpi-card strong { display: block; font-size: 1.15rem; font-weight: 900; color: #fff; margin-top: 4px; }
 
-    .charts-stack {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
-    }
+    .charts-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .chart-canvas-wrap {
-      width: 100%;
-      min-height: 220px;
-      background: rgba(7, 10, 22, 0.85);
-      border: 1px solid rgba(163, 53, 255, 0.18);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      width: 100%; min-height: 215px; background: rgba(7, 10, 22, 0.85);
+      border: 1px solid rgba(163, 53, 255, 0.18); border-radius: 10px;
+      padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .chart-canvas-wrap canvas {
-      width: 100%;
-      height: 205px;
-      display: block;
-    }
+    .chart-canvas-wrap canvas { width: 100%; height: 200px; display: block; }
 
-    .avatar-presets-grid {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
+    .avatar-presets-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; justify-content: center; }
     .avatar-preset-btn {
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(163, 53, 255, 0.3);
-      background: var(--bg-inner);
-      color: #fff;
-      font-size: 0.76rem;
-      cursor: pointer;
+      width: 44px; height: 44px; border-radius: 10px;
+      border: 1px solid rgba(163, 53, 255, 0.3); background: var(--bg-inner);
+      color: #fff; font-size: 1.15rem; cursor: pointer; display: grid; place-items: center;
     }
-    .avatar-preset-btn:hover { border-color: var(--cyan); }
+    .avatar-preset-btn.is-selected { border: 2px solid var(--cyan); box-shadow: 0 0 12px rgba(33, 217, 245, 0.35); }
 
     /* Chat & Bug Support */
-    .chat-box { display: flex; flex-direction: column; gap: 10px; }
+    .chat-box { display: flex; flex-direction: column; gap: 10px; width: 100%; }
     .chat-log {
-      height: 280px; overflow-y: auto; background: #070a16;
+      height: 260px; overflow-y: auto; background: #070a16;
       border: 1px solid rgba(163, 53, 255, 0.22); border-radius: 10px;
-      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px; width: 100%;
     }
     .chat-msg { padding: 9px 12px; border-radius: 10px; font-size: 0.8rem; max-width: 85%; line-height: 1.4; }
     .chat-msg.bot { background: rgba(33, 217, 245, 0.12); border: 1px solid rgba(33, 217, 245, 0.3); align-self: flex-start; }
@@ -764,57 +857,34 @@
 
     /* Theme Preview Box */
     .theme-preview-box {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--bg-inner), rgba(132, 40, 232, 0.18));
+      padding: 14px 16px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--bg-inner), rgba(132, 40, 232, 0.22));
       border: 1px solid var(--border-glow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
     .theme-swatch-row { display: flex; align-items: center; gap: 8px; }
     .theme-swatch { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); }
 
-    /* Toggle Switch */
     .switch-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px;
+      cursor: pointer; font-size: 0.78rem; font-weight: 700;
     }
     .switch-label input { width: 16px; height: 16px; accent-color: var(--purple-electric); cursor: pointer; }
 
-    /* Pop-up Modal (Used ONLY for top-bar Catalog icon & Admin) */
+    /* Modals */
     .ms-modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 6, 16, 0.84);
-      backdrop-filter: blur(10px);
-      z-index: 500;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      display: none; position: fixed; inset: 0;
+      background: rgba(5, 6, 16, 0.84); backdrop-filter: blur(10px);
+      z-index: 500; align-items: center; justify-content: center; padding: 16px;
     }
     .ms-modal-overlay.is-open { display: flex; }
 
     .ms-modal-card {
-      width: 100%;
-      max-width: 560px;
-      max-height: 86vh;
-      overflow-y: auto;
+      width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
       background: linear-gradient(180deg, #0b1022 0%, #090d1c 100%);
-      border: 1px solid var(--border-glow);
-      border-radius: 14px;
-      padding: 20px;
+      border: 1px solid var(--border-glow); border-radius: 14px; padding: 20px;
       box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8), 0 0 28px rgba(163, 53, 255, 0.25);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: flex; flex-direction: column; gap: 14px;
     }
     .ms-modal-card.is-wide { max-width: 860px; }
     .ms-modal-card.is-admin { border-color: rgba(255, 59, 92, 0.7); box-shadow: 0 0 36px rgba(255, 59, 92, 0.25); }
@@ -878,15 +948,17 @@
 
     @media (max-width: 1024px) {
       .top-grid, .bottom-grid { grid-template-columns: 1fr; }
-      .search-bar { max-width: 100%; width: 220px; }
+      .search-bar { max-width: 100%; width: 210px; }
+      .chat-log { height: 220px; }
     }
     @media (max-width: 720px) {
-      .sidebar { width: 72px; flex: 0 0 72px; padding: 12px 8px; }
+      .sidebar { width: 68px; flex: 0 0 68px; padding: 12px 7px; }
       .nav-btn span:not(.nav-badge-dot) { display: none; }
       .level-meta { display: none; }
-      .brand-emblem { height: 64px; }
+      .brand-emblem { height: 62px; }
       .activities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .achievements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .old-footer-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -907,16 +979,11 @@
           </button>
           <button type="button" class="nav-btn" data-nav="games">
             <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"/></svg>
-            <span data-i18n="nav_games">Arcade Games</span>
-          </button>
-          <button type="button" class="nav-btn" data-nav="challenges">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-            <span data-i18n="nav_challenges">Challenges</span>
-            <span class="nav-badge-dot" id="questNotificationDot"></span>
+            <span data-i18n="nav_games">Giochi</span>
           </button>
           <button type="button" class="nav-btn" data-nav="leaderboard">
             <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM4 5h3v3a3 3 0 0 1-3-3zM20 5h-3v3a3 3 0 0 0 3-3z"/></svg>
-            <span data-i18n="nav_leaderboard">Leaderboard</span>
+            <span data-i18n="nav_leaderboard">Classifica</span>
           </button>
           <button type="button" class="nav-btn" data-nav="shop">
             <svg viewBox="0 0 24 24"><path d="M6 7h15l-1.5 8.5H8L6 4H3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17.5" cy="19.5" r="1.2"/></svg>
@@ -928,11 +995,15 @@
           </button>
           <button type="button" class="nav-btn" data-nav="profile">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
-            <span data-i18n="nav_profile">Profile</span>
+            <span data-i18n="nav_profile">Profilo</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="privacy">
+            <svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg>
+            <span data-i18n="nav_privacy">Privacy</span>
           </button>
           <button type="button" class="nav-btn" data-nav="settings">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 0 0-1.9.3 1.7 1.7 0 0 0-.6 1.5V22h-4v-.2a1.7 1.7 0 0 0-.6-1.5 1.7 1.7 0 0 0-1.9-.3l-.2.1-2-3.4.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.4-1H2v-4h.2a1.7 1.7 0 0 0 1.5-.6 1.7 1.7 0 0 0 .3-1.9l-.1-.2 2-3.4.2.1a1.7 1.7 0 0 0 1.9-.3A1.7 1.7 0 0 0 8.6 2V2h4v.2a1.7 1.7 0 0 0 .6 1.5 1.7 1.7 0 0 0 1.9.3l.2-.1 2 3.4-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.4 1H22v4h-.2a1.7 1.7 0 0 0-1.5.6z"/></svg>
-            <span data-i18n="nav_settings">Settings</span>
+            <span data-i18n="nav_settings">Impostazioni</span>
           </button>
         </nav>
       </div>
@@ -957,7 +1028,7 @@
       <!-- TOP BAR -->
       <header class="topbar">
         <div class="welcome-box">
-          <span class="welcome-kicker" data-i18n="welcome_back">WELCOME BACK</span>
+          <span class="welcome-kicker" data-i18n="welcome_back">BENTORNATO</span>
           <div class="welcome-name-row">
             <span class="welcome-name" id="homeUsername">Guest</span>
             <span class="legend-pill" id="homeRankBadge">Ghost in Shell</span>
@@ -966,7 +1037,7 @@
 
         <label class="search-bar">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input type="search" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Search games, challenges, achievements..." />
+          <input type="search" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Cerca giochi, badge..." />
         </label>
 
         <div class="header-actions">
@@ -975,27 +1046,29 @@
             <span id="hubTimerVal">00:00</span>
           </div>
 
-          <!-- Kept as pop-up modal as requested -->
-          <button type="button" class="icon-circle-btn" onclick="openModal('catalogModal')" title="All Arcade Games">
+          <!-- Top-right Controller Modal -->
+          <button type="button" class="icon-circle-btn" onclick="openModal('catalogModal')" title="Catalogo Giochi Arcade">
             <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"/></svg>
           </button>
-          <button type="button" class="icon-circle-btn" id="notifBtn" title="Notifications">
+          <button type="button" class="icon-circle-btn" id="notifBtn" title="Notifiche">
             <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
             <span class="notif-dot"></span>
           </button>
-          <button type="button" class="header-avatar-btn" onclick="switchView('profile')" title="Account & Profile">
+
+          <!-- Profile Circle with Green/Red Status Dot -> Opens Account/Profile Modal Window -->
+          <button type="button" class="header-avatar-btn" id="headerProfileCircleBtn" onclick="openAccountProfileModal()" title="Account &amp; Profilo">
             <span id="headerAvatarContent"></span>
             <span class="online-dot" id="headerConnectionDot" title="Online"></span>
           </button>
 
           <div class="notif-popover" id="notifPopover">
             <div class="notif-item">
-              <strong id="notifTourneyTitle">Weekly Tournament Active</strong>
-              <span data-i18n="notif_tourney_sub">Play the featured game to earn +20,000 XP!</span>
+              <strong id="notifTourneyTitle">Torneo Settimanale</strong>
+              <span>Gioca al titolo in evidenza per guadagnare +20.000 XP!</span>
             </div>
             <div class="notif-item">
-              <strong data-i18n="notif_wheel_title">24H Fortune Wheel</strong>
-              <span id="notifWheelSub">Check if your daily spin is ready.</span>
+              <strong>Ruota della Fortuna 24H</strong>
+              <span id="notifWheelSub">Controlla se il tuo giro giornaliero è pronto.</span>
             </div>
           </div>
         </div>
@@ -1010,7 +1083,7 @@
 
             <div class="hero-left">
               <div class="hero-badges-row">
-                <span class="tourney-badge" data-i18n="active_tourney">ACTIVE TOURNAMENT</span>
+                <span class="tourney-badge" data-i18n="active_tourney">TORNEO ATTIVO</span>
                 <span class="tourney-xp-chip">+20,000 XP</span>
               </div>
 
@@ -1026,9 +1099,9 @@
               <div class="hero-cta-row">
                 <button type="button" class="launch-btn" id="launchGameBtn">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-                  <span data-i18n="launch_game">LAUNCH GAME</span>
+                  <span data-i18n="launch_game">AVVIA GIOCO</span>
                 </button>
-                <button type="button" class="bookmark-btn" id="bookmarkBtn" title="Bookmark Game">
+                <button type="button" class="bookmark-btn" id="bookmarkBtn" title="Salva in collezione">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg>
                 </button>
               </div>
@@ -1036,7 +1109,7 @@
 
             <div class="mission-card">
               <div>
-                <div class="mission-kicker" data-i18n="mission_progress">MISSION PROGRESS</div>
+                <div class="mission-kicker" data-i18n="mission_progress">PROGRESSO MISSIONE</div>
                 <div class="mission-chapter" id="missionChapter">NON FIDARTI<br />TOURNAMENT</div>
               </div>
 
@@ -1049,14 +1122,14 @@
                 <div class="mission-meta-item">
                   <span class="mission-meta-label">
                     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                    <span data-i18n="time_left">Time Left</span>
+                    <span data-i18n="time_left">Tempo</span>
                   </span>
-                  <strong class="is-timer" id="tourneyTimer">--:--:--</strong>
+                  <strong class="is-timer" id="tourneyTimer">00:00:00</strong>
                 </div>
                 <div class="mission-meta-item">
                   <span class="mission-meta-label">
                     <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-                    <span data-i18n="best_score">Best Score</span>
+                    <span data-i18n="best_score">Record</span>
                   </span>
                   <strong id="missionBestScore">0 pts</strong>
                 </div>
@@ -1066,11 +1139,8 @@
 
           <aside class="panel">
             <div class="section-head">
-              <h2 class="section-title" data-i18n="my_collection">MY COLLECTION</h2>
-              <div style="display:flex; gap:8px; align-items:center;">
-                <button type="button" class="view-all-btn" id="sortSavedCollectionBtn" onclick="toggleSavedFirstCollection()">★ SAVED FIRST</button>
-                <button type="button" class="view-all-btn" onclick="switchView('games')" data-i18n="view_all">VIEW ALL</button>
-              </div>
+              <h2 class="section-title" data-i18n="my_collection">LA MIA COLLEZIONE</h2>
+              <button type="button" class="view-all-btn" onclick="switchView('games')" data-i18n="view_all">VEDI TUTTI</button>
             </div>
             <div class="collection-list" id="collectionList"></div>
           </aside>
@@ -1080,9 +1150,10 @@
           <div class="col-stack">
             <div class="panel is-grow">
               <div class="section-head">
-                <h2 class="section-title" data-i18n="recent_activities">RECENT ACTIVITIES</h2>
-                <button type="button" class="view-all-btn" onclick="switchView('challenges')" data-i18n="daily_quests">DAILY QUESTS</button>
+                <h2 class="section-title" data-i18n="recent_activities">ATTIVITÀ RECENTI</h2>
+                <button type="button" class="view-all-btn" onclick="switchView('games')" data-i18n="nav_games">GIOCHI</button>
               </div>
+              <p class="section-explain">Cosa sono: scorciatoie rapide ai giochi monitorati di recente. Clicca una card per avviare subito la partita e aggiornare vittorie o run.</p>
 
               <div class="activities-grid">
                 <article class="activity-card" onclick="registerPlay(event, 'master-password')" style="--act-color:#21d9f5; --act-glow:rgba(33,217,245,0.22); --act-border:rgba(33,217,245,0.34);">
@@ -1091,8 +1162,8 @@
                     <span class="act-fallback">◎</span>
                   </div>
                   <div class="activity-title">CODE BREAKER</div>
-                  <div class="activity-desc" data-i18n="act_cb_desc">Crack security rules</div>
-                  <div class="activity-ratio" id="act-code-breaker">0 wins</div>
+                  <div class="activity-desc">Risolvi regole di sicurezza</div>
+                  <div class="activity-ratio" id="act-code-breaker">0 vittorie</div>
                   <div class="activity-track"><div class="activity-fill" id="actbar-code-breaker" style="width: 15%;"></div></div>
                   <div class="activity-time">Cyber Logic</div>
                 </article>
@@ -1103,10 +1174,10 @@
                     <span class="act-fallback">★</span>
                   </div>
                   <div class="activity-title">FREE THE KEY</div>
-                  <div class="activity-desc" data-i18n="act_fk_desc">Speed typing reflex</div>
-                  <div class="activity-ratio" id="act-free-key">0 wins</div>
+                  <div class="activity-desc">Velocità e riflessi sulla tastiera</div>
+                  <div class="activity-ratio" id="act-free-key">0 vittorie</div>
                   <div class="activity-track"><div class="activity-fill" id="actbar-free-key" style="width: 15%;"></div></div>
-                  <div class="activity-time" data-i18n="cat_reflex">Reflex</div>
+                  <div class="activity-time">Riflessi</div>
                 </article>
 
                 <article class="activity-card" onclick="registerPlay(event, 'master-tris')" style="--act-color:#20e69a; --act-glow:rgba(32,230,154,0.22); --act-border:rgba(32,230,154,0.34);">
@@ -1115,10 +1186,10 @@
                     <span class="act-fallback">✦</span>
                   </div>
                   <div class="activity-title">TRIS BATTLE</div>
-                  <div class="activity-desc" data-i18n="act_tr_desc">Tactical 1v1 duels</div>
-                  <div class="activity-ratio" id="act-tris">0 wins</div>
+                  <div class="activity-desc">Sfide tattiche 1v1 sulla griglia</div>
+                  <div class="activity-ratio" id="act-tris">0 vittorie</div>
                   <div class="activity-track"><div class="activity-fill" id="actbar-tris" style="width: 15%;"></div></div>
-                  <div class="activity-time" data-i18n="cat_puzzle">Strategy</div>
+                  <div class="activity-time">Strategia</div>
                 </article>
 
                 <article class="activity-card" onclick="registerPlay(event, 'neural-glitch')" style="--act-color:#a335ff; --act-glow:rgba(163,53,255,0.24); --act-border:rgba(163,53,255,0.38);">
@@ -1127,8 +1198,8 @@
                     <span class="act-fallback">◆</span>
                   </div>
                   <div class="activity-title">NEURAL GLITCH</div>
-                  <div class="activity-desc" data-i18n="act_lab_desc">Experimental lab run</div>
-                  <div class="activity-ratio" id="act-lab">0 runs</div>
+                  <div class="activity-desc">Sessione sperimentale del lab</div>
+                  <div class="activity-ratio" id="act-lab">0 run</div>
                   <div class="activity-track"><div class="activity-fill" id="actbar-lab" style="width: 15%;"></div></div>
                   <div class="activity-time">Lab Test</div>
                 </article>
@@ -1137,8 +1208,8 @@
 
             <div class="panel">
               <div class="section-head">
-                <h2 class="section-title" data-i18n="daily_spin_title">24H SPIN &amp; QUICK CHALLENGES</h2>
-                <button type="button" class="view-all-btn" id="homeQuestSummaryBtn" onclick="switchView('challenges')">0 / 4 COMPLETED</button>
+                <h2 class="section-title" data-i18n="daily_spin_title">RUOTA FORTUNA 24H</h2>
+                <button type="button" class="view-all-btn" onclick="openModal('gachaModal')" data-i18n="spin_btn">GIRA</button>
               </div>
 
               <div class="wheel-box-panel">
@@ -1147,26 +1218,21 @@
                   <span class="thumb-fallback">24H</span>
                 </div>
                 <div class="wheel-info">
-                  <div class="wheel-title" data-i18n="wheel_box_title">24H FORTUNE WHEEL &amp; BONUS RUNS</div>
-                  <div class="wheel-sub" id="homeWheelStatus">Free spin ready · Win up to +5,000 XP or 3x Booster</div>
-                  <div class="wheel-track"><div class="wheel-fill" id="homeQuestFill" style="width: 0%;"></div></div>
+                  <div class="wheel-title" data-i18n="wheel_box_title">RUOTA DELLA FORTUNA 24H</div>
+                  <div class="wheel-sub" id="homeWheelStatus">Giro gratuito pronto · Vinci fino a +5.000 XP o Booster 3x</div>
+                  <div class="wheel-track"><div class="wheel-fill" id="homeWheelFill" style="width: 100%;"></div></div>
                   <div class="wheel-stats">
-                    <span id="homeQuestPctText">Daily Quests: 0%</span>
-                    <span id="homeQuestResetShort">Resets in --:--:--</span>
+                    <span id="homeWheelStatusLabel">Disponibile ogni 24h</span>
+                    <span id="homeWheelCountdown">Pronto ora</span>
                   </div>
                 </div>
-                <button type="button" class="wheel-action-btn" onclick="openModal('gachaModal')" data-i18n="spin_btn">SPIN</button>
+                <button type="button" class="wheel-action-btn" onclick="openModal('gachaModal')" data-i18n="spin_btn">GIRA</button>
               </div>
             </div>
           </div>
 
           <div class="col-stack">
             <div class="panel profile-panel">
-              <div class="section-head">
-                <h2 class="section-title" data-i18n="player_profile">PLAYER PROFILE</h2>
-                <button type="button" class="view-all-btn" onclick="switchView('profile')" data-i18n="open_profile">OPEN PROFILE</button>
-              </div>
-
               <svg class="energy-waves" viewBox="0 0 500 120" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="w1" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -1186,8 +1252,13 @@
                 <path d="M0,56 C110,98 210,18 320,76 C395,112 450,36 500,66" fill="none" stroke="url(#w2)" stroke-width="2" />
               </svg>
 
-              <div class="profile-main">
-                <div class="profile-avatar-ring" id="dashAvatarWrap" onclick="switchView('profile')"></div>
+              <div class="section-head">
+                <h2 class="section-title" data-i18n="player_profile">PROFILO GIOCATORE</h2>
+                <button type="button" class="view-all-btn" onclick="openAccountProfileModal()">ACCOUNT / LOGIN</button>
+              </div>
+
+              <div class="profile-main" onclick="openAccountProfileModal()">
+                <div class="profile-avatar-ring" id="dashAvatarWrap"></div>
 
                 <div class="profile-details">
                   <div class="profile-name-row">
@@ -1197,9 +1268,9 @@
                   <div class="profile-rank" id="cardRank">[0x00] Ghost in Shell</div>
 
                   <div class="profile-stats-grid">
-                    <div class="stat-box"><strong id="stXp">0</strong><span data-i18n="stat_xp">Total XP</span></div>
-                    <div class="stat-box"><strong id="stGames">0</strong><span data-i18n="stat_matches">Matches</span></div>
-                    <div class="stat-box"><strong id="stWins">0</strong><span data-i18n="stat_wins">Wins</span></div>
+                    <div class="stat-box"><strong id="stXp">0</strong><span data-i18n="stat_xp">XP Totali</span></div>
+                    <div class="stat-box"><strong id="stGames">0</strong><span data-i18n="stat_matches">Partite</span></div>
+                    <div class="stat-box"><strong id="stWins">0</strong><span data-i18n="stat_wins">Vittorie</span></div>
                     <div class="stat-box"><strong id="stWinrate">0%</strong><span data-i18n="stat_winrate">Winrate</span></div>
                   </div>
                 </div>
@@ -1211,53 +1282,54 @@
                   <span class="thumb-fallback">TOP</span>
                 </div>
                 <div class="top-played-meta">
-                  <small data-i18n="favorite_game">FAVORITE GAME</small>
+                  <small data-i18n="favorite_game">GIOCO PREFERITO</small>
                   <strong id="cardTopGame">Non Fidarti</strong>
                 </div>
-                <span class="top-played-time" id="cardTopPlays">0 plays</span>
-                <button type="button" class="play-circle-btn" id="topPlayedBtn" title="Quick Launch">▶</button>
+                <span class="top-played-time" id="cardTopPlays">0 partite</span>
+                <button type="button" class="play-circle-btn" id="topPlayedBtn" title="Avvio rapido">▶</button>
               </div>
             </div>
 
             <div class="panel is-grow">
               <div class="section-head">
-                <h2 class="section-title" data-i18n="recent_achievements">RECENT ACHIEVEMENTS</h2>
-                <button type="button" class="view-all-btn" onclick="switchView('profile')" data-i18n="all_badges">ALL BADGES</button>
+                <h2 class="section-title" data-i18n="recent_achievements">BADGE RECENTI</h2>
+                <button type="button" class="view-all-btn" onclick="switchView('profile')" data-i18n="all_badges">TUTTI I BADGE</button>
               </div>
+              <p class="section-explain">Cosa sono: medaglie speciali sbloccate raggiungendo traguardi come la prima partita, il voto a un gioco, il test del lab o le vittorie.</p>
 
               <div class="achievements-grid" id="homeAchRow">
                 <div class="ach-card is-locked" id="ach-firstPlay" style="--ach-color:#21d9f5; --ach-glow:rgba(33,217,245,0.22); --ach-border:rgba(33,217,245,0.34);">
                   <div class="ach-icon"><svg viewBox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg></div>
-                  <div class="ach-name">FIRST LAUNCH</div>
-                  <div class="ach-tier" data-i18n="ach_first_sub">Play 1st Match</div>
-                  <div class="ach-xp">MILESTONE</div>
+                  <div class="ach-name">PRIMO AVVIO</div>
+                  <div class="ach-tier">Avvia 1 partita</div>
+                  <div class="ach-xp">TRAGUARDO</div>
                 </div>
 
                 <div class="ach-card is-locked" id="ach-firstVote" style="--ach-color:#f5b82e; --ach-glow:rgba(245,184,46,0.22); --ach-border:rgba(245,184,46,0.34);">
                   <div class="ach-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z"/></svg></div>
-                  <div class="ach-name">CRITIC ELITE</div>
-                  <div class="ach-tier" data-i18n="ach_vote_sub">Rate a Game</div>
+                  <div class="ach-name">CRITICO ELITE</div>
+                  <div class="ach-tier">Vota un gioco</div>
                   <div class="ach-xp">+50 XP</div>
                 </div>
 
                 <div class="ach-card is-locked" id="ach-labTester" style="--ach-color:#20e69a; --ach-glow:rgba(32,230,154,0.22); --ach-border:rgba(32,230,154,0.34);">
                   <div class="ach-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
                   <div class="ach-name">LAB PIONEER</div>
-                  <div class="ach-tier" data-i18n="ach_lab_sub">Test Neural Glitch</div>
+                  <div class="ach-tier">Prova Neural Glitch</div>
                   <div class="ach-xp">HARDCORE</div>
                 </div>
 
                 <div class="ach-card is-locked" id="ach-nightOwl" style="--ach-color:#a335ff; --ach-glow:rgba(163,53,255,0.24); --ach-border:rgba(163,53,255,0.38);">
                   <div class="ach-icon"><svg viewBox="0 0 24 24"><polygon points="12,2 21,8.5 17.5,20 6.5,20 3,8.5"/><circle cx="12" cy="12" r="3"/></svg></div>
-                  <div class="ach-name">NIGHT OWL</div>
-                  <div class="ach-tier" data-i18n="ach_night_sub">Win 00:00-05:00</div>
-                  <div class="ach-xp">RARE</div>
+                  <div class="ach-name">NOTTAMBULO</div>
+                  <div class="ach-tier">Vinci 00:00–05:00</div>
+                  <div class="ach-xp">RARO</div>
                 </div>
 
                 <div class="ach-card is-locked" id="ach-winStreak" style="--ach-color:#ff3b5c; --ach-glow:rgba(255,59,92,0.22); --ach-border:rgba(255,59,92,0.34);">
                   <div class="ach-icon"><svg viewBox="0 0 24 24"><path d="M12 2c2.5 3.5 6 6.2 6 10.5a6 6 0 1 1-12 0c0-2.4 1.3-4.6 3-6.5.2 2 1.5 3 3 3-1-2.5-.5-4.8 0-7z"/></svg></div>
-                  <div class="ach-name">DOMINATOR</div>
-                  <div class="ach-tier" data-i18n="ach_streak_sub">5+ Total Wins</div>
+                  <div class="ach-name">DOMINATORE</div>
+                  <div class="ach-tier">5+ Vittorie totali</div>
                   <div class="ach-xp">ELITE</div>
                 </div>
               </div>
@@ -1266,23 +1338,23 @@
         </section>
       </section>
 
-      <!-- VIEW 2: ARCADE GAMES (FULL-SCREEN) -->
+      <!-- VIEW 2: GIOCHI (FULL-SCREEN) -->
       <section class="view-container" id="view-games">
         <div class="panel is-grow">
           <div class="page-header-bar" style="margin-bottom:12px;">
             <div>
-              <h2 class="page-main-title" data-i18n="nav_games">Arcade Games</h2>
-              <p class="page-sub" data-i18n="games_subtitle">Search and launch games across categories.</p>
+              <h2 class="page-main-title" data-i18n="nav_games">Giochi</h2>
+              <p class="page-sub" data-i18n="games_subtitle">Cerca e avvia i giochi divisi per categoria.</p>
             </div>
-            <input type="search" id="fullGamesSearch" class="ms-input" style="max-width:280px;" data-i18n-placeholder="filter_game_name" placeholder="Filter by game name..." oninput="renderFullGames()" />
+            <input type="search" id="fullGamesSearch" class="ms-input" style="max-width:280px;" data-i18n-placeholder="filter_game_name" placeholder="Filtra per nome gioco..." oninput="renderFullGames()" />
           </div>
 
           <div class="ms-tabs" id="fullGamesTabs" style="margin-bottom:14px;">
-            <button type="button" class="ms-tab is-active" onclick="selectFullGameCat('all', this)" data-i18n="cat_all">All</button>
-            <button type="button" class="ms-tab" onclick="selectFullGameCat('carte', this)" data-i18n="cat_cards">Cards</button>
+            <button type="button" class="ms-tab is-active" onclick="selectFullGameCat('all', this)" data-i18n="cat_all">Tutti</button>
+            <button type="button" class="ms-tab" onclick="selectFullGameCat('carte', this)" data-i18n="cat_cards">Carte</button>
             <button type="button" class="ms-tab" onclick="selectFullGameCat('puzzle', this)" data-i18n="cat_puzzle">Puzzle</button>
-            <button type="button" class="ms-tab" onclick="selectFullGameCat('investigazione', this)" data-i18n="cat_investigation">Investigation</button>
-            <button type="button" class="ms-tab" onclick="selectFullGameCat('riflessi', this)" data-i18n="cat_reflex">Reflex</button>
+            <button type="button" class="ms-tab" onclick="selectFullGameCat('investigazione', this)" data-i18n="cat_investigation">Investigazione</button>
+            <button type="button" class="ms-tab" onclick="selectFullGameCat('riflessi', this)" data-i18n="cat_reflex">Riflessi</button>
             <button type="button" class="ms-tab" onclick="selectFullGameCat('multiplayer', this)">Multiplayer</button>
             <button type="button" class="ms-tab" onclick="selectFullGameCat('lab', this)">Lab</button>
           </div>
@@ -1291,106 +1363,48 @@
         </div>
       </section>
 
-      <!-- VIEW 3: CHALLENGES (FULL-SCREEN) -->
-      <section class="view-container" id="view-challenges">
-        <div class="panel">
-          <div class="page-header-bar">
-            <div>
-              <h2 class="page-main-title" data-i18n="nav_challenges">Challenges</h2>
-              <p class="page-sub" id="fullQuestSummaryLine">Daily quests, weekly tournament progress and XP rewards.</p>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <span id="fullQuestTimer" style="font-size:0.78rem; color:var(--cyan); font-weight:700;">Resets in: --:--:--</span>
-              <button type="button" class="ms-btn is-ghost" id="fullDailyRerollBtn" onclick="useDailyFreeReroll()">🔄 Free Daily Reroll (1/1)</button>
-            </div>
-          </div>
-
-          <div class="kpi-strip" style="margin-top:12px;">
-            <div class="kpi-card">
-              <span data-i18n="tourney_game_label">Weekly Tournament</span>
-              <strong id="fullTourneyGameName">Non Fidarti</strong>
-            </div>
-            <div class="kpi-card">
-              <span data-i18n="tourney_pts_label">Tournament Points</span>
-              <strong id="fullTourneyPts">0 / 500</strong>
-            </div>
-            <div class="kpi-card">
-              <span data-i18n="available_xp_label">Available Quest XP</span>
-              <strong id="fullAvailableQuestXp">0 XP</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel is-grow">
-          <div class="section-head">
-            <h3 class="section-title" data-i18n="daily_quests">DAILY QUESTS</h3>
-            <div class="ms-tabs">
-              <button type="button" class="ms-tab is-active" id="questFilterTodo" onclick="setQuestFilter('todo')" data-i18n="filter_todo">Da fare</button>
-              <button type="button" class="ms-tab" id="questFilterDone" onclick="setQuestFilter('done')" data-i18n="filter_done">Completate</button>
-            </div>
-          </div>
-          <div id="fullQuestList" style="display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
-      </section>
-
-      <!-- VIEW 4: LEADERBOARD (FULL-SCREEN) -->
+      <!-- VIEW 3: CLASSIFICA (FULL-SCREEN, SCREENSHOT 2 INSPIRED) -->
       <section class="view-container" id="view-leaderboard">
         <div class="panel">
           <div class="page-header-bar">
-            <div>
-              <h2 class="page-main-title" data-i18n="nav_leaderboard">Leaderboard</h2>
-              <p class="page-sub" data-i18n="lb_subtitle">Compare your rank and XP gap against rivals.</p>
-            </div>
-            <label class="switch-label">
-              <input type="checkbox" id="lbOnlyPositiveToggle" onchange="buildFullLeaderboard()" />
-              <span data-i18n="lb_only_positive">Solo punteggi / XP &gt; 0</span>
-            </label>
+            <h2 class="page-main-title" style="color:var(--magenta);">🏆 CLASSIFICA GENERALE</h2>
           </div>
 
-          <div class="kpi-strip" style="margin-top:12px;">
-            <div class="kpi-card">
-              <span data-i18n="lb_champion">👑 Champion</span>
-              <strong id="fullLbChampion">-</strong>
-            </div>
-            <div class="kpi-card">
-              <span data-i18n="lb_your_rank">Your Rank</span>
-              <strong id="fullLbMyRank">#-</strong>
-            </div>
-            <div class="kpi-card">
-              <span data-i18n="lb_gap_ahead">XP Gap Ahead</span>
-              <strong id="fullLbGapAhead">-</strong>
-            </div>
+          <div class="champion-spotlight-box" style="margin-top:12px;">
+            <div class="champion-label-top">👑 CAMPIONE ASSOLUTO</div>
+            <div class="champion-name-bold" id="fullLbChampion">-</div>
+            <div class="champion-xp-sub" id="fullLbChampionXp">0 XP Totali</div>
+          </div>
+
+          <!-- Stacked big buttons: Generale (XP) on top, Per Gioco below -->
+          <div class="lb-stacked-modes">
+            <button type="button" class="lb-big-btn is-active" id="bigLbBtnGlobal" onclick="setFullLbMode('global')">🌐 Generale (XP)</button>
+            <button type="button" class="lb-big-btn" id="bigLbBtnGames" onclick="setFullLbMode('games')">🕹️ Per Gioco</button>
           </div>
         </div>
 
         <div class="panel is-grow">
-          <div class="section-head">
-            <div class="ms-tabs">
-              <button type="button" class="ms-tab is-active" id="fullLbTabGlobal" onclick="setFullLbMode('global')" data-i18n="lb_global">🌐 Global (XP)</button>
-              <button type="button" class="ms-tab" id="fullLbTabGames" onclick="setFullLbMode('games')" data-i18n="lb_by_game">🕹️ By Game</button>
-            </div>
-          </div>
-          <div id="fullLeaderboardContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
+          <div id="fullLeaderboardContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
       </section>
 
-      <!-- VIEW 5: SHOP (FULL-SCREEN) -->
+      <!-- VIEW 4: SHOP (FULL-SCREEN) -->
       <section class="view-container" id="view-shop">
-        <div class="panel">
+        <div class="panel" style="border-color: var(--border-glow);">
           <div class="page-header-bar">
             <div>
               <h2 class="page-main-title" data-i18n="nav_shop">Shop</h2>
-              <p class="page-sub" data-i18n="shop_subtitle">Spend XP on boosters, upgrades, titles and visual themes.</p>
+              <p class="page-sub">Potenzia i tuoi guadagni XP, sblocca titoli esclusivi e personalizza la dashboard.</p>
             </div>
-            <div style="font-size:0.9rem; font-weight:800; color:var(--cyan);">
-              <span data-i18n="balance_label">Balance</span>: <span id="fullShopXpDisplay">0 XP</span>
-            </div>
+            <span class="legend-pill" style="font-size:0.84rem; padding:6px 12px;">
+              SALDO: <strong id="fullShopXpDisplay" style="color:var(--cyan);">0 XP</strong>
+            </span>
           </div>
 
           <div class="theme-preview-box" style="margin-top:12px;">
             <div>
-              <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;" data-i18n="active_theme_preview">ACTIVE THEME PREVIEW</div>
-              <div style="font-size:0.95rem; font-weight:800; margin-top:2px;" id="fullShopThemeName">Default</div>
+              <div style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">TEMA ATTIVO</div>
+              <div style="font-size:0.96rem; font-weight:900; margin-top:2px;" id="fullShopThemeName">DEFAULT</div>
             </div>
             <div class="theme-swatch-row">
               <span class="theme-swatch" style="background: var(--purple);"></span>
@@ -1401,19 +1415,19 @@
         </div>
 
         <div class="panel">
-          <h3 class="section-title" data-i18n="shop_sec_boosters">Booster XP</h3>
+          <h3 class="section-title">⚡ Booster XP</h3>
           <div style="display:flex; flex-direction:column; gap:8px;">
             <div class="ms-item-row">
               <div>
-                <h4>⚡ 2x XP Booster (10m)</h4>
-                <p><span data-i18n="owned_label">Owned</span>: <span id="full_count_2x">0</span> · +100% XP</p>
+                <h4>2x XP Booster (10m)</h4>
+                <p>Posseduti: <span id="full_count_2x">0</span> · Raddoppia tutti gli XP guadagnati per 10 minuti.</p>
               </div>
               <button class="ms-btn" id="full_btn_shop_2x" onclick="buyShopItem('booster_2x')">5,000 XP</button>
             </div>
             <div class="ms-item-row">
               <div>
-                <h4>🔥 3x XP Super Booster (10m)</h4>
-                <p><span data-i18n="owned_label">Owned</span>: <span id="full_count_3x">0</span> · +200% XP</p>
+                <h4>3x XP Super Booster (10m)</h4>
+                <p>Posseduti: <span id="full_count_3x">0</span> · Triplica tutti gli XP guadagnati per 10 minuti.</p>
               </div>
               <button class="ms-btn" id="full_btn_shop_3x" onclick="buyShopItem('booster_3x')">10,000 XP</button>
             </div>
@@ -1421,26 +1435,26 @@
         </div>
 
         <div class="panel">
-          <h3 class="section-title" data-i18n="shop_sec_upgrades">Potenziamenti &amp; Titoli</h3>
+          <h3 class="section-title">🚀 Potenziamenti &amp; Titoli</h3>
           <div style="display:flex; flex-direction:column; gap:8px;">
             <div class="ms-item-row">
               <div>
-                <h4>⭐ XP Level Upgrade (<span id="fullLevelUpgradeVal">1</span>/35)</h4>
-                <p data-i18n="lvl_upgrade_desc">Permanent +5% XP bonus per level.</p>
+                <h4>XP Level Upgrade (<span id="fullLevelUpgradeVal">1</span>/35)</h4>
+                <p>Bonus permanente +5% XP per livello di upgrade.</p>
               </div>
               <button class="ms-btn" id="full_btn_shop_lvl" onclick="buyShopItem('level_upgrade')">3,000 XP</button>
             </div>
             <div class="ms-item-row">
               <div>
-                <h4>📦 Mystery Box</h4>
-                <p data-i18n="mystery_desc">Win 1,500–6,000 XP or a 2x XP Booster.</p>
+                <h4>Mystery Box</h4>
+                <p>Premio casuale: 1.500–6.000 XP oppure un Booster 2x XP.</p>
               </div>
               <button class="ms-btn" onclick="buyShopItem('mystery_box')">2,500 XP</button>
             </div>
             <div class="ms-item-row">
               <div>
-                <h4>🛡️ Title: Cyber Hacker</h4>
-                <p data-i18n="hacker_desc">Unlock [ROOT] Network Architect rank.</p>
+                <h4>Title: Cyber Hacker</h4>
+                <p>Sblocca il titolo esclusivo [ROOT] Network Architect.</p>
               </div>
               <button class="ms-btn" id="full_btn_shop_hacker" onclick="buyShopItem('title_hacker')">3,000 XP</button>
             </div>
@@ -1448,71 +1462,76 @@
         </div>
 
         <div class="panel">
-          <h3 class="section-title" data-i18n="shop_sec_themes">Temi Visivi</h3>
+          <h3 class="section-title">🎨 Temi Visivi</h3>
           <div style="display:flex; flex-direction:column; gap:8px;">
             <div class="ms-item-row">
-              <div><h4>🟩 Theme: Matrix Emerald</h4><p data-i18n="theme_matrix_desc">Green neon cyberpunk palette.</p></div>
+              <div><h4>Matrix Emerald</h4><p>Palette cyberpunk verde neon.</p></div>
               <button class="ms-btn" id="full_btn_theme_matrix" onclick="buyOrEquipTheme('matrix', 3500)">3,500 XP</button>
             </div>
             <div class="ms-item-row">
-              <div><h4>🌆 Theme: Synthwave Sunset</h4><p data-i18n="theme_synth_desc">Retro magenta &amp; orange palette.</p></div>
+              <div><h4>Synthwave Sunset</h4><p>Palette retrò magenta e arancio.</p></div>
               <button class="ms-btn" id="full_btn_theme_synthwave" onclick="buyOrEquipTheme('synthwave', 4500)">4,500 XP</button>
             </div>
             <div class="ms-item-row">
-              <div><h4>✨ Theme: Solar Gold</h4><p data-i18n="theme_gold_desc">High-contrast gold &amp; obsidian palette.</p></div>
+              <div><h4>Solar Gold</h4><p>Palette oro e ossidiana ad alto contrasto.</p></div>
               <button class="ms-btn" id="full_btn_theme_gold" onclick="buyOrEquipTheme('gold', 6000)">6,000 XP</button>
             </div>
-            <div style="display:flex; gap:8px; margin-top:4px;">
-              <input type="text" id="fullPromoCodeInput" class="ms-input" data-i18n-placeholder="promo_placeholder" placeholder="Enter Promo Code..." />
-              <button class="ms-btn" onclick="redeemPromoCodeFromFull()">REDEEM</button>
-            </div>
+          </div>
+        </div>
+
+        <!-- Dedicated Promo Code Box -->
+        <div class="panel" style="border-color: rgba(33, 217, 245, 0.45);">
+          <h3 class="section-title" style="color:var(--cyan);">🎟️ CODICE PROMO</h3>
+          <p class="section-explain">Inserisci un codice promo valido per riscattare XP bonus istantanei sul tuo account.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="fullPromoCodeInput" class="ms-input" style="flex:1; min-width:200px;" placeholder="Inserisci Codice Promo..." />
+            <button type="button" class="ms-btn" onclick="redeemPromoCodeFromFull()">RISCATTA</button>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 6: SUPPORTO & BOT (FULL-SCREEN) -->
+      <!-- VIEW 5: SUPPORTO & BOT (FULL-SCREEN) -->
       <section class="view-container" id="view-support">
         <div class="panel is-grow">
           <div class="page-header-bar" style="margin-bottom:10px;">
             <div>
               <h2 class="page-main-title" data-i18n="nav_support">Supporto &amp; Bot</h2>
-              <p class="page-sub" data-i18n="support_subtitle">Chat with MasterBot or send a bug report.</p>
+              <p class="page-sub">Chatta con MasterBot oppure apri il modulo per segnalare un bug.</p>
             </div>
           </div>
 
           <div class="chat-box">
             <div class="chat-log" id="fullChatMessages">
-              <div class="chat-msg bot">Hi! I'm MasterBot. Ask me about XP, game recommendations, or open the bug report form below.</div>
+              <div class="chat-msg bot">Ciao! Sono MasterBot. Chiedimi come ottenere XP, un consiglio su un gioco o usa il tasto "Segnala Bug".</div>
             </div>
             <div class="ms-tabs">
-              <button type="button" class="ms-tab" onclick="sendFullQuickMsg('How do I earn XP?')">⭐ Earn XP</button>
-              <button type="button" class="ms-tab" onclick="sendFullQuickMsg('Recommend a game')">🎲 Suggest Game</button>
-              <button type="button" class="ms-tab" onclick="toggleFullBugForm()">⚠️ Report Bug</button>
+              <button type="button" class="ms-tab" onclick="sendFullQuickMsg('Come guadagno XP?')">⭐ Guadagna XP</button>
+              <button type="button" class="ms-tab" onclick="sendFullQuickMsg('Consigliami un gioco')">🎲 Consiglia Gioco</button>
+              <button type="button" class="ms-tab" onclick="toggleFullBugForm()">⚠️ Segnala Bug</button>
             </div>
 
             <form id="fullBugReportForm" style="display:none; flex-direction:column; gap:8px;" onsubmit="sendFullBugReport(event)">
               <select id="fullBugCategory" name="category" class="ms-input">
-                <option value="Game Bug">Game Bug</option>
-                <option value="XP / Leaderboard">XP / Leaderboard Issue</option>
-                <option value="Account">Account / Login</option>
-                <option value="Feedback">Suggestion / Feedback</option>
+                <option value="Game Bug">Bug Gioco</option>
+                <option value="XP / Leaderboard">XP / Classifica</option>
+                <option value="Account">Account / Accesso</option>
+                <option value="Feedback">Suggerimento / Feedback</option>
               </select>
-              <input type="email" id="fullBugEmail" name="email" class="ms-input" required placeholder="Your email for reply..." />
-              <textarea id="fullBugMessage" name="message" class="ms-input" rows="3" required placeholder="Describe the issue..."></textarea>
-              <button type="submit" id="fullBugSubmitBtn" class="ms-btn">Send Bug Report</button>
+              <input type="email" id="fullBugEmail" name="email" class="ms-input" required placeholder="La tua email per risposta..." />
+              <textarea id="fullBugMessage" name="message" class="ms-input" rows="3" required placeholder="Descrivi il problema..."></textarea>
+              <button type="submit" id="fullBugSubmitBtn" class="ms-btn">Invia Segnalazione</button>
             </form>
 
             <div id="fullChatInputGroup" style="display:flex; gap:8px;">
-              <input type="text" id="fullChatInput" class="ms-input" placeholder="Ask MasterBot..." onkeypress="if(event.key==='Enter') sendFullChatMessage()" />
-              <button type="button" class="ms-btn" onclick="sendFullChatMessage()">Send</button>
+              <input type="text" id="fullChatInput" class="ms-input" placeholder="Scrivi a MasterBot..." onkeypress="if(event.key==='Enter') sendFullChatMessage()" />
+              <button type="button" class="ms-btn" onclick="sendFullChatMessage()">Invia</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 7: PROFILE (FULL-SCREEN) -->
+      <!-- VIEW 6: PROFILO (FULL-SCREEN) -->
       <section class="view-container" id="view-profile">
-        <!-- Prominent Top Profile Logo/Avatar & Account -->
         <div class="panel profile-hero-banner">
           <div class="profile-hero-left">
             <div class="profile-big-avatar" id="fullProfileAvatarWrap"></div>
@@ -1527,156 +1546,210 @@
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="ms-btn is-ghost" onclick="exportData()">💾 Export JSON</button>
+            <button type="button" class="ms-btn is-ghost" onclick="exportData()">💾 Esporta JSON</button>
             <label class="ms-btn is-ghost" style="display:inline-flex; align-items:center; cursor:pointer;">
-              📥 Import JSON
+              📥 Importa JSON
               <input type="file" accept="application/json,.json" style="display:none;" onchange="importJsonBackup(event)" />
             </label>
           </div>
         </div>
 
-        <!-- Key Stats Panel -->
         <div class="panel">
-          <h3 class="section-title" data-i18n="key_stats_title">STATISTICHE CHIAVE</h3>
+          <h3 class="section-title">STATISTICHE CHIAVE</h3>
           <div class="kpi-strip">
-            <div class="kpi-card"><span data-i18n="stat_xp">Total XP</span><strong id="profKpiXp">0</strong></div>
-            <div class="kpi-card"><span data-i18n="level_label">Level</span><strong id="profKpiLvl">1</strong></div>
-            <div class="kpi-card"><span data-i18n="stat_matches">Matches</span><strong id="profKpiMatches">0</strong></div>
-            <div class="kpi-card"><span data-i18n="stat_wins">Wins</span><strong id="profKpiWins">0</strong></div>
-            <div class="kpi-card"><span data-i18n="stat_winrate">Winrate</span><strong id="profKpiWinrate">0%</strong></div>
-            <div class="kpi-card"><span data-i18n="booster_label">Booster</span><strong id="profKpiBooster">1x</strong></div>
+            <div class="kpi-card"><span>XP Totali</span><strong id="profKpiXp">0</strong></div>
+            <div class="kpi-card"><span>Livello</span><strong id="profKpiLvl">1</strong></div>
+            <div class="kpi-card"><span>Partite</span><strong id="profKpiMatches">0</strong></div>
+            <div class="kpi-card"><span>Vittorie</span><strong id="profKpiWins">0</strong></div>
+            <div class="kpi-card"><span>Winrate</span><strong id="profKpiWinrate">0%</strong></div>
+            <div class="kpi-card"><span>Booster</span><strong id="profKpiBooster">1x</strong></div>
           </div>
         </div>
 
-        <!-- Essential Charts Matching Reference -->
         <div class="charts-stack">
           <div class="panel">
-            <h3 class="section-title" data-i18n="chart_win_loss">VITTORIE / ALTRE PARTITE</h3>
+            <h3 class="section-title">VITTORIE / ALTRE PARTITE</h3>
             <div class="chart-canvas-wrap">
-              <canvas id="chartWinsDonut" width="340" height="205"></canvas>
+              <canvas id="chartWinsDonut" width="340" height="200"></canvas>
             </div>
           </div>
 
           <div class="panel">
-            <h3 class="section-title" data-i18n="chart_level_prog">PROGRESSIONE LIVELLI</h3>
+            <h3 class="section-title">PROGRESSIONE LIVELLI</h3>
             <div class="chart-canvas-wrap">
-              <canvas id="chartLevelLine" width="340" height="205"></canvas>
+              <canvas id="chartLevelLine" width="340" height="200"></canvas>
             </div>
           </div>
 
           <div class="panel">
-            <h3 class="section-title" data-i18n="chart_time_games">DISTRIBUZIONE TEMPO TRA I GIOCHI (MIN)</h3>
+            <h3 class="section-title">DISTRIBUZIONE TEMPO TRA I GIOCHI (MIN)</h3>
             <div class="chart-canvas-wrap">
-              <canvas id="chartGameTimeBar" width="460" height="205"></canvas>
+              <canvas id="chartGameTimeBar" width="460" height="200"></canvas>
             </div>
           </div>
         </div>
 
-        <!-- Most Played Games (Top 3-5, without estimated time) -->
         <div class="panel">
-          <h3 class="section-title" data-i18n="most_played_title">GIOCHI CHE GIOCHI DI PIÙ</h3>
+          <h3 class="section-title">GIOCHI CHE GIOCHI DI PIÙ</h3>
           <div id="mostPlayedList" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
 
-        <!-- Avatar Customizer & Account Auth -->
         <div class="panel">
-          <h3 class="section-title" data-i18n="avatar_account_title">AVATAR &amp; ACCOUNT</h3>
+          <h3 class="section-title">AVATAR &amp; ACCOUNT</h3>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <div>
-              <label style="font-size:0.72rem; color:var(--text-muted);" data-i18n="avatar_presets_label">Preset / Emoji / Cartella Image</label>
-              <div class="avatar-presets-grid">
+              <label style="font-size:0.72rem; color:var(--text-muted);">Preset / Emoji / Cartella Image</label>
+              <div class="avatar-presets-grid" style="justify-content:flex-start;">
                 <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('⚡', true)">⚡</button>
+                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('🐶', true)">🐶</button>
                 <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('👾', true)">👾</button>
+                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('⚽', true)">⚽</button>
                 <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('🔥', true)">🔥</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('🎯', true)">🎯</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('Image/Profilo1.jpg', false)">Profilo1</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('Image/Arcade_new_logo.png', false)">Logo Arcade</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('Image/unos.png', false)">Unos</button>
-                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('Image/non-fidarti.png', false)">Non Fidarti</button>
+                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('💪', true)">💪</button>
+                <button type="button" class="avatar-preset-btn" onclick="setAvatarValue('👑', true)">👑</button>
+                <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/Profilo1.jpg', false)">Profilo1</button>
+                <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/Arcade_new_logo.png', false)">Logo Arcade</button>
+                <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/unos.png', false)">Unos</button>
+                <button type="button" class="avatar-preset-btn" style="width:auto; padding:0 12px; font-size:0.74rem;" onclick="setAvatarValue('Image/non-fidarti.png', false)">Non Fidarti</button>
               </div>
             </div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <input type="text" id="customAvatarUrlInput" class="ms-input" style="flex:1; min-width:200px;" placeholder="Avatar image URL or path..." />
-              <button type="button" class="ms-btn" onclick="applyCustomAvatarUrl()">Apply URL</button>
+              <input type="text" id="customAvatarUrlInput" class="ms-input" style="flex:1; min-width:200px;" placeholder="URL o percorso immagine avatar..." />
+              <button type="button" class="ms-btn" onclick="applyCustomAvatarUrl()">Applica URL</button>
               <label class="ms-btn is-ghost" style="display:inline-flex; align-items:center; cursor:pointer;">
-                Upload File
+                Carica File
                 <input type="file" accept="image/*" style="display:none;" onchange="handleAvatarFileUpload(event)" />
               </label>
             </div>
 
+            <!-- Account Login / Registration with Mandatory Privacy Consent -->
             <div id="fullAuthSection" style="display:flex; flex-direction:column; gap:8px; border-top:1px solid rgba(163,53,255,0.2); padding-top:10px;">
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <input type="email" id="fullEmail" class="ms-input" style="flex:1;" placeholder="Email" />
                 <input type="password" id="fullPassword" class="ms-input" style="flex:1;" placeholder="Password" />
               </div>
               <input type="text" id="fullUsername" class="ms-input" placeholder="GamerTag (Username)" style="display:none;" />
-              <label id="fullPrivacyContainer" style="display:none; align-items:center; gap:8px; font-size:0.74rem; color:var(--text-muted);">
+
+              <label id="fullPrivacyContainer" style="display:none; align-items:center; gap:8px; font-size:0.76rem; color:var(--text-main); background:rgba(163,53,255,0.12); padding:8px 10px; border-radius:8px; border:1px solid rgba(163,53,255,0.35);">
                 <input type="checkbox" id="fullPrivacyConsent" />
-                <span>I accept Terms &amp; Privacy Policy</span>
+                <span>Dichiaro di aver letto e accettato l'<a href="#" onclick="event.preventDefault(); switchView('privacy');" style="color:var(--cyan); text-decoration:underline;">Informativa Privacy</a> (obbligatorio per creare l'account).</span>
               </label>
-              <div id="fullAuthError" style="font-size:0.75rem; color:var(--red-neon);"></div>
+
+              <div id="fullAuthError" style="font-size:0.75rem; color:var(--red-neon); font-weight:700;"></div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="ms-btn" id="fullBtnSubmit" onclick="handleFullAuthAction()">Sign In</button>
-                <button type="button" class="ms-btn is-ghost" id="fullToggleAuthBtn" onclick="toggleFullAuthMode()">Create Account</button>
+                <button type="button" class="ms-btn" id="fullBtnSubmit" onclick="handleFullAuthAction()">Accedi</button>
+                <button type="button" class="ms-btn is-ghost" id="fullToggleAuthBtn" onclick="toggleFullAuthMode()">Crea Account</button>
+                <button type="button" class="ms-btn is-ghost" onclick="switchView('privacy')">Leggi Privacy</button>
               </div>
             </div>
 
             <div id="fullUserSection" style="display:none; gap:8px; flex-wrap:wrap; align-items:center; border-top:1px solid rgba(163,53,255,0.2); padding-top:10px;">
               <input type="text" id="fullUsernameInput" class="ms-input" style="max-width:240px;" onchange="updateFullUsername()" />
-              <button type="button" class="ms-btn is-danger" onclick="handleLogout()">Sign Out</button>
+              <button type="button" class="ms-btn is-danger" onclick="handleLogout()">Esci</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 8: SETTINGS (FULL-SCREEN) -->
-      <section class="view-container" id="view-settings">
-        <div class="panel">
+      <!-- VIEW 7: PRIVACY (FULL-SCREEN - NON-REMOVABLE ONCE ACCEPTED) -->
+      <section class="view-container" id="view-privacy">
+        <div class="panel" style="border-color: var(--border-glow);">
           <div class="page-header-bar">
             <div>
-              <h2 class="page-main-title" data-i18n="nav_settings">Settings</h2>
-              <p class="page-sub" data-i18n="settings_subtitle">Language, live theme preview, behavior, sync and data.</p>
+              <h2 class="page-main-title" data-i18n="nav_privacy">Privacy</h2>
+              <p class="page-sub">Trasparenza, gestione dati locali e cloud, e consenso account.</p>
+            </div>
+            <span class="legend-pill" id="privacyTopStatusPill">CONSENSO ACCETTATO</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="section-title">1. COME VENGONO USATI I TUOI DATI</h3>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="ms-item-row">
+              <div>
+                <h4>Progressi, XP &amp; Collezione</h4>
+                <p>Salviamo XP, livello, vittorie, punteggi migliori, giochi salvati in collezione e impostazioni visive per offrire un'esperienza continua.</p>
+              </div>
+            </div>
+            <div class="ms-item-row">
+              <div>
+                <h4>Salvataggio Locale &amp; Sincronizzazione Account</h4>
+                <p>I dati restano salvati in locale nel browser e, se accedi con il tuo account, vengono sincronizzati con Firebase Realtime Database.</p>
+              </div>
+            </div>
+            <div class="ms-item-row">
+              <div>
+                <h4>Segnalazioni Bug</h4>
+                <p>Le segnalazioni inviate in Supporto &amp; Bot includono categoria, email e descrizione per permettere all'assistenza di risponderti.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="section-title">2. STATO CONSENSO PRIVACY</h3>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="ms-item-row">
+              <div>
+                <h4>Accettazione Informativa Privacy</h4>
+                <p id="privacyLockedExplanation">Una volta accettata, l'accettazione della Privacy resta attiva e non può essere rimossa.</p>
+              </div>
+              <label class="switch-label" style="cursor:not-allowed;">
+                <input type="checkbox" id="privacyPolicyToggle" checked disabled />
+                <span id="privacyConsentStatusText" style="color:var(--green-neon);">Accettata (Bloccata)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 8: IMPOSTAZIONI (FULL-SCREEN, CLEAN ORGANIZED CARDS) -->
+      <section class="view-container" id="view-settings">
+        <div class="panel" style="border-color: var(--border-glow);">
+          <div class="page-header-bar">
+            <div>
+              <h2 class="page-main-title" data-i18n="nav_settings">Impostazioni</h2>
+              <p class="page-sub">Configura lingua, tema, comportamento della dashboard, sincronizzazione e backup.</p>
             </div>
             <span class="legend-pill" id="settingsConnStatus">Online</span>
           </div>
         </div>
 
-        <!-- Language & Feedback -->
         <div class="panel">
-          <h3 class="section-title" data-i18n="sec_lang_feedback">LINGUA &amp; FEEDBACK</h3>
+          <h3 class="section-title">🌐 Lingua &amp; Feedback</h3>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <div class="ms-item-row">
               <div>
-                <h4 data-i18n="lang_label">Lingua / Language</h4>
-                <p data-i18n="lang_desc">Switch interface texts between Italian and English.</p>
+                <h4>Lingua / Language</h4>
+                <p>Passa tra Italiano e Inglese in tempo reale.</p>
               </div>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="ms-btn" id="btnLangIt" onclick="setLanguage('it')">Italiano</button>
-                <button type="button" class="ms-btn is-ghost" id="btnLangEn" onclick="setLanguage('en')">English</button>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="ms-btn" id="btnLangIt" onclick="setLanguage('it')">🇮🇹 Italiano</button>
+                <button type="button" class="ms-btn is-ghost" id="btnLangEn" onclick="setLanguage('en')">🇬🇧 English</button>
               </div>
             </div>
 
             <div class="ms-item-row">
               <div>
-                <h4 data-i18n="feedback_label">Feedback Audio / Visivo</h4>
-                <p data-i18n="feedback_desc">Toggle UI sound/toast notifications.</p>
+                <h4>Feedback Audio / Visivo</h4>
+                <p>Attiva o disattiva suoni discreti e notifiche toast.</p>
               </div>
               <label class="switch-label">
                 <input type="checkbox" id="toggleFeedback" checked onchange="toggleSettingFlag('feedbackEnabled', this.checked)" />
-                <span data-i18n="enabled_label">Attivo</span>
+                <span>Attivo</span>
               </label>
             </div>
           </div>
         </div>
 
-        <!-- Live Theme Preview -->
         <div class="panel">
-          <h3 class="section-title" data-i18n="sec_theme_preview">TEMA &amp; ANTEPRIMA LIVE</h3>
+          <h3 class="section-title">🎨 Tema &amp; Anteprima Live</h3>
           <div class="theme-preview-box" style="margin-bottom:10px;">
             <div>
-              <div style="font-size:0.7rem; color:var(--text-muted);" data-i18n="live_preview_tag">ANTEPRIMA LIVE</div>
-              <strong id="settingsLiveThemeText" style="font-size:0.95rem;">Default</strong>
+              <div style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">ANTEPRIMA LIVE</div>
+              <strong id="settingsLiveThemeText" style="font-size:0.96rem;">DEFAULT</strong>
             </div>
             <div class="theme-swatch-row">
               <span class="theme-swatch" style="background: var(--purple);"></span>
@@ -1692,61 +1765,54 @@
           </div>
         </div>
 
-        <!-- Dashboard Behavior Controls -->
         <div class="panel">
-          <h3 class="section-title" data-i18n="sec_behavior">COMPORTAMENTO DASHBOARD</h3>
+          <h3 class="section-title">⚡ Comportamento Dashboard</h3>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <div class="ms-item-row">
-              <div><h4 data-i18n="beh_glow">Effetti bagliore / ombre neon</h4><p data-i18n="beh_glow_desc">Enable or disable neon glow effects.</p></div>
+              <div><h4>Bagliori &amp; Ombre Neon</h4><p>Attiva o riduce gli effetti luminosi neon.</p></div>
               <label class="switch-label"><input type="checkbox" id="toggleGlow" checked onchange="toggleSettingFlag('neonGlow', this.checked)" /></label>
             </div>
             <div class="ms-item-row">
-              <div><h4 data-i18n="beh_compact">Layout compatto</h4><p data-i18n="beh_compact_desc">Tighter spacing across panels.</p></div>
+              <div><h4>Layout Compatto</h4><p>Riduce i margini interni dei pannelli.</p></div>
               <label class="switch-label"><input type="checkbox" id="toggleCompact" onchange="toggleSettingFlag('compactLayout', this.checked)" /></label>
             </div>
             <div class="ms-item-row">
-              <div><h4 data-i18n="beh_confirm">Conferma prima di avviare un gioco</h4><p data-i18n="beh_confirm_desc">Show quick toast confirmation before launch.</p></div>
+              <div><h4>Avviso Avvio Gioco</h4><p>Mostra una notifica rapida quando lanci un gioco.</p></div>
               <label class="switch-label"><input type="checkbox" id="toggleConfirmLaunch" onchange="toggleSettingFlag('confirmLaunch', this.checked)" /></label>
             </div>
           </div>
         </div>
 
-        <!-- PWA, Notifications, Sync, Backup & Reset -->
         <div class="panel">
-          <h3 class="section-title" data-i18n="sec_data_sync">APP, SINCRONIZZAZIONE, BACKUP &amp; RESET</h3>
+          <h3 class="section-title">💾 App, Sincronizzazione, Backup &amp; Reset</h3>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <div class="ms-item-row">
-              <div><h4>📲 PWA &amp; Push Notifications</h4><p data-i18n="pwa_desc">Install app or enable notifications.</p></div>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="ms-btn" onclick="triggerAppInstall()">Install PWA</button>
+              <div><h4>📲 PWA &amp; Notifiche Push</h4><p>Installa l'app sul dispositivo o abilita le notifiche.</p></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="ms-btn" onclick="triggerAppInstall()">Installa PWA</button>
                 <button type="button" class="ms-btn is-ghost" onclick="forzaRichiestaNotifiche()">🔔 Push</button>
               </div>
             </div>
 
             <div class="ms-item-row">
-              <div><h4 data-i18n="sync_reload_title">Forza ricaricamento / sincronizzazione dati</h4><p data-i18n="sync_reload_desc">Reload local storage and sync with Firebase.</p></div>
-              <button type="button" class="ms-btn is-green" onclick="forceReloadAndSync()">🔄 Sync Now</button>
+              <div><h4>Forza Ricaricamento &amp; Sync</h4><p>Ricarica i dati locali e sincronizza con Firebase.</p></div>
+              <button type="button" class="ms-btn is-green" onclick="forceReloadAndSync()">🔄 Sync Ora</button>
             </div>
 
             <div class="ms-item-row">
-              <div><h4 data-i18n="backup_title">Esporta / Importa Backup JSON</h4><p data-i18n="backup_desc">Save or restore your full player state.</p></div>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="ms-btn is-ghost" onclick="exportData()">💾 Export</button>
+              <div><h4>Esporta / Importa Backup JSON</h4><p>Salva o ripristina i dati del giocatore da file JSON.</p></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="ms-btn is-ghost" onclick="exportData()">💾 Esporta</button>
                 <label class="ms-btn is-ghost" style="display:inline-flex; align-items:center; cursor:pointer;">
-                  📥 Import
+                  📥 Importa
                   <input type="file" accept="application/json,.json" style="display:none;" onchange="importJsonBackup(event)" />
                 </label>
               </div>
             </div>
 
             <div class="ms-item-row">
-              <div><h4 data-i18n="reset_quests_title">Reset Sfide Giornaliere</h4><p data-i18n="reset_quests_desc">Reset today's daily challenges progress.</p></div>
-              <button type="button" class="ms-btn is-ghost" id="btnResetDailyQuests" onclick="resetDailyQuestsSafe()">Reset Quests</button>
-            </div>
-
-            <div class="ms-item-row">
-              <div><h4 style="color:var(--red-neon);" data-i18n="reset_all_title">Reset Dati Locali</h4><p data-i18n="reset_all_desc">Restore default local profile &amp; stats.</p></div>
-              <button type="button" class="ms-btn is-danger" id="btnResetLocalData" onclick="resetLocalDataSafe()">Reset Local</button>
+              <div><h4 style="color:var(--red-neon);">Reset Dati Locali</h4><p>Ripristina il profilo locale predefinito (doppio clic per confermare).</p></div>
+              <button type="button" class="ms-btn is-danger" id="btnResetLocalData" onclick="resetLocalDataSafe()">Reset Locale</button>
             </div>
           </div>
         </div>
@@ -1754,7 +1820,7 @@
     </main>
   </div>
 
-  <!-- POP-UP MODAL 1: TOP-BAR ARCADE CATALOG (Kept as modal per user request) -->
+  <!-- MODAL 1: TOP-BAR ARCADE CATALOG -->
   <div id="catalogModal" class="ms-modal-overlay">
     <div class="ms-modal-card is-wide">
       <div class="ms-modal-head">
@@ -1774,14 +1840,100 @@
     </div>
   </div>
 
-  <!-- POP-UP MODAL 2: 24H FORTUNE WHEEL -->
+  <!-- MODAL 2: ACCOUNT / PROFILO UTENTE (TRIGGERED BY PROFILE CIRCLE WITH STATUS DOT) -->
+  <div id="accountProfileModal" class="ms-modal-overlay">
+    <div class="ms-modal-card" style="max-width:460px;">
+      <div class="ms-modal-head">
+        <h3 id="apmTitle">🔐 Accedi</h3>
+        <button class="ms-modal-close" onclick="closeModal('accountProfileModal')">✕</button>
+      </div>
+
+      <!-- Logged-Out Login / Register View (Screenshot 1 inspired) -->
+      <div id="apmLoginView" style="display:flex; flex-direction:column; gap:12px;">
+        <input type="email" id="apmEmail" class="ms-input" placeholder="Email" />
+        <input type="password" id="apmPassword" class="ms-input" placeholder="Password" />
+        <input type="text" id="apmUsername" class="ms-input" placeholder="Nome Utente (Username)" style="display:none;" />
+
+        <label id="apmPrivacyBox" style="display:none; align-items:center; gap:8px; font-size:0.76rem; color:var(--text-main); background:rgba(163,53,255,0.12); padding:9px 11px; border-radius:9px; border:1px solid rgba(163,53,255,0.35);">
+          <input type="checkbox" id="apmPrivacyConsent" />
+          <span>Accetto l'<a href="#" onclick="event.preventDefault(); closeModal('accountProfileModal'); switchView('privacy');" style="color:var(--cyan); text-decoration:underline;">Informativa Privacy</a> (obbligatorio per registrarti).</span>
+        </label>
+
+        <div id="apmError" style="font-size:0.76rem; color:var(--red-neon); font-weight:700; min-height:16px; text-align:center;"></div>
+
+        <button type="button" class="login-gradient-btn" id="apmSubmitBtn" onclick="handleApmAuth()">Accedi</button>
+
+        <div style="text-align:center; margin-top:2px;">
+          <span onclick="handleApmForgotPassword()" style="font-size:0.8rem; color:#9296aa; text-decoration:underline; cursor:pointer;">Password dimenticata?</span>
+        </div>
+        <div style="text-align:center; font-size:0.82rem; color:#9296aa;">
+          <span id="apmSwitchPrompt">Non hai un account?</span>
+          <span onclick="toggleApmAuthMode()" id="apmSwitchLink" style="color:var(--cyan); text-decoration:underline; cursor:pointer; font-weight:700;">Registrati</span>
+        </div>
+      </div>
+
+      <!-- Logged-In Profilo Utente View (Screenshot 3 inspired) -->
+      <div id="apmLoggedView" style="display:none; flex-direction:column; gap:14px;">
+        <div>
+          <div style="font-size:0.68rem; font-weight:800; letter-spacing:0.09em; color:var(--text-muted); text-align:center; margin-bottom:6px;">NOME UTENTE</div>
+          <input type="text" id="apmProfileUsernameInput" class="ms-input" style="text-align:center; font-weight:800;" onchange="updateUsernameFromModal(this.value)" />
+        </div>
+
+        <div>
+          <div style="font-size:0.68rem; font-weight:800; letter-spacing:0.09em; color:var(--text-muted); text-align:center; margin-bottom:6px;">SCEGLI AVATAR</div>
+          <div class="avatar-presets-grid">
+            <button type="button" class="avatar-preset-btn" data-av="⚡" onclick="setAvatarValue('⚡', true)">⚡</button>
+            <button type="button" class="avatar-preset-btn" data-av="🐶" onclick="setAvatarValue('🐶', true)">🐶</button>
+            <button type="button" class="avatar-preset-btn" data-av="👾" onclick="setAvatarValue('👾', true)">👾</button>
+            <button type="button" class="avatar-preset-btn" data-av="⚽" onclick="setAvatarValue('⚽', true)">⚽</button>
+            <button type="button" class="avatar-preset-btn" data-av="🔥" onclick="setAvatarValue('🔥', true)">🔥</button>
+            <button type="button" class="avatar-preset-btn" data-av="💪" onclick="setAvatarValue('💪', true)">💪</button>
+            <button type="button" class="avatar-preset-btn" data-av="👑" onclick="setAvatarValue('👑', true)">👑</button>
+          </div>
+        </div>
+
+        <div class="old-profile-grid-3">
+          <div class="old-stat-box"><strong id="apmStatLevel">1</strong><span>Livello</span></div>
+          <div class="old-stat-box"><strong id="apmStatXp">0</strong><span>XP Totali</span></div>
+          <div class="old-stat-box"><strong id="apmStatMatches">0</strong><span>Partite</span></div>
+        </div>
+
+        <div style="text-align:center;">
+          <div style="font-size:0.82rem; color:var(--text-muted);">
+            Rango: <strong id="apmRankText" style="color:var(--amber);">[0x00] Ghost in Shell</strong>
+          </div>
+          <div class="xp-track" style="margin-top:7px;"><div class="xp-fill" id="apmRankBar" style="width:0%;"></div></div>
+        </div>
+
+        <div class="old-life-box">
+          <div style="font-size:0.84rem; font-weight:800; color:var(--cyan); text-align:center;">📊 Statistiche a Vita</div>
+          <div class="old-life-row"><span style="color:var(--text-muted);">Gioco Preferito:</span><strong id="apmFavGame" style="color:var(--amber);">Non Fidarti</strong></div>
+          <div class="old-life-row"><span style="color:var(--text-muted);">Vittorie Totali:</span><strong id="apmTotalWins" style="color:var(--green-neon);">0</strong></div>
+          <div class="old-life-row"><span style="color:var(--text-muted);">Winrate Globale:</span><strong id="apmWinrate" style="color:var(--cyan);">0%</strong></div>
+        </div>
+
+        <div>
+          <div style="font-size:0.84rem; font-weight:800; color:var(--amber); text-align:center; margin-bottom:8px;">🏆 Trofei &amp; Badge Sbloccati</div>
+          <div class="old-badge-pills" id="apmBadgePills"></div>
+        </div>
+
+        <div class="old-footer-actions">
+          <button type="button" class="old-foot-btn" style="color:var(--red-neon);" onclick="handleLogout()">DISCONNETTI</button>
+          <button type="button" class="old-foot-btn" style="color:var(--cyan);" onclick="exportData()">💾 ESPORTA DATI</button>
+          <button type="button" class="old-foot-btn" style="color:var(--green-neon);" onclick="forzaRichiestaNotifiche()">ATTIVA NOTIFICHE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: 24H FORTUNE WHEEL -->
   <div id="gachaModal" class="ms-modal-overlay">
     <div class="ms-modal-card" style="text-align:center; max-width:420px;">
       <div class="ms-modal-head">
-        <h3>24H Fortune Wheel</h3>
+        <h3>Ruota della Fortuna 24H</h3>
         <button class="ms-modal-close" onclick="closeModal('gachaModal')">✕</button>
       </div>
-      <p style="font-size:0.78rem; color:var(--text-muted);">Spin once every 24 hours to win up to +5,000 XP or 2x/3x XP Boosters!</p>
+      <p style="font-size:0.78rem; color:var(--text-muted);">Gira una volta ogni 24 ore per vincere fino a +5.000 XP o Booster 2x/3x!</p>
       <div class="wheel-stage">
         <div class="wheel-ptr" id="wheelPointer"></div>
         <div class="wheel-disc" id="wheelBox">
@@ -1794,11 +1946,11 @@
           <div class="wheel-cap">SPIN</div>
         </div>
       </div>
-      <button class="ms-btn" style="width:100%;" onclick="spinWheel()">SPIN THE WHEEL</button>
+      <button class="ms-btn" style="width:100%;" onclick="spinWheel()">GIRA LA RUOTA</button>
     </div>
   </div>
 
-  <!-- POP-UP MODAL 3: ADMIN TERMINAL (5 clicks on logo) -->
+  <!-- MODAL 4: ADMIN TERMINAL -->
   <div id="adminModal" class="ms-modal-overlay">
     <div class="ms-modal-card is-admin" style="max-width:500px;">
       <div class="ms-modal-head">
@@ -1879,7 +2031,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    /* Smart Image Fallback Helper */
     function smartImgFallback(img) {
       if (!img) return;
       const base = img.dataset.basename;
@@ -1906,7 +2057,6 @@
       }
     }
 
-    /* Firebase Configuration */
     const firebaseConfig = {
       apiKey: "AIzaSyBxZQF5OO5-znaipaPYeFcjOARjFXO1_gc",
       authDomain: "mastersabba-games.firebaseapp.com",
@@ -1919,17 +2069,16 @@
 
     const ALLOWED_ORIGINS = new Set(["https://mastersabba.github.io", window.location.origin]);
     const MAX_LEVEL_UPGRADE = 35;
-    const STORAGE_KEY_QUESTS = "mastersabba_quests_data";
 
     let db = null, auth = null, currentUser = null, isFirebaseActive = false;
-    let isRegistering = false, currentLbView = "global", deferredPrompt = null;
+    let currentLbView = "global", deferredPrompt = null;
     let isSpinning = false, logoClickCount = 0, logoClickTimer = null;
-    let resetTimerInterval = null, activeHeroGameId = "non-fidarti";
+    let activeHeroGameId = "non-fidarti";
     let currentView = "dashboard";
     let savedFirstCollection = false;
     let fullGameCat = "all";
-    let questFilterMode = "todo";
     let fullAuthRegisterMode = false;
+    let apmRegisterMode = false;
 
     try {
       if (firebaseConfig.apiKey && window.firebase) {
@@ -1947,7 +2096,6 @@
       deferredPrompt = e;
     });
 
-    /* Catalog Definition */
     const gameDataMap = {
       "non-fidarti": { title: "Non Fidarti", cat: "investigazione", genre: "Investigative Thriller", img: "non-fidarti", desc: "Read the chats, uncover hidden clues and make the right choices.", url: "https://mastersabba.github.io/Non-Fidarti/" },
       "color-clash": { title: "Unos", cat: "carte", mp: true, genre: "Card Arcade · 1v1", img: "unos", desc: "Outsmart rivals with color combos and fast reflexes.", url: "https://mastersabba.github.io/MasterUno/" },
@@ -1976,33 +2124,30 @@
       "Snake": [{ n: "Tommy;)", s: 120 }, { n: "Ludo", s: 90 }, { n: "Gio09", s: 60 }]
     };
 
-    /* Translations (IT / EN) */
     const I18N = {
       it: {
         nav_dashboard: "Dashboard",
-        nav_games: "Giochi Arcade",
-        nav_challenges: "Sfide",
+        nav_games: "Giochi",
         nav_leaderboard: "Classifica",
         nav_shop: "Shop",
         nav_support: "Supporto & Bot",
         nav_profile: "Profilo",
+        nav_privacy: "Privacy",
         nav_settings: "Impostazioni",
         welcome_back: "BENTORNATO",
-        search_placeholder: "Cerca giochi, sfide, badge...",
+        search_placeholder: "Cerca giochi, badge...",
         active_tourney: "TORNEO ATTIVO",
         launch_game: "AVVIA GIOCO",
         mission_progress: "PROGRESSO MISSIONE",
-        time_left: "Tempo Rimasto",
+        time_left: "Tempo",
         best_score: "Record",
         my_collection: "LA MIA COLLEZIONE",
         view_all: "VEDI TUTTI",
         recent_activities: "ATTIVITÀ RECENTI",
-        daily_quests: "SFIDE GIORNALIERE",
-        daily_spin_title: "RUOTA 24H & SFIDE RAPIDE",
-        wheel_box_title: "RUOTA DELLA FORTUNA 24H & RUN BONUS",
+        daily_spin_title: "RUOTA FORTUNA 24H",
+        wheel_box_title: "RUOTA DELLA FORTUNA 24H",
         spin_btn: "GIRA",
         player_profile: "PROFILO GIOCATORE",
-        open_profile: "APRI PROFILO",
         stat_xp: "XP Totali",
         stat_matches: "Partite",
         stat_wins: "Vittorie",
@@ -2016,101 +2161,37 @@
         cat_cards: "Carte",
         cat_puzzle: "Puzzle",
         cat_investigation: "Investigazione",
-        cat_reflex: "Riflessi",
-        filter_todo: "Da fare",
-        filter_done: "Completate",
-        tourney_game_label: "Torneo Settimanale",
-        tourney_pts_label: "Punti Torneo",
-        available_xp_label: "XP Disponibili",
-        lb_subtitle: "Confronta il tuo rank e la distanza in XP da chi ti precede.",
-        lb_only_positive: "Solo punteggi / XP > 0",
-        lb_champion: "👑 Campione",
-        lb_your_rank: "Tua Posizione",
-        lb_gap_ahead: "Distanza Davanti",
-        lb_global: "🌐 Globale (XP)",
-        lb_by_game: "🕹️ Per Gioco",
-        shop_subtitle: "Spendi XP in booster, potenziamenti, titoli e temi.",
-        balance_label: "Saldo",
-        active_theme_preview: "ANTEPRIMA TEMA ATTIVO",
-        shop_sec_boosters: "Booster XP",
-        shop_sec_upgrades: "Potenziamenti & Titoli",
-        shop_sec_themes: "Temi Visivi",
-        owned_label: "Posseduti",
-        lvl_upgrade_desc: "Bonus permanente +5% XP per livello.",
-        mystery_desc: "Vinci 1.500–6.000 XP o un Booster 2x XP.",
-        hacker_desc: "Sblocca il titolo [ROOT] Network Architect.",
-        theme_matrix_desc: "Palette cyberpunk verde neon.",
-        theme_synth_desc: "Palette retrò magenta e arancio.",
-        theme_gold_desc: "Palette oro e ossidiana ad alto contrasto.",
-        promo_placeholder: "Inserisci Codice Promo...",
-        support_subtitle: "Chatta con MasterBot o invia una segnalazione bug.",
-        key_stats_title: "STATISTICHE CHIAVE",
-        level_label: "Livello",
-        booster_label: "Booster",
-        chart_win_loss: "VITTORIE / ALTRE PARTITE",
-        chart_level_prog: "PROGRESSIONE LIVELLI",
-        chart_time_games: "DISTRIBUZIONE TEMPO TRA I GIOCHI (MIN)",
-        most_played_title: "GIOCHI CHE GIOCHI DI PIÙ",
-        avatar_account_title: "AVATAR & ACCOUNT",
-        avatar_presets_label: "Preset / Emoji / Cartella Image",
-        settings_subtitle: "Lingua, anteprima tema, comportamento, sync e dati.",
-        sec_lang_feedback: "LINGUA & FEEDBACK",
-        lang_label: "Lingua / Language",
-        lang_desc: "Cambia i testi tra Italiano e Inglese.",
-        feedback_label: "Feedback Audio / Visivo",
-        feedback_desc: "Attiva o disattiva notifiche toast e suoni.",
-        enabled_label: "Attivo",
-        sec_theme_preview: "TEMA & ANTEPRIMA LIVE",
-        live_preview_tag: "ANTEPRIMA LIVE",
-        sec_behavior: "COMPORTAMENTO DASHBOARD",
-        beh_glow: "Effetti bagliore / ombre neon",
-        beh_glow_desc: "Attiva o disattiva i bagliori neon.",
-        beh_compact: "Layout compatto",
-        beh_compact_desc: "Spaziatura più compatta tra i pannelli.",
-        beh_confirm: "Conferma prima di avviare un gioco",
-        beh_confirm_desc: "Mostra un avviso rapido prima dell'avvio.",
-        sec_data_sync: "APP, SINCRONIZZAZIONE, BACKUP & RESET",
-        pwa_desc: "Installa l'app o attiva le notifiche push.",
-        sync_reload_title: "Forza ricaricamento / sincronizzazione dati",
-        sync_reload_desc: "Ricarica i dati locali e sincronizza con Firebase.",
-        backup_title: "Esporta / Importa Backup JSON",
-        backup_desc: "Salva o ripristina lo stato del giocatore.",
-        reset_quests_title: "Reset Sfide Giornaliere",
-        reset_quests_desc: "Azzera le sfide giornaliere di oggi.",
-        reset_all_title: "Reset Dati Locali",
-        reset_all_desc: "Ripristina il profilo locale predefinito."
+        cat_reflex: "Riflessi"
       },
       en: {
         nav_dashboard: "Dashboard",
-        nav_games: "Arcade Games",
-        nav_challenges: "Challenges",
+        nav_games: "Games",
         nav_leaderboard: "Leaderboard",
         nav_shop: "Shop",
         nav_support: "Supporto & Bot",
         nav_profile: "Profile",
+        nav_privacy: "Privacy",
         nav_settings: "Settings",
         welcome_back: "WELCOME BACK",
-        search_placeholder: "Search games, challenges, achievements...",
+        search_placeholder: "Search games, badges...",
         active_tourney: "ACTIVE TOURNAMENT",
         launch_game: "LAUNCH GAME",
         mission_progress: "MISSION PROGRESS",
-        time_left: "Time Left",
-        best_score: "Best Score",
+        time_left: "Time",
+        best_score: "Best",
         my_collection: "MY COLLECTION",
         view_all: "VIEW ALL",
         recent_activities: "RECENT ACTIVITIES",
-        daily_quests: "DAILY QUESTS",
-        daily_spin_title: "24H SPIN & QUICK CHALLENGES",
-        wheel_box_title: "24H FORTUNE WHEEL & BONUS RUNS",
+        daily_spin_title: "24H FORTUNE WHEEL",
+        wheel_box_title: "24H FORTUNE WHEEL",
         spin_btn: "SPIN",
         player_profile: "PLAYER PROFILE",
-        open_profile: "OPEN PROFILE",
         stat_xp: "Total XP",
         stat_matches: "Matches",
         stat_wins: "Wins",
         stat_winrate: "Winrate",
         favorite_game: "FAVORITE GAME",
-        recent_achievements: "RECENT ACHIEVEMENTS",
+        recent_achievements: "RECENT BADGES",
         all_badges: "ALL BADGES",
         games_subtitle: "Search and launch games across categories.",
         filter_game_name: "Filter by game name...",
@@ -2118,69 +2199,7 @@
         cat_cards: "Cards",
         cat_puzzle: "Puzzle",
         cat_investigation: "Investigation",
-        cat_reflex: "Reflex",
-        filter_todo: "To do",
-        filter_done: "Completed",
-        tourney_game_label: "Weekly Tournament",
-        tourney_pts_label: "Tournament Points",
-        available_xp_label: "Available Quest XP",
-        lb_subtitle: "Compare your rank and XP gap against rivals.",
-        lb_only_positive: "Only scores / XP > 0",
-        lb_champion: "👑 Champion",
-        lb_your_rank: "Your Rank",
-        lb_gap_ahead: "XP Gap Ahead",
-        lb_global: "🌐 Global (XP)",
-        lb_by_game: "🕹️ By Game",
-        shop_subtitle: "Spend XP on boosters, upgrades, titles and visual themes.",
-        balance_label: "Balance",
-        active_theme_preview: "ACTIVE THEME PREVIEW",
-        shop_sec_boosters: "Booster XP",
-        shop_sec_upgrades: "Potenziamenti & Titoli",
-        shop_sec_themes: "Temi Visivi",
-        owned_label: "Owned",
-        lvl_upgrade_desc: "Permanent +5% XP bonus per level.",
-        mystery_desc: "Win 1,500–6,000 XP or a 2x XP Booster.",
-        hacker_desc: "Unlock [ROOT] Network Architect rank.",
-        theme_matrix_desc: "Green neon cyberpunk palette.",
-        theme_synth_desc: "Retro magenta & orange palette.",
-        theme_gold_desc: "High-contrast gold & obsidian palette.",
-        promo_placeholder: "Enter Promo Code...",
-        support_subtitle: "Chat with MasterBot or send a bug report.",
-        key_stats_title: "KEY STATS",
-        level_label: "Level",
-        booster_label: "Booster",
-        chart_win_loss: "WINS / OTHER MATCHES",
-        chart_level_prog: "LEVEL PROGRESSION",
-        chart_time_games: "ESTIMATED TIME BY GAME (MIN)",
-        most_played_title: "MOST PLAYED GAMES",
-        avatar_account_title: "AVATAR & ACCOUNT",
-        avatar_presets_label: "Presets / Emoji / Image Folder",
-        settings_subtitle: "Language, live theme preview, behavior, sync and data.",
-        sec_lang_feedback: "LANGUAGE & FEEDBACK",
-        lang_label: "Language / Lingua",
-        lang_desc: "Switch texts between Italian and English.",
-        feedback_label: "Audio / Visual Feedback",
-        feedback_desc: "Toggle toast and audio cues.",
-        enabled_label: "Enabled",
-        sec_theme_preview: "THEME & LIVE PREVIEW",
-        live_preview_tag: "LIVE PREVIEW",
-        sec_behavior: "DASHBOARD BEHAVIOR",
-        beh_glow: "Neon glow / shadow effects",
-        beh_glow_desc: "Enable or disable neon glows.",
-        beh_compact: "Compact layout",
-        beh_compact_desc: "Tighter spacing across panels.",
-        beh_confirm: "Confirm before launching a game",
-        beh_confirm_desc: "Show quick notice before launch.",
-        sec_data_sync: "APP, SYNC, BACKUP & RESET",
-        pwa_desc: "Install web app or enable push alerts.",
-        sync_reload_title: "Force reload / sync saved data",
-        sync_reload_desc: "Reload local storage and sync Firebase.",
-        backup_title: "Export / Import JSON Backup",
-        backup_desc: "Save or restore player state.",
-        reset_quests_title: "Reset Daily Challenges",
-        reset_quests_desc: "Reset today's daily challenges.",
-        reset_all_title: "Reset Local Data",
-        reset_all_desc: "Restore default local profile."
+        cat_reflex: "Reflex"
       }
     };
 
@@ -2193,7 +2212,6 @@
       gamesPlayed: 0,
       ratings: {},
       achievements: { firstVote: false, firstPlay: false, labTester: false, customProfile: false, nightOwl: false, winStreak: false },
-      claimedQuests: {},
       claimedTournaments: {},
       tournamentScores: {},
       winsPerGame: {},
@@ -2206,11 +2224,10 @@
       wheelMultiplierUntil: 0,
       purchaseCounts: { booster_2x: 0, booster_3x: 0 },
       levelUpgrade: 1,
-      lastFreeRerollDate: "",
-      rerollCount: 0,
       lastGachaClaim: 0,
       activeTheme: "default",
       redeemedCodes: {},
+      privacyAccepted: false,
       settings: {
         lang: "it",
         feedbackEnabled: true,
@@ -2223,6 +2240,8 @@
     function normalizeState(raw) {
       const base = JSON.parse(JSON.stringify(defaultState));
       const src = raw && typeof raw === "object" ? raw : {};
+      // Once accepted, privacyAccepted stays permanently true
+      const accepted = Boolean(src.privacyAccepted) || Boolean(base.privacyAccepted);
       return {
         ...base,
         ...src,
@@ -2232,6 +2251,7 @@
         achievements: { ...base.achievements, ...(src.achievements || {}) },
         purchaseCounts: { booster_2x: 0, booster_3x: 0, ...(src.purchaseCounts || {}) },
         levelUpgrade: Math.min(MAX_LEVEL_UPGRADE, Math.max(1, Number(src.levelUpgrade) || 1)),
+        privacyAccepted: accepted,
         settings: { ...base.settings, ...(src.settings || {}) }
       };
     }
@@ -2243,7 +2263,6 @@
       userState = normalizeState(defaultState);
     }
 
-    /* Optional Subtle WebAudio Cue */
     function playUiCue(freq = 640) {
       if (!userState.settings?.feedbackEnabled) return;
       try {
@@ -2273,7 +2292,6 @@
       toastTimer = setTimeout(() => t.classList.remove("is-visible"), 2800);
     }
 
-    /* Pop-up Modal Helper (Only Catalog & Admin) */
     function openModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add("is-open");
@@ -2285,7 +2303,66 @@
       if (el) el.classList.remove("is-open");
     }
 
-    /* Full-Screen View Switcher (No extra return button) */
+    function openAccountProfileModal() {
+      document.getElementById("notifPopover")?.classList.remove("is-open");
+      syncAccountProfileModal();
+      openModal("accountProfileModal");
+    }
+
+    function syncAccountProfileModal() {
+      const loggedIn = Boolean(currentUser);
+      document.getElementById("apmLoginView").style.display = loggedIn ? "none" : "flex";
+      document.getElementById("apmLoggedView").style.display = loggedIn ? "flex" : "none";
+      document.getElementById("apmTitle").textContent = loggedIn ? "👤 Profilo Utente" : (apmRegisterMode ? "📝 Registrati" : "🔐 Accedi");
+
+      if (loggedIn) {
+        const xp = userState.xp;
+        const lvl = Math.floor(xp / 300) + 1;
+        const pct = Math.round(((xp % 300) / 300) * 100);
+        let rank = "[0x00] Ghost in Shell";
+        if (lvl >= 3) rank = "[0x01] Syntax Wraith";
+        if (lvl >= 6) rank = "[0x02] Neural Overclock";
+        if (lvl >= 10) rank = "[0x03] Quantum Breach";
+        if (lvl >= 15) rank = "[0x04] Sabba Singularity";
+        if (userState.inventory.title_hacker) rank = "[ROOT] Network Architect";
+
+        const totalWins = Object.values(userState.winsPerGame).reduce((a, b) => a + (Number(b) || 0), 0);
+        const winrate = userState.gamesPlayed > 0 ? Math.min(100, Math.round((totalWins / userState.gamesPlayed) * 100)) : 0;
+        let fav = "Non Fidarti", maxP = 0;
+        Object.entries(userState.playsPerGame).forEach(([g, p]) => { if (p > maxP) { maxP = p; fav = g; } });
+
+        const uInp = document.getElementById("apmProfileUsernameInput");
+        if (uInp) uInp.value = userState.username;
+        document.getElementById("apmStatLevel").textContent = String(lvl);
+        document.getElementById("apmStatXp").textContent = xp.toLocaleString();
+        document.getElementById("apmStatMatches").textContent = String(userState.gamesPlayed);
+        document.getElementById("apmRankText").textContent = rank;
+        document.getElementById("apmRankBar").style.width = `${pct}%`;
+        document.getElementById("apmFavGame").textContent = fav;
+        document.getElementById("apmTotalWins").textContent = String(totalWins);
+        document.getElementById("apmWinrate").textContent = `${winrate}%`;
+
+        document.querySelectorAll("#apmLoggedView .avatar-preset-btn").forEach((b) => {
+          b.classList.toggle("is-selected", userState.avatarIsEmoji && b.dataset.av === userState.avatar);
+        });
+
+        const badgeDefs = [
+          { key: "firstPlay", label: "🎮 Primo Avvio" },
+          { key: "firstVote", label: "⭐ Primo Voto" },
+          { key: "labTester", label: "🧪 Tester Lab" },
+          { key: "nightOwl", label: "🌙 Gufo Notturno" },
+          { key: "winStreak", label: "🔥 Dominatore" }
+        ];
+        const pillsWrap = document.getElementById("apmBadgePills");
+        if (pillsWrap) {
+          pillsWrap.innerHTML = badgeDefs.map((bd) => {
+            const unlocked = Boolean(userState.achievements?.[bd.key]);
+            return `<span class="old-badge-pill ${unlocked ? "" : "is-locked"}">${bd.label}</span>`;
+          }).join("");
+        }
+      }
+    }
+
     function switchView(viewName) {
       currentView = viewName;
       document.querySelectorAll(".view-container").forEach((vc) => {
@@ -2296,16 +2373,11 @@
       });
 
       if (viewName === "games") renderFullGames();
-      if (viewName === "challenges") renderFullChallenges();
       if (viewName === "leaderboard") buildFullLeaderboard();
       if (viewName === "shop") updateUI();
       if (viewName === "profile") renderFullProfile();
+      if (viewName === "privacy") renderPrivacyView();
       if (viewName === "settings") renderFullSettings();
-    }
-
-    function getScopedKey(baseKey) {
-      const uid = (currentUser && currentUser.uid) || localStorage.getItem("masterhub_logged_user") || "guest";
-      return `${baseKey}_${uid}`;
     }
 
     function getActiveXpMultiplier() {
@@ -2331,9 +2403,10 @@
         db.ref("users/" + currentUser.uid).update(userState).catch(() => {});
       }
       updateUI();
+      syncAccountProfileModal();
       if (currentView === "profile") renderFullProfile();
-      if (currentView === "challenges") renderFullChallenges();
       if (currentView === "leaderboard") buildFullLeaderboard();
+      if (currentView === "privacy") renderPrivacyView();
     }
 
     function getWeekNumber(d) {
@@ -2401,13 +2474,6 @@
       if (bestEl) bestEl.textContent = `${score} pts`;
     }
 
-    function toggleSavedFirstCollection() {
-      savedFirstCollection = !savedFirstCollection;
-      const btn = document.getElementById("sortSavedCollectionBtn");
-      if (btn) btn.classList.toggle("is-active", savedFirstCollection);
-      renderCollectionList();
-    }
-
     function renderCollectionList() {
       const listEl = document.getElementById("collectionList");
       if (!listEl) return;
@@ -2458,18 +2524,18 @@
       });
     }
 
+    /* Single-line timer --:--:-- without days stacked above */
     function startTimers() {
-      setInterval(() => {
+      const updateClock = () => {
         const now = new Date();
         const daysUntilSun = (7 - now.getDay()) % 7;
         const nextReset = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilSun, 23, 59, 59);
         const diff = Math.max(0, nextReset - now);
-        const d = Math.floor(diff / 86400000);
-        const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+        const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
         const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
         const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
         const tEl = document.getElementById("tourneyTimer");
-        if (tEl) tEl.textContent = `${d}d ${h}:${m}:${s}`;
+        if (tEl) tEl.textContent = `${h}:${m}:${s}`;
 
         const pill = document.getElementById("hubBoosterTimer");
         if (!pill) return;
@@ -2482,7 +2548,9 @@
         document.getElementById("hubTimerLabel").textContent = mult === 3 ? "🔥 3x XP" : "⚡ 2x XP";
         document.getElementById("hubTimerVal").textContent = `${String(Math.floor(rem / 60000)).padStart(2, "0")}:${String(Math.floor((rem % 60000) / 1000)).padStart(2, "0")}`;
         pill.style.display = "inline-flex";
-      }, 1000);
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
     }
 
     function buildLaunchUrl(baseUrl) {
@@ -2505,17 +2573,6 @@
       userState.achievements.firstPlay = true;
       if (gameId === "neural-glitch") userState.achievements.labTester = true;
       userState.playsPerGame[g.title] = (userState.playsPerGame[g.title] || 0) + 1;
-
-      const todayKey = new Date().toDateString();
-      const dailyKey = getScopedKey("arcade_daily_activity");
-      let daily;
-      try { daily = JSON.parse(localStorage.getItem(dailyKey)); } catch { daily = null; }
-      if (!daily || daily.date !== todayKey) {
-        daily = { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
-      }
-      if (!daily.playedGames.includes(gameId)) daily.playedGames.push(gameId);
-      if (gameId === "neural-glitch") daily.testedLab = true;
-      try { localStorage.setItem(dailyKey, JSON.stringify(daily)); } catch {}
       saveState();
 
       const overlay = document.getElementById("gameLaunchOverlay");
@@ -2529,7 +2586,7 @@
         setTimeout(() => {
           overlay.classList.remove("is-open");
           if (g.url && g.url !== "#") window.open(buildLaunchUrl(g.url), "_blank", "noopener,noreferrer");
-          else showToast("🧪 Neural Glitch lab run recorded!");
+          else showToast("🧪 Sessione Neural Glitch registrata!");
         }, 600);
       } else if (g.url && g.url !== "#") {
         window.open(buildLaunchUrl(g.url), "_blank", "noopener,noreferrer");
@@ -2560,17 +2617,6 @@
         }
       }
 
-      const todayKey = new Date().toDateString();
-      const dailyKey = getScopedKey("arcade_daily_activity");
-      let daily;
-      try { daily = JSON.parse(localStorage.getItem(dailyKey)); } catch { daily = null; }
-      if (!daily || daily.date !== todayKey) {
-        daily = { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
-      }
-      daily.wins = (daily.wins || 0) + 1;
-      if (!daily.wonGames.includes(gameTitle)) daily.wonGames.push(gameTitle);
-      try { localStorage.setItem(dailyKey, JSON.stringify(daily)); } catch {}
-
       saveState();
       showToast(`🏆 ${gameTitle}: +${earnedXp} XP!`);
     }
@@ -2586,7 +2632,6 @@
       registerWin(title, Number(p.xp || p.points || 50), p.score || p.points || null);
     });
 
-    /* Shop & Theme Functions */
     function getShopPrice(k) {
       if (k === "booster_2x") return 5000 + (userState.purchaseCounts.booster_2x || 0) * 2500;
       if (k === "booster_3x") return 10000 + (userState.purchaseCounts.booster_3x || 0) * 5000;
@@ -2598,19 +2643,19 @@
 
     function buyShopItem(key) {
       const cost = getShopPrice(key);
-      if (userState.xp < cost) { showToast("❌ Not enough XP!"); return; }
+      if (userState.xp < cost) { showToast("❌ XP insufficienti!"); return; }
       if (key === "booster_2x") {
         userState.xp -= cost; userState.purchaseCounts.booster_2x++;
         userState.boosterMultiplier = 2; userState.boosterUntil = Date.now() + 600000;
-        showToast("⚡ 2x XP Booster active for 10 min!");
+        showToast("⚡ Booster 2x XP attivo per 10 min!");
       } else if (key === "booster_3x") {
         userState.xp -= cost; userState.purchaseCounts.booster_3x++;
         userState.boosterMultiplier = 3; userState.boosterUntil = Date.now() + 600000;
-        showToast("🔥 3x XP Super Booster active for 10 min!");
+        showToast("🔥 Super Booster 3x XP attivo per 10 min!");
       } else if (key === "level_upgrade") {
         if (userState.levelUpgrade >= MAX_LEVEL_UPGRADE) return;
         userState.xp -= cost; userState.levelUpgrade++;
-        showToast(`⭐ XP Upgrade Level ${userState.levelUpgrade}/35!`);
+        showToast(`⭐ XP Upgrade Livello ${userState.levelUpgrade}/35!`);
       } else if (key === "mystery_box") {
         userState.xp -= cost;
         if (Math.random() < 0.6) {
@@ -2618,12 +2663,12 @@
           userState.xp += prize; showToast(`📦 Mystery Box: +${prize} XP!`);
         } else {
           userState.boosterMultiplier = 2; userState.boosterUntil = Date.now() + 600000;
-          showToast("📦 Mystery Box: 2x XP Booster (10m)!");
+          showToast("📦 Mystery Box: Booster 2x XP (10m)!");
         }
       } else if (key === "title_hacker") {
         if (userState.inventory.title_hacker) return;
         userState.xp -= cost; userState.inventory.title_hacker = true;
-        showToast("🛡️ Cyber Hacker title unlocked!");
+        showToast("🛡️ Titolo Cyber Hacker sbloccato!");
       }
       saveState();
     }
@@ -2631,45 +2676,44 @@
     function applyThemeDirect(themeKey) {
       userState.activeTheme = themeKey;
       saveState();
-      showToast(`🎨 Theme: ${themeKey}`);
+      showToast(`🎨 Tema: ${themeKey}`);
     }
 
     function buyOrEquipTheme(themeKey, cost) {
       const invKey = "theme_" + themeKey;
       if (userState.inventory[invKey]) {
         userState.activeTheme = userState.activeTheme === themeKey ? "default" : themeKey;
-        saveState(); showToast(`🎨 Theme updated: ${userState.activeTheme}`); return;
+        saveState(); showToast(`🎨 Tema aggiornato: ${userState.activeTheme}`); return;
       }
-      if (userState.xp < cost) { showToast("❌ Not enough XP!"); return; }
+      if (userState.xp < cost) { showToast("❌ XP insufficienti!"); return; }
       userState.xp -= cost; userState.inventory[invKey] = true; userState.activeTheme = themeKey;
-      saveState(); showToast(`🎨 Theme ${themeKey.toUpperCase()} unlocked!`);
+      saveState(); showToast(`🎨 Tema ${themeKey.toUpperCase()} sbloccato!`);
     }
 
     async function redeemPromoCodeFromFull() {
       const input = document.getElementById("fullPromoCodeInput");
       const code = (input?.value || "").trim().toUpperCase();
-      if (!code || userState.redeemedCodes[code]) { showToast("❌ Invalid or already redeemed code."); return; }
-      if (!isFirebaseActive || !db) { showToast("⚠️ Firebase offline."); return; }
+      if (!code || userState.redeemedCodes[code]) { showToast("❌ Codice non valido o già riscattato."); return; }
+      if (!isFirebaseActive || !db) { showToast("⚠️ Firebase non disponibile."); return; }
       try {
         const snap = await db.ref("promoCodes/" + code).once("value");
-        if (!snap.exists()) { showToast("❌ Code not found."); return; }
+        if (!snap.exists()) { showToast("❌ Codice promo non trovato."); return; }
         const data = snap.val();
         const xpVal = typeof data === "object" ? Number(data.xp) : Number(data);
         if (typeof data !== "object" || data.singleUse !== false) await db.ref("promoCodes/" + code).remove();
         const reward = applyLevelMultiplier(xpVal);
         userState.xp += reward; userState.redeemedCodes[code] = true; input.value = "";
-        saveState(); showToast(`🎉 Promo redeemed: +${reward} XP!`);
+        saveState(); showToast(`🎉 Codice promo riscattato: +${reward} XP!`);
       } catch {
-        showToast("❌ Error redeeming code.");
+        showToast("❌ Errore nel riscatto del codice.");
       }
     }
 
-    /* 24H Fortune Wheel */
     function spinWheel() {
       const cd = 86400000;
       if (userState.lastGachaClaim && Date.now() - userState.lastGachaClaim < cd) {
         const rem = cd - (Date.now() - userState.lastGachaClaim);
-        showToast(`⏳ Next spin in ${Math.floor(rem / 3600000)}h ${Math.floor((rem % 3600000) / 60000)}m`);
+        showToast(`⏳ Prossimo giro tra ${Math.floor(rem / 3600000)}h ${Math.floor((rem % 3600000) / 60000)}m`);
         return;
       }
       if (isSpinning) return;
@@ -2686,232 +2730,84 @@
         userState.lastGachaClaim = Date.now();
         if (win.type === "mult") {
           userState.wheelMultiplier = win.mult; userState.wheelMultiplierUntil = Date.now() + 900000;
-          showToast(`🎰 Won ${win.mult}x XP Booster (15m)!`);
+          showToast(`🎰 Vinto Booster ${win.mult}x XP (15m)!`);
         } else {
           const reward = applyLevelMultiplier(win.xp) * getActiveXpMultiplier();
-          userState.xp += reward; showToast(`🎉 Won +${reward} XP!`);
+          userState.xp += reward; showToast(`🎉 Vinti +${reward} XP!`);
         }
         saveState(); closeModal("gachaModal");
       }, 3600);
     }
 
-    /* Daily Challenges */
-    function getOrUpdateDailyQuests() {
-      const key = getScopedKey(STORAGE_KEY_QUESTS);
-      const today = new Date().toDateString();
-      let saved;
-      try { saved = JSON.parse(localStorage.getItem(key)); } catch { saved = null; }
-      if (!saved || Date.now() - saved.lastResetTimestamp >= 86400000 || saved.dateKey !== today) {
-        const lvl = Math.floor(userState.xp / 300) + 1;
-        const base = 50 + lvl * 5;
-        saved = {
-          lastResetTimestamp: Date.now(), dateKey: today, completedIds: [],
-          quests: [
-            { id: `q1_${today}_${userState.rerollCount}`, title: "🎮 Explorer: Play 3 different games", reward: base + 20, target: 3, type: "unique_plays" },
-            { id: `q2_${today}_${userState.rerollCount}`, title: "🔥 Streak: Win 3 matches", reward: base + 40, target: 3, type: "wins" },
-            { id: `q3_${today}_${userState.rerollCount}`, title: "🧪 Lab Tester: Run Neural Glitch", reward: base + 15, target: 1, type: "lab" },
-            { id: `q4_${today}_${userState.rerollCount}`, title: "🏆 Scout: Check Global Leaderboard", reward: base, target: 1, type: "leaderboard" }
-          ]
-        };
-        try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
-      }
-      return saved;
-    }
-
-    function setQuestFilter(mode) {
-      questFilterMode = mode;
-      document.getElementById("questFilterTodo")?.classList.toggle("is-active", mode === "todo");
-      document.getElementById("questFilterDone")?.classList.toggle("is-active", mode === "done");
-      renderFullChallenges();
-    }
-
-    function renderFullChallenges() {
-      const data = getOrUpdateDailyQuests();
-      const listEl = document.getElementById("fullQuestList");
-      const todayKey = new Date().toDateString();
-      let daily;
-      try { daily = JSON.parse(localStorage.getItem(getScopedKey("arcade_daily_activity"))); } catch { daily = null; }
-      if (!daily || daily.date !== todayKey) {
-        daily = { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
-      }
-
-      const tourneyGame = getActiveTournamentGame();
-      const tourneyPts = Number(userState.tournamentScores?.[getWeekKey()]) || 0;
-      const tNameEl = document.getElementById("fullTourneyGameName");
-      if (tNameEl) tNameEl.textContent = tourneyGame;
-      const tPtsEl = document.getElementById("fullTourneyPts");
-      if (tPtsEl) tPtsEl.textContent = `${tourneyPts} / 500`;
-
-      let availXp = 0, claimable = false, completedCount = 0;
-      if (listEl) listEl.innerHTML = "";
-
-      data.quests.forEach((q) => {
-        const done = data.completedIds.includes(q.id) || Boolean(userState.claimedQuests[q.id]);
-        if (done) completedCount++;
-        let val = 0;
-        if (q.type === "unique_plays") val = daily.playedGames.length;
-        else if (q.type === "wins") val = daily.wins;
-        else if (q.type === "lab") val = daily.testedLab ? 1 : 0;
-        else if (q.type === "leaderboard") val = daily.checkedLb ? 1 : 0;
-
-        const rewardPts = applyLevelMultiplier(q.reward);
-        if (!done) availXp += rewardPts;
-        const canClaim = val >= q.target && !done;
-        if (canClaim) claimable = true;
-
-        const matchesFilter = (questFilterMode === "todo" && !done) || (questFilterMode === "done" && done);
-        if (listEl && matchesFilter) {
-          const row = document.createElement("div");
-          row.className = "ms-item-row";
-          row.innerHTML = `
-            <div><h4>${q.title}</h4><p>Progress: ${Math.min(val, q.target)}/${q.target} · +${rewardPts} XP</p></div>
-            <button class="ms-btn ${canClaim ? "is-green" : "is-ghost"}" ${canClaim ? "" : "disabled"} onclick="claimQuestReward('${q.id}')">${done ? "Claimed" : canClaim ? "Claim" : "In Progress"}</button>
-          `;
-          listEl.appendChild(row);
-        }
-      });
-
-      const availEl = document.getElementById("fullAvailableQuestXp");
-      if (availEl) availEl.textContent = `${availXp.toLocaleString()} XP`;
-
-      const dot = document.getElementById("questNotificationDot");
-      if (dot) dot.style.display = claimable ? "block" : "none";
-      const pct = Math.round((completedCount / data.quests.length) * 100);
-      const sumBtn = document.getElementById("homeQuestSummaryBtn");
-      if (sumBtn) sumBtn.textContent = `${completedCount} / ${data.quests.length} COMPLETED`;
-      const qFill = document.getElementById("homeQuestFill");
-      if (qFill) qFill.style.width = pct + "%";
-      const qPct = document.getElementById("homeQuestPctText");
-      if (qPct) qPct.textContent = `Daily Quests: ${pct}%`;
-
-      const used = userState.lastFreeRerollDate === todayKey;
-      const rBtn = document.getElementById("fullDailyRerollBtn");
-      if (rBtn) {
-        rBtn.disabled = used;
-        rBtn.textContent = used ? "✅ Free Reroll Used (0/1)" : "🔄 Free Daily Reroll (1/1)";
-      }
-
-      if (resetTimerInterval) clearInterval(resetTimerInterval);
-      const tick = () => {
-        const diff = Math.max(0, data.lastResetTimestamp + 86400000 - Date.now());
-        const str = `${String(Math.floor(diff / 3600000)).padStart(2, "0")}:${String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0")}:${String(Math.floor((diff % 60000) / 1000)).padStart(2, "0")}`;
-        const qt = document.getElementById("fullQuestTimer");
-        if (qt) qt.textContent = "Resets in: " + str;
-        const hs = document.getElementById("homeQuestResetShort");
-        if (hs) hs.textContent = "Resets in " + str;
-      };
-      tick();
-      resetTimerInterval = setInterval(tick, 1000);
-    }
-
-    function claimQuestReward(id) {
-      const key = getScopedKey(STORAGE_KEY_QUESTS);
-      let saved;
-      try { saved = JSON.parse(localStorage.getItem(key)); } catch { saved = null; }
-      const q = saved?.quests.find((x) => x.id === id);
-      if (!q || saved.completedIds.includes(id)) return;
-      const reward = applyLevelMultiplier(q.reward) * getActiveXpMultiplier();
-      userState.xp += reward;
-      saved.completedIds.push(id);
-      userState.claimedQuests[id] = true;
-      try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
-      saveState();
-      renderFullChallenges();
-      showToast(`🎯 Challenge claimed: +${reward} XP!`);
-    }
-
-    function useDailyFreeReroll() {
-      const today = new Date().toDateString();
-      if (userState.lastFreeRerollDate === today) return;
-      userState.lastFreeRerollDate = today;
-      userState.rerollCount++;
-      try { localStorage.removeItem(getScopedKey(STORAGE_KEY_QUESTS)); } catch {}
-      saveState();
-      renderFullChallenges();
-      showToast("🔄 Daily challenges rerolled!");
-    }
-
-    /* Full-Screen Leaderboard */
+    /* Leaderboard: only scores/XP > 0, Champion card in purple border, current user highlighted */
     function setFullLbMode(mode) {
       currentLbView = mode;
-      document.getElementById("fullLbTabGlobal")?.classList.toggle("is-active", mode === "global");
-      document.getElementById("fullLbTabGames")?.classList.toggle("is-active", mode === "games");
+      document.getElementById("bigLbBtnGlobal")?.classList.toggle("is-active", mode === "global");
+      document.getElementById("bigLbBtnGames")?.classList.toggle("is-active", mode === "games");
       buildFullLeaderboard();
     }
 
     function buildFullLeaderboard() {
-      const todayKey = new Date().toDateString();
-      const dailyKey = getScopedKey("arcade_daily_activity");
-      let daily;
-      try { daily = JSON.parse(localStorage.getItem(dailyKey)); } catch { daily = null; }
-      if (!daily || daily.date !== todayKey) {
-        daily = { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
-      }
-      daily.checkedLb = true;
-      try { localStorage.setItem(dailyKey, JSON.stringify(daily)); } catch {}
-
       const container = document.getElementById("fullLeaderboardContainer");
-      const onlyPos = Boolean(document.getElementById("lbOnlyPositiveToggle")?.checked);
       if (!container) return;
 
-      const render = (players) => {
-        const me = userState.username || "Guest";
-        players[me] = Math.max(Number(players[me]) || 0, userState.xp);
-        const sortedAll = Object.entries(players).map(([n, s]) => ({ n, s: Number(s) || 0 })).sort((a, b) => b.s - a.s);
-        const myIdx = sortedAll.findIndex((x) => x.n === me);
-        const champEl = document.getElementById("fullLbChampion");
-        if (champEl) champEl.textContent = `${sortedAll[0]?.n || "-"} (${(sortedAll[0]?.s || 0).toLocaleString()} XP)`;
-        const myRankEl = document.getElementById("fullLbMyRank");
-        if (myRankEl) myRankEl.textContent = myIdx >= 0 ? `#${myIdx + 1}` : "#-";
-        const gapEl = document.getElementById("fullLbGapAhead");
-        if (gapEl) {
-          if (myIdx > 0) gapEl.textContent = `${Math.max(0, sortedAll[myIdx - 1].s - sortedAll[myIdx].s).toLocaleString()} XP`;
-          else gapEl.textContent = myIdx === 0 ? "0 XP (1st)" : "-";
-        }
+      const defaultPlayers = { "Tommy;)": 1200, "Ludo": 950, "Gio09": 800 };
+      const me = userState.username || "Guest";
+      if (userState.xp > 0) {
+        defaultPlayers[me] = Math.max(Number(defaultPlayers[me]) || 0, userState.xp);
+      }
 
-        const filtered = onlyPos ? sortedAll.filter((x) => x.s > 0) : sortedAll;
-        container.innerHTML = "";
+      const sortedPositive = Object.entries(defaultPlayers)
+        .map(([n, s]) => ({ n, s: Number(s) || 0 }))
+        .filter((item) => item.s > 0)
+        .sort((a, b) => b.s - a.s);
 
-        if (currentLbView === "global") {
-          filtered.slice(0, 20).forEach((r, i) => {
-            const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
-            const row = document.createElement("div");
-            row.className = "ms-item-row";
-            if (r.n === me) row.style.borderColor = "var(--green-neon)";
-            row.innerHTML = `<strong>${medal} ${r.n}${r.n === me ? " (You)" : ""}</strong><strong style="color:var(--cyan);">${r.s.toLocaleString()} XP</strong>`;
-            container.appendChild(row);
-          });
-        } else {
-          Object.entries(window.globalRivals).forEach(([game, list]) => {
-            const myScore = Number(userState.bestScoresPerGame[game]) || 0;
-            const merged = [...list];
-            if (myScore > 0) merged.push({ n: me, s: myScore });
-            merged.sort((a, b) => b.s - a.s);
-            const topScore = merged[0]?.s || 0;
-            if (onlyPos && topScore <= 0 && myScore <= 0) return;
-
-            const box = document.createElement("div");
-            box.className = "ms-item-row";
-            box.style.flexDirection = "column";
-            box.style.alignItems = "stretch";
-            box.innerHTML = `<h4 style="color:var(--cyan);">${game}</h4>` + merged.slice(0, 3).map((r, i) => `<div style="display:flex; justify-content:space-between; font-size:0.76rem; margin-top:4px;"><span>#${i + 1} ${r.n}</span><strong>${r.s} pts</strong></div>`).join("");
-            container.appendChild(box);
-          });
-        }
-      };
-
-      if (isFirebaseActive && db) {
-        db.ref("users").once("value").then((snap) => {
-          const map = { "Tommy;)": 1200, "Ludo": 950, "Gio09": 800 };
-          if (snap.exists()) snap.forEach((c) => { const u = c.val(); if (u && !u.banned && u.username) map[u.username] = Number(u.xp) || 0; });
-          render(map);
-        }).catch(() => render({ "Tommy;)": 1200, "Ludo": 950, "Gio09": 800 }));
+      const champEl = document.getElementById("fullLbChampion");
+      const champXpEl = document.getElementById("fullLbChampionXp");
+      if (sortedPositive.length > 0) {
+        if (champEl) champEl.textContent = sortedPositive[0].n.toUpperCase();
+        if (champXpEl) champXpEl.textContent = `${sortedPositive[0].s.toLocaleString()} XP Totali`;
       } else {
-        render({ "Tommy;)": 1200, "Ludo": 950, "Gio09": 800 });
+        if (champEl) champEl.textContent = "-";
+        if (champXpEl) champXpEl.textContent = "0 XP Totali";
+      }
+
+      container.innerHTML = "";
+
+      if (currentLbView === "global") {
+        sortedPositive.forEach((r, i) => {
+          const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
+          const isMe = r.n === me && userState.xp > 0;
+          const row = document.createElement("div");
+          row.className = "ms-item-row";
+          if (isMe) {
+            row.style.border = "2px solid var(--purple-electric)";
+            row.style.background = "linear-gradient(90deg, rgba(163, 53, 255, 0.36), rgba(32, 230, 154, 0.16))";
+          }
+          row.innerHTML = `<strong style="color:${isMe ? "#ffffff" : "#f2f1fa"};">${medal} ${r.n}${isMe ? " ★ (Tu)" : ""}</strong><strong style="color:${isMe ? "var(--green-neon)" : "var(--cyan)"};">${r.s.toLocaleString()} XP</strong>`;
+          container.appendChild(row);
+        });
+      } else {
+        Object.entries(window.globalRivals).forEach(([game, list]) => {
+          const myScore = Number(userState.bestScoresPerGame[game]) || 0;
+          const merged = [...list];
+          if (myScore > 0) merged.push({ n: me, s: myScore });
+          const positiveList = merged.filter((item) => Number(item.s) > 0).sort((a, b) => b.s - a.s);
+          if (positiveList.length === 0) return;
+
+          const box = document.createElement("div");
+          box.className = "ms-item-row";
+          box.style.flexDirection = "column";
+          box.style.alignItems = "stretch";
+          box.innerHTML = `<h4 style="color:var(--cyan);">${game}</h4>` + positiveList.map((r, i) => {
+            const isMe = r.n === me && myScore > 0;
+            return `<div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-top:5px; padding:6px 10px; border-radius:8px; border:${isMe ? "1.5px solid var(--purple-electric)" : "1px solid transparent"}; background:${isMe ? "rgba(163,53,255,0.34)" : "rgba(9,13,28,0.5)"}; color:#fff;"><strong>#${i + 1} ${r.n}${isMe ? " ★ (Tu)" : ""}</strong><strong style="color:${isMe ? "var(--green-neon)" : "var(--cyan)"};">${r.s} pts</strong></div>`;
+          }).join("");
+          container.appendChild(box);
+        });
       }
     }
 
-    /* Full-Screen Games View */
     function selectFullGameCat(cat, btn) {
       fullGameCat = cat;
       document.querySelectorAll("#fullGamesTabs .ms-tab").forEach((b) => b.classList.remove("is-active"));
@@ -2953,7 +2849,6 @@
       });
     }
 
-    /* Pop-up Catalog Render */
     function renderCatalog(filter = "all") {
       const grid = document.getElementById("catalogGrid");
       if (!grid) return;
@@ -2994,9 +2889,9 @@
       if (!userState.ratings[id]) {
         const bonus = applyLevelMultiplier(50);
         userState.xp += bonus;
-        showToast(`⭐ Rated ${val}/5! +${bonus} XP bonus`);
+        showToast(`⭐ Voto ${val}/5 salvato! +${bonus} XP bonus`);
       } else {
-        showToast(`⭐ Rating updated to ${val}/5`);
+        showToast(`⭐ Voto aggiornato a ${val}/5`);
       }
       userState.ratings[id] = val;
       userState.achievements.firstVote = true;
@@ -3005,7 +2900,6 @@
       if (currentView === "games") renderFullGames();
     }
 
-    /* Avatar & Profile Functions */
     function renderAvatarInto(container, isBig = false, isHeader = false) {
       if (!container) return;
       const val = userState.avatar || "Image/Profilo1.jpg";
@@ -3043,9 +2937,7 @@
       reader.readAsDataURL(file);
     }
 
-    /* Custom Canvas Charts for Full-Screen Profile */
     function drawProfileCharts() {
-      // 1. Donut Chart: Wins vs Other Matches / Losses
       const donutCanvas = document.getElementById("chartWinsDonut");
       if (donutCanvas) {
         const ctx = donutCanvas.getContext("2d");
@@ -3055,7 +2947,7 @@
         const otherMatches = Math.max(0, (userState.gamesPlayed || 0) - totalWins);
         const total = Math.max(1, totalWins + otherMatches);
         const winAngle = (totalWins / total) * Math.PI * 2;
-        const cx = w / 2, cy = h / 2 + 6, r = 64;
+        const cx = w / 2, cy = h / 2 + 6, r = 62;
 
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -3070,18 +2962,17 @@
         ctx.stroke();
 
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 15px Inter, sans-serif";
+        ctx.font = "bold 14px Inter, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(`${totalWins}W / ${otherMatches}O`, cx, cy + 5);
+        ctx.fillText(`${totalWins}V / ${otherMatches}A`, cx, cy + 5);
 
         ctx.font = "11px Inter, sans-serif";
         ctx.fillStyle = "#20e69a";
-        ctx.fillText("● Vittorie", cx - 55, 18);
+        ctx.fillText("● Vittorie", cx - 55, 16);
         ctx.fillStyle = "#ff3b5c";
-        ctx.fillText("● Altre/Sconfitte", cx + 55, 18);
+        ctx.fillText("● Altre/Sconfitte", cx + 55, 16);
       }
 
-      // 2. Line + Area Chart: Level Progression (Lv. 1 -> Current)
       const lineCanvas = document.getElementById("chartLevelLine");
       if (lineCanvas) {
         const ctx = lineCanvas.getContext("2d");
@@ -3089,7 +2980,7 @@
         ctx.clearRect(0, 0, w, h);
         const curLvl = Math.floor(userState.xp / 300) + 1;
         const ptsCount = Math.min(8, Math.max(2, curLvl));
-        const padL = 36, padR = 20, padT = 28, padB = 34;
+        const padL = 34, padR = 20, padT = 26, padB = 34;
         const plotW = w - padL - padR, plotH = h - padT - padB;
 
         ctx.strokeStyle = "rgba(146,150,170,0.16)";
@@ -3135,7 +3026,6 @@
         ctx.fillText(`Attuale (Lv.${curLvl})`, w - padR, h - 10);
       }
 
-      // 3. Bar Chart: Estimated Time Distribution Across Games (min)
       const barCanvas = document.getElementById("chartGameTimeBar");
       if (barCanvas) {
         const ctx = barCanvas.getContext("2d");
@@ -3199,7 +3089,6 @@
       setT("profKpiWinrate", `${winrate}%`);
       setT("profKpiBooster", `${getActiveXpMultiplier()}x`);
 
-      // Most Played Games (Top 3-5, play count + wins/best score + launch button, NO estimated time)
       const mpContainer = document.getElementById("mostPlayedList");
       if (mpContainer) {
         const sortedPlayed = Object.entries(userState.playsPerGame || {})
@@ -3232,7 +3121,19 @@
       drawProfileCharts();
     }
 
-    /* Full-Screen Settings Functions */
+    function renderPrivacyView() {
+      userState.privacyAccepted = true;
+      const toggle = document.getElementById("privacyPolicyToggle");
+      const statusTxt = document.getElementById("privacyConsentStatusText");
+      const topPill = document.getElementById("privacyTopStatusPill");
+      if (toggle) { toggle.checked = true; toggle.disabled = true; }
+      if (statusTxt) {
+        statusTxt.textContent = "Accettata (Bloccata)";
+        statusTxt.style.color = "var(--green-neon)";
+      }
+      if (topPill) topPill.textContent = "CONSENSO ACCETTATO · NON RIMUOVIBILE";
+    }
+
     function setLanguage(lang) {
       userState.settings.lang = lang === "en" ? "en" : "it";
       saveState();
@@ -3326,30 +3227,15 @@
       reader.readAsText(file);
     }
 
-    function resetDailyQuestsSafe() {
-      const btn = document.getElementById("btnResetDailyQuests");
-      if (btn && btn.dataset.armed !== "1") {
-        btn.dataset.armed = "1";
-        btn.textContent = "Conferma Reset Sfide";
-        setTimeout(() => { if (btn) { btn.dataset.armed = ""; btn.textContent = "Reset Quests"; } }, 4000);
-        return;
-      }
-      if (btn) { btn.dataset.armed = ""; btn.textContent = "Reset Quests"; }
-      try { localStorage.removeItem(getScopedKey(STORAGE_KEY_QUESTS)); } catch {}
-      userState.claimedQuests = {};
-      saveState();
-      showToast("✅ Sfide giornaliere azzerate.");
-    }
-
     function resetLocalDataSafe() {
       const btn = document.getElementById("btnResetLocalData");
       if (btn && btn.dataset.armed !== "1") {
         btn.dataset.armed = "1";
         btn.textContent = "Conferma Reset Locale";
-        setTimeout(() => { if (btn) { btn.dataset.armed = ""; btn.textContent = "Reset Local"; } }, 4000);
+        setTimeout(() => { if (btn) { btn.dataset.armed = ""; btn.textContent = "Reset Locale"; } }, 4000);
         return;
       }
-      if (btn) { btn.dataset.armed = ""; btn.textContent = "Reset Local"; }
+      if (btn) { btn.dataset.armed = ""; btn.textContent = "Reset Locale"; }
       userState = normalizeState(defaultState);
       try { localStorage.removeItem("mastersabba_arcade_v2"); } catch {}
       saveState();
@@ -3358,48 +3244,109 @@
       showToast("✅ Dati locali ripristinati.");
     }
 
-    /* Auth & Account */
     function showAuthUI(loggedIn) {
       const authSec = document.getElementById("fullAuthSection");
       const userSec = document.getElementById("fullUserSection");
       if (authSec) authSec.style.display = loggedIn ? "none" : "flex";
       if (userSec) userSec.style.display = loggedIn ? "flex" : "none";
+      syncAccountProfileModal();
     }
 
     function toggleFullAuthMode() {
       fullAuthRegisterMode = !fullAuthRegisterMode;
       document.getElementById("fullUsername").style.display = fullAuthRegisterMode ? "block" : "none";
       document.getElementById("fullPrivacyContainer").style.display = fullAuthRegisterMode ? "flex" : "none";
-      document.getElementById("fullBtnSubmit").textContent = fullAuthRegisterMode ? "Create Account" : "Sign In";
-      document.getElementById("fullToggleAuthBtn").textContent = fullAuthRegisterMode ? "Sign In" : "Create Account";
+      document.getElementById("fullBtnSubmit").textContent = fullAuthRegisterMode ? "Crea Account" : "Accedi";
+      document.getElementById("fullToggleAuthBtn").textContent = fullAuthRegisterMode ? "Accedi" : "Crea Account";
       document.getElementById("fullAuthError").textContent = "";
+    }
+
+    function toggleApmAuthMode() {
+      apmRegisterMode = !apmRegisterMode;
+      document.getElementById("apmTitle").textContent = apmRegisterMode ? "📝 Registrati" : "🔐 Accedi";
+      document.getElementById("apmUsername").style.display = apmRegisterMode ? "block" : "none";
+      document.getElementById("apmPrivacyBox").style.display = apmRegisterMode ? "flex" : "none";
+      document.getElementById("apmSubmitBtn").textContent = apmRegisterMode ? "Registrati" : "Accedi";
+      document.getElementById("apmSwitchPrompt").textContent = apmRegisterMode ? "Hai già un account?" : "Non hai un account?";
+      document.getElementById("apmSwitchLink").textContent = apmRegisterMode ? "Accedi" : "Registrati";
+      document.getElementById("apmError").textContent = "";
+    }
+
+    function handleApmAuth() {
+      const email = document.getElementById("apmEmail").value.trim();
+      const pass = document.getElementById("apmPassword").value.trim();
+      const uname = document.getElementById("apmUsername").value.trim();
+      const privChecked = Boolean(document.getElementById("apmPrivacyConsent")?.checked);
+      const err = document.getElementById("apmError");
+      err.textContent = "";
+
+      if (!email || !pass) { err.textContent = "Inserisci email e password."; return; }
+      if (apmRegisterMode) {
+        if (!uname) { err.textContent = "Inserisci un nome utente."; return; }
+        if (!privChecked) {
+          err.textContent = "Devi accettare l'Informativa Privacy per creare l'account.";
+          return;
+        }
+        userState.privacyAccepted = true;
+      }
+      if (!isFirebaseActive || !auth) { err.textContent = "Firebase non disponibile."; return; }
+
+      if (apmRegisterMode) {
+        auth.createUserWithEmailAndPassword(email, pass).then((cred) => {
+          currentUser = cred.user;
+          userState.username = uname;
+          userState.privacyAccepted = true;
+          db.ref("users/" + cred.user.uid).set(userState).catch(() => {});
+          showAuthUI(true); saveState();
+          showToast("🎉 Account creato!");
+        }).catch((e) => err.textContent = e.message);
+      } else {
+        auth.signInWithEmailAndPassword(email, pass).then((cred) => {
+          currentUser = cred.user;
+          showToast("✅ Accesso effettuato!");
+        }).catch(() => err.textContent = "Credenziali non valide.");
+      }
+    }
+
+    function handleApmForgotPassword() {
+      const email = document.getElementById("apmEmail").value.trim();
+      if (!email || !auth) { showToast("Inserisci prima la tua email."); return; }
+      auth.sendPasswordResetEmail(email).then(() => showToast("✉️ Email di recupero inviata!")).catch((e) => showToast(e.message));
     }
 
     function handleFullAuthAction() {
       const email = document.getElementById("fullEmail").value.trim();
       const pass = document.getElementById("fullPassword").value.trim();
       const uname = document.getElementById("fullUsername").value.trim();
+      const privChecked = Boolean(document.getElementById("fullPrivacyConsent")?.checked);
       const err = document.getElementById("fullAuthError");
       err.textContent = "";
-      if (!email || !pass) { err.textContent = "Enter email and password."; return; }
-      if (fullAuthRegisterMode && (!uname || !document.getElementById("fullPrivacyConsent").checked)) {
-        err.textContent = "Enter username and accept Privacy Policy."; return;
+
+      if (!email || !pass) { err.textContent = "Inserisci email e password."; return; }
+      if (fullAuthRegisterMode) {
+        if (!uname) { err.textContent = "Inserisci uno username."; return; }
+        if (!privChecked) {
+          err.textContent = "Devi accettare l'Informativa Privacy per creare l'account.";
+          return;
+        }
+        userState.privacyAccepted = true;
       }
-      if (!isFirebaseActive || !auth) { err.textContent = "Firebase unavailable."; return; }
+      if (!isFirebaseActive || !auth) { err.textContent = "Firebase non disponibile."; return; }
 
       if (fullAuthRegisterMode) {
         auth.createUserWithEmailAndPassword(email, pass).then((cred) => {
           currentUser = cred.user;
           userState.username = uname;
+          userState.privacyAccepted = true;
           db.ref("users/" + cred.user.uid).set(userState).catch(() => {});
           showAuthUI(true); saveState();
-          showToast("🎉 Account created!");
+          showToast("🎉 Account creato!");
         }).catch((e) => err.textContent = e.message);
       } else {
         auth.signInWithEmailAndPassword(email, pass).then((cred) => {
           currentUser = cred.user;
-          showToast("✅ Signed in!");
-        }).catch(() => err.textContent = "Invalid credentials.");
+          showToast("✅ Accesso effettuato!");
+        }).catch(() => err.textContent = "Credenziali non valide.");
       }
     }
 
@@ -3409,12 +3356,22 @@
       userState = normalizeState(defaultState);
       try { localStorage.removeItem("mastersabba_arcade_v2"); } catch {}
       showAuthUI(false); updateUI();
-      showToast("Signed out.");
+      showToast("Disconnesso.");
+    }
+
+    function updateUsernameFromModal(val) {
+      const clean = String(val || "").trim();
+      if (clean) {
+        userState.username = clean;
+        userState.achievements.customProfile = true;
+        saveState();
+        showToast("Nome utente aggiornato!");
+      }
     }
 
     function updateFullUsername() {
       const val = document.getElementById("fullUsernameInput").value.trim();
-      if (val) { userState.username = val; userState.achievements.customProfile = true; saveState(); showToast("Username updated!"); }
+      if (val) { userState.username = val; userState.achievements.customProfile = true; saveState(); showToast("Username aggiornato!"); }
     }
 
     function exportData() {
@@ -3425,17 +3382,16 @@
     }
 
     async function forzaRichiestaNotifiche() {
-      if (!("Notification" in window)) { showToast("Notifications not supported."); return; }
+      if (!("Notification" in window)) { showToast("Notifiche non supportate."); return; }
       const p = await Notification.requestPermission();
-      showToast(p === "granted" ? "🔔 Push notifications enabled!" : "Notifications denied.");
+      showToast(p === "granted" ? "🔔 Notifiche push attivate!" : "Notifiche non consentite.");
     }
 
     function triggerAppInstall() {
       if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-      else showToast("Use browser menu -> Add to Home Screen.");
+      else showToast("Usa il menu del browser -> Aggiungi a schermata Home.");
     }
 
-    /* Full-Screen Supporto & Bot Functions */
     function toggleFullBugForm() {
       const f = document.getElementById("fullBugReportForm");
       const inp = document.getElementById("fullChatInputGroup");
@@ -3470,11 +3426,11 @@
       inp.value = "";
       setTimeout(() => {
         const l = txt.toLowerCase();
-        if (l.includes("xp")) appendFullChat("Earn XP by winning games, completing daily challenges, spinning the 24H wheel, or winning the Weekly Tournament (+20,000 XP)!", "bot");
-        else if (l.includes("game") || l.includes("suggest") || l.includes("gioco")) {
+        if (l.includes("xp")) appendFullChat("Ottieni XP vincendo partite, girando la Ruota 24H o giocando il gioco del Torneo Attivo!", "bot");
+        else if (l.includes("gioco") || l.includes("consiglia") || l.includes("game")) {
           const list = Object.values(gameDataMap).map((g) => g.title);
-          appendFullChat(`Try playing ${list[Math.floor(Math.random() * list.length)]} right now!`, "bot");
-        } else appendFullChat(`Level ${Math.floor(userState.xp / 300) + 1} · ${userState.xp.toLocaleString()} XP. Click "Report Bug" if you need support!`, "bot");
+          appendFullChat(`Ti consiglio di provare subito ${list[Math.floor(Math.random() * list.length)]}!`, "bot");
+        } else appendFullChat(`Sei a Livello ${Math.floor(userState.xp / 300) + 1} con ${userState.xp.toLocaleString()} XP. Usa "Segnala Bug" se hai bisogno di aiuto.`, "bot");
       }, 280);
     }
 
@@ -3485,16 +3441,15 @@
       const fd = new FormData(form);
       fd.append("access_key", "6e6208b4-87b9-4d2b-9786-686f4b0c32e7");
       fd.append("player_username", userState.username);
-      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+      if (btn) { btn.disabled = true; btn.textContent = "Invio..."; }
       try {
         const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
-        if (res.ok) { showToast("✉️ Bug report sent!"); form.reset(); toggleFullBugForm(); }
-        else showToast("❌ Failed to send report.");
-      } catch { showToast("❌ Network error."); }
-      if (btn) { btn.disabled = false; btn.textContent = "Send Bug Report"; }
+        if (res.ok) { showToast("✉️ Segnalazione inviata!"); form.reset(); toggleFullBugForm(); }
+        else showToast("❌ Invio non riuscito.");
+      } catch { showToast("❌ Errore di rete."); }
+      if (btn) { btn.disabled = false; btn.textContent = "Invia Segnalazione"; }
     }
 
-    /* Admin Modal Functions */
     function handleLogoClick() {
       logoClickCount++;
       clearTimeout(logoClickTimer);
@@ -3506,18 +3461,18 @@
       if (document.getElementById("adminPass").value.trim() === "ciabattinaio01" && document.getElementById("adminPin").value.trim() === "5319") {
         document.getElementById("adminAuthSection").style.display = "none";
         document.getElementById("adminSecondAuthSection").style.display = "flex";
-      } else { showToast("⚠️ Invalid admin credentials."); }
+      } else { showToast("⚠️ Credenziali admin non valide."); }
     }
 
     function verifyFinalPin() {
       if (document.getElementById("adminSecondPin").value.trim() === atob("NTYxMjA4NTQyNjc5ODA2")) {
         document.getElementById("adminSecondAuthSection").style.display = "none";
         document.getElementById("adminPanelSection").style.display = "flex";
-        showToast("🔴 Admin Terminal Unlocked.");
-      } else { showToast("⚠️ Invalid final PIN."); }
+        showToast("🔴 Terminale Admin sbloccato.");
+      } else { showToast("⚠️ PIN finale non valido."); }
     }
 
-    function adminAddXP(n) { userState.xp += n; saveState(); showToast(`⚡ Injected +${n.toLocaleString()} XP`); }
+    function adminAddXP(n) { userState.xp += n; saveState(); showToast(`⚡ Aggiunti +${n.toLocaleString()} XP`); }
     function adminModifyXP(action) {
       const target = document.getElementById("adminTargetUser").value.trim().toLowerCase();
       const amt = parseInt(document.getElementById("adminXpAmount").value, 10) || 0;
@@ -3527,7 +3482,7 @@
           const prev = Number(c.val().xp) || 0;
           const next = action === "add" ? prev + amt : action === "remove" ? Math.max(0, prev - amt) : 0;
           db.ref("users/" + c.key).update({ xp: next });
-          showToast(`💎 Updated ${target} to ${next} XP`);
+          showToast(`💎 Aggiornato ${target} a ${next} XP`);
         }
       })).catch(() => {});
     }
@@ -3537,34 +3492,36 @@
       db.ref("users").once("value").then((s) => s.forEach((c) => {
         if (c.val().username?.toLowerCase() === target) {
           db.ref("users/" + c.key).update({ banned: ban });
-          showToast(ban ? `🚫 Banned ${target}` : `✅ Unbanned ${target}`);
+          showToast(ban ? `🚫 Bannato ${target}` : `✅ Sbannato ${target}`);
         }
       })).catch(() => {});
     }
     function sendInAppOnly() {
       const msg = document.getElementById("adminMsgInApp").value.trim();
       if (!msg || !db) return;
-      db.ref("broadcast").set({ title: "📢 Hub Announcement", message: msg, timestamp: Date.now() }).catch(() => {});
+      db.ref("broadcast").set({ title: "📢 Avviso Hub", message: msg, timestamp: Date.now() }).catch(() => {});
       document.getElementById("adminMsgInApp").value = "";
-      showToast("📢 Broadcast sent!");
+      showToast("📢 Avviso inviato!");
     }
     function adminSetTournamentGame() {
       const g = document.getElementById("adminGameSelector").value;
       try { localStorage.setItem("forced_tournament_game", g); } catch {}
       window.forcedTournamentGame = g;
       if (db) db.ref("settings/forcedTournament").set(g).catch(() => {});
-      setHeroGame(findGameIdByTitle(g), true);
-      showToast(`⚔️ Tournament set to ${g}`);
+      const tid = findGameIdByTitle(g);
+      activeHeroGameId = tid;
+      setHeroGame(tid, true);
+      updateUI();
+      showToast(`⚔️ Torneo impostato su ${g}`);
     }
     function adminCreateCode() {
       const c = document.getElementById("newPromoCode").value.trim().toUpperCase();
       const v = parseInt(document.getElementById("newPromoVal").value, 10);
       if (!c || !v || !db) return;
       db.ref("promoCodes/" + c).set({ xp: v, singleUse: true, createdAt: Date.now() }).catch(() => {});
-      showToast(`🔑 Promo ${c} (+${v} XP) created!`);
+      showToast(`🔑 Promo ${c} (+${v} XP) creata!`);
     }
 
-    /* Master UI Sync */
     function updateUI() {
       const xp = userState.xp;
       const lvl = Math.floor(xp / 300) + 1;
@@ -3591,11 +3548,11 @@
       renderAvatarInto(document.getElementById("headerAvatarContent"), false, true);
       renderAvatarInto(document.getElementById("dashAvatarWrap"), false, false);
 
-      const isOnline = navigator.onLine && isFirebaseActive;
+      const isOnline = navigator.onLine && (isFirebaseActive || Boolean(currentUser));
       const connDot = document.getElementById("headerConnectionDot");
       if (connDot) {
         connDot.classList.toggle("is-offline", !isOnline);
-        connDot.title = isOnline ? "Online" : "Offline / Locale";
+        connDot.title = isOnline ? "Online" : "Offline";
       }
 
       setText("homeLevelText", `Level ${lvl}`);
@@ -3615,7 +3572,7 @@
       let fav = "Non Fidarti", maxP = 0;
       Object.entries(userState.playsPerGame).forEach(([g, p]) => { if (p > maxP) { maxP = p; fav = g; } });
       setText("cardTopGame", fav);
-      setText("cardTopPlays", `${maxP} plays`);
+      setText("cardTopPlays", `${maxP} partite`);
       const favId = findGameIdByTitle(fav);
       const favGame = gameDataMap[favId] || gameDataMap["non-fidarti"];
       const topImg = document.getElementById("topPlayedImg");
@@ -3635,10 +3592,10 @@
       const trWins = Number(userState.winsPerGame["Tris Battle"]) || 0;
       const labRuns = Number(userState.playsPerGame["Neural Glitch"]) || 0;
 
-      setText("act-code-breaker", `${cbWins} wins`);
-      setText("act-free-key", `${fkWins} wins`);
-      setText("act-tris", `${trWins} wins`);
-      setText("act-lab", `${labRuns} runs`);
+      setText("act-code-breaker", `${cbWins} vittorie`);
+      setText("act-free-key", `${fkWins} vittorie`);
+      setText("act-tris", `${trWins} vittorie`);
+      setText("act-lab", `${labRuns} run`);
 
       const setW = (id, w) => { const el = document.getElementById(id); if (el) el.style.width = w; };
       setW("actbar-code-breaker", Math.min(100, 15 + cbWins * 15) + "%");
@@ -3665,14 +3622,14 @@
 
       const hackBtn = document.getElementById("full_btn_shop_hacker");
       if (hackBtn && userState.inventory.title_hacker) {
-        hackBtn.textContent = "UNLOCKED";
+        hackBtn.textContent = "SBLOCCATO";
         hackBtn.disabled = true;
       }
 
       ["matrix", "synthwave", "gold"].forEach((tKey) => {
         const b = document.getElementById("full_btn_theme_" + tKey);
         if (b && userState.inventory["theme_" + tKey]) {
-          b.textContent = userState.activeTheme === tKey ? "EQUIPPED" : "EQUIP";
+          b.textContent = userState.activeTheme === tKey ? "ATTIVO" : "EQUIPAGGIA";
         }
       });
 
@@ -3698,26 +3655,28 @@
       const cd = 86400000;
       const wheelSub = document.getElementById("homeWheelStatus");
       const notifWheel = document.getElementById("notifWheelSub");
+      const wheelCd = document.getElementById("homeWheelCountdown");
       if (userState.lastGachaClaim && Date.now() - userState.lastGachaClaim < cd) {
         const rem = cd - (Date.now() - userState.lastGachaClaim);
-        const txt = `Next spin in ${Math.floor(rem / 3600000)}h ${Math.floor((rem % 3600000) / 60000)}m`;
-        if (wheelSub) wheelSub.textContent = txt;
-        if (notifWheel) notifWheel.textContent = txt;
+        const remStr = `${Math.floor(rem / 3600000)}h ${Math.floor((rem % 3600000) / 60000)}m`;
+        if (wheelSub) wheelSub.textContent = `Prossimo giro tra ${remStr}`;
+        if (notifWheel) notifWheel.textContent = `Prossimo giro tra ${remStr}`;
+        if (wheelCd) wheelCd.textContent = remStr;
       } else {
-        if (wheelSub) wheelSub.textContent = "Free spin ready · Win up to +5,000 XP or 3x Booster";
-        if (notifWheel) notifWheel.textContent = "Your daily spin is ready!";
+        if (wheelSub) wheelSub.textContent = "Giro gratuito pronto · Vinci fino a +5.000 XP o Booster 3x";
+        if (notifWheel) notifWheel.textContent = "Il tuo giro giornaliero è pronto!";
+        if (wheelCd) wheelCd.textContent = "Pronto ora";
       }
 
       const tourneyTitle = getActiveTournamentGame();
-      setText("notifTourneyTitle", `Weekly Tournament: ${tourneyTitle}`);
+      setText("notifTourneyTitle", `Torneo Settimanale: ${tourneyTitle}`);
       setHeroGame(activeHeroGameId, activeHeroGameId === findGameIdByTitle(tourneyTitle));
     }
 
     function setupNavigation() {
       document.querySelectorAll("#sidebarNav .nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const nav = btn.dataset.nav;
-          switchView(nav);
+          switchView(btn.dataset.nav);
         });
       });
 
@@ -3729,10 +3688,12 @@
         const idx = userState.bookmarks.indexOf(activeHeroGameId);
         if (idx >= 0) {
           userState.bookmarks.splice(idx, 1);
-          showToast("Removed from saved collection");
+          savedFirstCollection = false;
+          showToast("Rimosso dai salvati");
         } else {
           userState.bookmarks.unshift(activeHeroGameId);
-          showToast("★ Saved to collection!");
+          savedFirstCollection = true;
+          showToast("★ Salvato in collezione!");
         }
         saveState();
       });
@@ -3805,7 +3766,7 @@
             const remote = snap.val();
             if (remote.banned) {
               handleLogout();
-              showToast("🚫 Account suspended.");
+              showToast("🚫 Account sospeso.");
               return;
             }
             userState = normalizeState({ ...userState, ...remote });
@@ -3813,13 +3774,11 @@
             applyTranslations();
             applyBehaviorClasses();
             updateUI();
-            renderFullChallenges();
           }, () => {});
         } else {
           currentUser = null;
           showAuthUI(false);
           updateUI();
-          renderFullChallenges();
         }
       });
     }
@@ -3833,7 +3792,7 @@
       activeHeroGameId = tourneyId;
       setHeroGame(tourneyId, true);
       updateUI();
-      renderFullChallenges();
+      renderPrivacyView();
       startTimers();
       initFirebaseListeners();
     });

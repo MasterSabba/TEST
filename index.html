@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,11 +52,11 @@
 
     /* ===================== SIDEBAR ===================== */
     .sidebar {
-      width: 214px;
-      flex: 0 0 214px;
-      background: linear-gradient(180deg, #070a17 0%, #090d1c 100%);
+      width: 222px;
+      flex: 0 0 222px;
+      background: linear-gradient(180deg, #050610 0%, #070a17 22%, #090d1c 100%);
       border-right: 1px solid rgba(163, 53, 255, 0.22);
-      padding: 12px 14px 16px;
+      padding: 14px 15px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -66,14 +66,15 @@
       z-index: 20;
     }
 
-    /* LOGO MASTER SABBA GRANDE */
+    /* LOGO MASTER SABBA FUSO CON LO SFONDO */
     .brand-emblem {
       display: flex;
       justify-content: center;
       align-items: center;
       width: 100%;
-      height: 104px;
-      margin-bottom: 10px;
+      height: 112px;
+      margin-bottom: 8px;
+      position: relative;
       overflow: hidden;
     }
 
@@ -81,9 +82,12 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transform: scale(1.28);
+      transform: scale(1.24);
       display: block;
-      filter: drop-shadow(0 0 16px rgba(163, 53, 255, 0.7));
+      mix-blend-mode: lighten;
+      -webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 56%, transparent 98%);
+      mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 56%, transparent 98%);
+      filter: contrast(1.08) drop-shadow(0 0 18px rgba(163, 53, 255, 0.65));
     }
 
     .brand-logo-fallback {
@@ -112,24 +116,27 @@
       color: #ffffff;
     }
 
+    /* MENU DISTRIBUITO PER RIEMPIRE L'ALTEZZA */
     .nav-list {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      justify-content: space-evenly;
+      gap: 6px;
       flex: 1;
+      padding: 8px 0;
     }
 
     .nav-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       width: 100%;
-      padding: 8px 11px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 11px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 500;
       cursor: pointer;
       text-align: left;
@@ -137,74 +144,99 @@
     }
 
     .nav-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       flex-shrink: 0;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.8;
+      stroke-width: 1.85;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
     .nav-btn:hover {
       color: var(--text-main);
-      background: rgba(163, 53, 255, 0.08);
+      background: rgba(163, 53, 255, 0.09);
     }
 
     .nav-btn.is-active {
       color: #ffffff;
-      background: linear-gradient(90deg, rgba(132, 40, 232, 0.55) 0%, rgba(163, 53, 255, 0.22) 100%);
+      background: linear-gradient(90deg, rgba(132, 40, 232, 0.58) 0%, rgba(163, 53, 255, 0.24) 100%);
       border-color: var(--purple-electric);
       box-shadow:
-        0 0 16px rgba(163, 53, 255, 0.45),
+        0 0 18px rgba(163, 53, 255, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
+    /* LIVELLO CON FOTO PROFILO1 IN BASSO */
     .sidebar-footer {
       border-top: 1px solid rgba(146, 150, 170, 0.16);
-      padding-top: 12px;
+      padding-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .level-row {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
     }
 
-    .level-badge-icon {
-      width: 32px;
-      height: 32px;
+    .level-avatar-ring {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #a335ff, #4c1d95);
-      border: 1.5px solid rgba(208, 45, 255, 0.75);
-      box-shadow: 0 0 12px rgba(163, 53, 255, 0.5);
+      padding: 2px;
+      background: linear-gradient(135deg, var(--purple-electric), var(--magenta));
+      box-shadow: 0 0 12px rgba(163, 53, 255, 0.55);
+      flex-shrink: 0;
+      overflow: hidden;
       display: grid;
       place-items: center;
-      flex-shrink: 0;
     }
 
-    .level-badge-icon svg {
-      width: 16px;
-      height: 16px;
-      fill: #ffffff;
+    .level-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .level-avatar-fallback {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffffff;
     }
 
     .level-meta {
       display: flex;
       flex-direction: column;
-      line-height: 1.2;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .level-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .level-meta strong {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--text-main);
     }
 
-    .level-meta span {
+    .level-pct-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #d8b4fe;
+    }
+
+    .level-meta span.xp-detail {
       font-size: 0.68rem;
       color: var(--text-muted);
     }
@@ -219,7 +251,7 @@
 
     .xp-fill {
       height: 100%;
-      width: 82%;
+      width: 83%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
       box-shadow: 0 0 10px rgba(208, 45, 255, 0.65);
@@ -229,9 +261,11 @@
     .main-area {
       flex: 1;
       min-width: 0;
+      min-height: 100vh;
       padding: 16px 22px 20px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 14px;
     }
 
@@ -241,6 +275,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-shrink: 0;
     }
 
     .welcome-box {
@@ -263,7 +298,7 @@
     }
 
     .welcome-name {
-      font-size: 1.38rem;
+      font-size: 1.4rem;
       font-weight: 800;
       line-height: 1.1;
     }
@@ -280,7 +315,7 @@
     }
 
     .search-bar {
-      width: 350px;
+      width: 360px;
       max-width: 42%;
       display: flex;
       align-items: center;
@@ -411,7 +446,7 @@
       position: absolute;
       top: 48px;
       right: 44px;
-      width: 260px;
+      width: 265px;
       background: #0d1226;
       border: 1px solid var(--border-glow);
       border-radius: 12px;
@@ -446,12 +481,13 @@
       font-size: 0.68rem;
     }
 
-    /* ===================== GRID STRUCTURE ===================== */
+    /* ===================== GRID STRUCTURE (FULL HEIGHT) ===================== */
     .top-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.82fr) minmax(305px, 1fr);
+      grid-template-columns: minmax(0, 1.82fr) minmax(310px, 1fr);
       gap: 14px;
       align-items: stretch;
+      flex: 1.05;
     }
 
     .bottom-grid {
@@ -459,7 +495,7 @@
       grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.04fr);
       gap: 14px;
       align-items: stretch;
-      flex: 1;
+      flex: 1.15;
     }
 
     .col-stack {
@@ -467,22 +503,31 @@
       flex-direction: column;
       gap: 14px;
       min-width: 0;
+      height: 100%;
     }
 
     .panel {
       background: linear-gradient(180deg, rgba(11, 16, 34, 0.95) 0%, rgba(9, 13, 28, 0.97) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: 13px;
-      padding: 14px 16px;
+      padding: 15px 17px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel.is-grow {
+      flex: 1;
     }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
     }
 
     .section-title {
@@ -509,14 +554,14 @@
       text-decoration: underline;
     }
 
-    /* ===================== BANNER TORNEO ATTIVO ===================== */
+    /* ===================== ACTIVE TOURNAMENT BANNER ===================== */
     .hero-banner {
       position: relative;
       border-radius: 14px;
       border: 1px solid rgba(163, 53, 255, 0.48);
       overflow: hidden;
-      min-height: 277px;
-      padding: 18px 20px;
+      min-height: 282px;
+      padding: 20px 22px;
       display: flex;
       justify-content: space-between;
       align-items: stretch;
@@ -542,7 +587,7 @@
       inset: 0;
       z-index: 1;
       background:
-        linear-gradient(90deg, rgba(5, 6, 16, 0.93) 0%, rgba(5, 6, 16, 0.55) 52%, rgba(5, 6, 16, 0.78) 100%),
+        linear-gradient(90deg, rgba(5, 6, 16, 0.93) 0%, rgba(5, 6, 16, 0.52) 52%, rgba(5, 6, 16, 0.78) 100%),
         linear-gradient(180deg, rgba(5, 6, 16, 0.15) 0%, rgba(5, 6, 16, 0.85) 100%);
       pointer-events: none;
     }
@@ -553,7 +598,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      max-width: 380px;
+      max-width: 375px;
       flex: 1;
     }
 
@@ -588,35 +633,12 @@
       border-radius: 6px;
     }
 
-    /* TIMER COMPATTO NELLA BARRA SUPERIORE */
-    .tourney-timer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.66rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: #f2f1fa;
-      background: rgba(5, 6, 16, 0.72);
-      border: 1px solid rgba(163, 53, 255, 0.45);
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    .tourney-timer-pill svg {
-      width: 12px;
-      height: 12px;
-      stroke: var(--cyan);
-      fill: none;
-      stroke-width: 2.2;
-    }
-
     .hero-title-block {
       margin: 10px 0 8px;
     }
 
     .hero-title {
-      font-size: 2.15rem;
+      font-size: 2.22rem;
       font-weight: 900;
       line-height: 0.96;
       letter-spacing: 0.03em;
@@ -640,15 +662,15 @@
 
     .hero-genre {
       margin-top: 8px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #e4e6f5;
     }
 
     .hero-desc {
-      margin-top: 5px;
-      font-size: 0.72rem;
-      line-height: 1.4;
+      margin-top: 6px;
+      font-size: 0.74rem;
+      line-height: 1.42;
       color: #b4b9cf;
     }
 
@@ -656,14 +678,14 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .launch-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 20px;
+      padding: 11px 22px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.24);
       background: linear-gradient(90deg, var(--purple) 0%, var(--magenta) 100%);
@@ -682,8 +704,8 @@
     }
 
     .bookmark-btn {
-      width: 38px;
-      height: 38px;
+      width: 39px;
+      height: 39px;
       border-radius: 10px;
       border: 1px solid rgba(163, 53, 255, 0.45);
       background: rgba(9, 13, 28, 0.82);
@@ -701,17 +723,17 @@
       box-shadow: 0 0 14px rgba(208, 45, 255, 0.5);
     }
 
-    /* MISSION PROGRESS PANEL */
+    /* MISSION PROGRESS PANEL WITH TIME LEFT TIMER */
     .mission-card {
       position: relative;
       z-index: 2;
-      width: 178px;
-      flex: 0 0 178px;
-      background: rgba(9, 13, 28, 0.8);
+      width: 192px;
+      flex: 0 0 192px;
+      background: rgba(9, 13, 28, 0.82);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(163, 53, 255, 0.35);
+      border: 1px solid rgba(163, 53, 255, 0.38);
       border-radius: 12px;
-      padding: 13px 12px;
+      padding: 14px 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -728,28 +750,28 @@
 
     .mission-chapter {
       margin-top: 3px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.25;
     }
 
     .mission-ring {
-      width: 82px;
-      height: 82px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       background: conic-gradient(var(--purple-electric) calc(var(--pct) * 1%), rgba(255, 255, 255, 0.08) 0);
       display: grid;
       place-items: center;
       box-shadow: 0 0 20px rgba(163, 53, 255, 0.35);
       position: relative;
-      margin: 6px 0;
+      margin: 6px 0 4px;
     }
 
     .mission-ring::before {
       content: "";
-      width: 64px;
-      height: 64px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
       background: #0b1022;
       position: absolute;
@@ -762,20 +784,27 @@
       color: #ffffff;
     }
 
+    .mission-ratio-label {
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: #c792ff;
+      margin-bottom: 4px;
+    }
+
     .mission-meta-list {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       border-top: 1px solid rgba(146, 150, 170, 0.16);
-      padding-top: 8px;
+      padding-top: 9px;
     }
 
     .mission-meta-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
     }
 
     .mission-meta-label {
@@ -786,30 +815,38 @@
     }
 
     .mission-meta-label svg {
-      width: 12px;
-      height: 12px;
-      stroke: var(--purple-electric);
+      width: 13px;
+      height: 13px;
+      stroke: var(--cyan);
       fill: none;
       stroke-width: 2;
     }
 
     .mission-meta-item strong {
       color: var(--text-main);
-      font-weight: 700;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mission-meta-item strong.is-timer {
+      color: #dff8ff;
+      text-shadow: 0 0 10px rgba(33, 217, 245, 0.45);
     }
 
     /* ===================== MY COLLECTION ===================== */
     .collection-list {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 9px;
+      flex: 1;
     }
 
     .collection-card {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 9px;
+      padding: 8px 10px;
       border-radius: 10px;
       background: var(--bg-inner);
       border: 1px solid rgba(163, 53, 255, 0.2);
@@ -824,13 +861,13 @@
     }
 
     .game-thumb {
-      width: 68px;
-      height: 44px;
+      width: 72px;
+      height: 46px;
       border-radius: 7px;
       overflow: hidden;
       flex-shrink: 0;
       position: relative;
-      background: linear-gradient(135deg, rgba(132, 40, 232, 0.35), rgba(17, 24, 43, 0.95));
+      background: linear-gradient(135deg, rgba(132, 40, 232, 0.4), rgba(17, 24, 43, 0.95));
       display: grid;
       place-items: center;
     }
@@ -844,9 +881,10 @@
 
     .thumb-fallback {
       display: none;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       color: #d8b4fe;
+      letter-spacing: 0.04em;
     }
 
     .game-info {
@@ -855,7 +893,7 @@
     }
 
     .game-title {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.03em;
       white-space: nowrap;
@@ -900,7 +938,7 @@
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 7px;
-      padding: 5px 9px;
+      padding: 5px 10px;
       font-size: 0.62rem;
       font-weight: 800;
       letter-spacing: 0.04em;
@@ -920,11 +958,12 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
+      flex: 1;
     }
 
     .activity-card {
       border-radius: 11px;
-      padding: 13px 9px 11px;
+      padding: 14px 9px 12px;
       background:
         radial-gradient(circle at 50% 18%, var(--act-glow), transparent 65%),
         var(--bg-inner);
@@ -932,20 +971,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       text-align: center;
       gap: 6px;
     }
 
     .activity-icon-wrap {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: rgba(5, 6, 16, 0.55);
       border: 1.5px solid var(--act-color);
       box-shadow: 0 0 14px var(--act-glow);
       display: grid;
       place-items: center;
-      margin-bottom: 2px;
       overflow: hidden;
     }
 
@@ -968,16 +1007,12 @@
       font-weight: 800;
       letter-spacing: 0.03em;
       line-height: 1.2;
-      min-height: 26px;
-      display: flex;
-      align-items: center;
     }
 
     .activity-desc {
       font-size: 0.62rem;
       color: var(--text-muted);
       line-height: 1.25;
-      min-height: 24px;
     }
 
     .activity-ratio {
@@ -1004,10 +1039,9 @@
     .activity-time {
       font-size: 0.6rem;
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
-    /* ===================== SFIDE & RUOTA 24H ===================== */
+    /* ===================== DAILY SPIN & QUICK CHALLENGES ===================== */
     .wheel-box {
       display: flex;
       align-items: center;
@@ -1015,12 +1049,13 @@
       background: var(--bg-inner);
       border: 1px solid rgba(163, 53, 255, 0.25);
       border-radius: 11px;
-      padding: 10px 12px;
+      padding: 12px 14px;
+      flex: 1;
     }
 
     .wheel-thumb {
-      width: 82px;
-      height: 54px;
+      width: 84px;
+      height: 56px;
       border-radius: 8px;
       overflow: hidden;
       flex-shrink: 0;
@@ -1083,12 +1118,16 @@
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 9px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.05em;
       cursor: pointer;
       box-shadow: 0 0 14px rgba(163, 53, 255, 0.45);
+    }
+
+    .wheel-action-btn:hover {
+      box-shadow: 0 0 20px rgba(208, 45, 255, 0.75);
     }
 
     /* ===================== PLAYER PROFILE ===================== */
@@ -1214,8 +1253,8 @@
     }
 
     .top-played-thumb {
-      width: 44px;
-      height: 30px;
+      width: 46px;
+      height: 32px;
       border-radius: 6px;
       overflow: hidden;
       flex-shrink: 0;
@@ -1263,50 +1302,48 @@
       box-shadow: 0 0 12px rgba(163, 53, 255, 0.65);
     }
 
-    /* ===================== RECENT ACHIEVEMENTS ===================== */
+    /* ===================== HARDCORE RECENT ACHIEVEMENTS ===================== */
     .achievements-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
+      flex: 1;
     }
 
     .ach-card {
       border-radius: 11px;
-      padding: 11px 6px 9px;
+      padding: 12px 6px 10px;
       background:
-        radial-gradient(circle at 50% 28%, var(--ach-glow), transparent 68%),
+        radial-gradient(circle at 50% 26%, var(--ach-glow), transparent 68%),
         var(--bg-inner);
       border: 1px solid var(--ach-border);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       text-align: center;
       gap: 6px;
     }
 
     .ach-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: rgba(5, 6, 16, 0.55);
-      border: 1px solid var(--ach-color);
-      box-shadow: 0 0 12px var(--ach-glow);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(5, 6, 16, 0.65);
+      border: 1.5px solid var(--ach-color);
+      box-shadow: 0 0 14px var(--ach-glow);
       display: grid;
       place-items: center;
-      overflow: hidden;
     }
 
-    .ach-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .ach-fallback {
-      display: none;
-      color: var(--ach-color);
-      font-size: 0.95rem;
+    .ach-icon svg {
+      width: 21px;
+      height: 21px;
+      stroke: var(--ach-color);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .ach-name {
@@ -1319,9 +1356,15 @@
       align-items: center;
     }
 
+    .ach-tier {
+      font-size: 0.54rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
     .ach-xp {
       font-size: 0.62rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ach-color);
     }
 
@@ -1358,15 +1401,16 @@
 </head>
 <body>
   <div class="dashboard-shell">
-    <!-- SIDEBAR SINISTRA -->
+    <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
       <div>
         <div class="brand-emblem" title="Master Sabba">
           <img
             src="Image/Arcade_new_logo.png"
+            data-basename="Arcade_new_logo"
             alt="MASTER SABBA"
             class="brand-logo-img"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            onerror="smartImgFallback(this)"
           />
           <div class="brand-logo-fallback">
             <span>MASTER</span>
@@ -1379,65 +1423,66 @@
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             <span>Dashboard</span>
           </button>
-          <button type="button" class="nav-btn" data-section="Arcade / Giochi">
+          <button type="button" class="nav-btn" data-section="Arcade Games">
             <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"/></svg>
-            <span>Arcade / Giochi</span>
+            <span>Arcade Games</span>
           </button>
-          <button type="button" class="nav-btn" data-section="MasterLab">
-            <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
-            <span>MasterLab</span>
-          </button>
-          <button type="button" class="nav-btn" data-section="Sfide">
+          <button type="button" class="nav-btn" data-section="Challenges">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-            <span>Sfide</span>
+            <span>Challenges</span>
           </button>
-          <button type="button" class="nav-btn" data-section="Classifica">
+          <button type="button" class="nav-btn" data-section="Leaderboard">
             <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM4 5h3v3a3 3 0 0 1-3-3zM20 5h-3v3a3 3 0 0 0 3-3z"/></svg>
-            <span>Classifica</span>
+            <span>Leaderboard</span>
           </button>
           <button type="button" class="nav-btn" data-section="Shop">
             <svg viewBox="0 0 24 24"><path d="M6 7h15l-1.5 8.5H8L6 4H3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17.5" cy="19.5" r="1.2"/></svg>
             <span>Shop</span>
           </button>
-          <button type="button" class="nav-btn" data-section="Vault">
-            <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>
-            <span>Vault</span>
-          </button>
           <button type="button" class="nav-btn" data-section="Community">
             <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.4.4 4.5 2 4.5 4.8"/></svg>
             <span>Community</span>
           </button>
-          <button type="button" class="nav-btn" data-section="Profilo">
+          <button type="button" class="nav-btn" data-section="Profile">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
-            <span>Profilo</span>
+            <span>Profile</span>
           </button>
-          <button type="button" class="nav-btn" data-section="Impostazioni">
+          <button type="button" class="nav-btn" data-section="Settings">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 0 0-1.9.3 1.7 1.7 0 0 0-.6 1.5V22h-4v-.2a1.7 1.7 0 0 0-.6-1.5 1.7 1.7 0 0 0-1.9-.3l-.2.1-2-3.4.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.4-1H2v-4h.2a1.7 1.7 0 0 0 1.5-.6 1.7 1.7 0 0 0 .3-1.9l-.1-.2 2-3.4.2.1a1.7 1.7 0 0 0 1.9-.3A1.7 1.7 0 0 0 8.6 2V2h4v.2a1.7 1.7 0 0 0 .6 1.5 1.7 1.7 0 0 0 1.9.3l.2-.1 2 3.4-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.4 1H22v4h-.2a1.7 1.7 0 0 0-1.5.6z"/></svg>
-            <span>Impostazioni</span>
+            <span>Settings</span>
           </button>
         </nav>
       </div>
 
-      <!-- LIVELLO IN BASSO -->
+      <!-- LEVEL FOOTER WITH PROFILO1.JPG -->
       <div class="sidebar-footer">
         <div class="level-row">
-          <div class="level-badge-icon">
-            <svg viewBox="0 0 24 24"><polygon points="12,2 21,9 17,21 7,21 3,9"/></svg>
+          <div class="level-avatar-ring">
+            <img
+              src="Image/Profilo1.jpg"
+              data-basename="Profilo1"
+              alt="Alex"
+              onerror="smartImgFallback(this)"
+            />
+            <span class="level-avatar-fallback">A</span>
           </div>
           <div class="level-meta">
-            <strong id="homeLevelText">Level 28</strong>
-            <span id="homeXpText">XP 12,450 / 15,000</span>
+            <div class="level-meta-top">
+              <strong id="homeLevelText">Level 28</strong>
+              <span class="level-pct-tag">83%</span>
+            </div>
+            <span class="xp-detail" id="homeXpText">12,450 / 15,000 XP</span>
           </div>
         </div>
         <div class="xp-track">
-          <div class="xp-fill" id="homeXpBar" style="width: 82%;"></div>
+          <div class="xp-fill" id="homeXpBar" style="width: 83%;"></div>
         </div>
       </div>
     </aside>
 
-    <!-- AREA PRINCIPALE -->
+    <!-- MAIN CONTENT -->
     <main class="main-area">
-      <!-- HEADER SUPERIORE -->
+      <!-- TOP HEADER -->
       <header class="topbar">
         <div class="welcome-box">
           <span class="welcome-kicker">WELCOME BACK</span>
@@ -1453,18 +1498,19 @@
         </label>
 
         <div class="header-actions">
-          <button type="button" class="icon-circle-btn" id="gamepadBtn" title="Arcade / Giochi">
+          <button type="button" class="icon-circle-btn" id="gamepadBtn" title="Arcade Games">
             <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"/></svg>
           </button>
-          <button type="button" class="icon-circle-btn" id="notifBtn" title="Notifiche">
+          <button type="button" class="icon-circle-btn" id="notifBtn" title="Notifications">
             <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
             <span class="notif-dot"></span>
           </button>
-          <button type="button" class="header-avatar-btn" id="headerAvatarBtn" title="Profilo Alex">
+          <button type="button" class="header-avatar-btn" id="headerAvatarBtn" title="Alex Profile">
             <img
               src="Image/Profilo1.jpg"
+              data-basename="Profilo1"
               alt="Alex"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              onerror="smartImgFallback(this)"
             />
             <span class="avatar-fallback">A</span>
             <span class="online-dot"></span>
@@ -1472,37 +1518,34 @@
 
           <div class="notif-popover" id="notifPopover">
             <div class="notif-item">
-              <strong>Torneo NON FIDARSI</strong>
-              <span>Sei in Top 5! Difendi il tuo punteggio.</span>
+              <strong>NON FIDARSI Tournament</strong>
+              <span>You are in the Top 5! Defend your score before Time Left hits zero.</span>
             </div>
             <div class="notif-item">
-              <strong>Ruota 24H Pronta</strong>
-              <span>Il tuo giro giornaliero è disponibile.</span>
+              <strong>24H Daily Wheel Ready</strong>
+              <span>Your daily spin is ready to claim.</span>
             </div>
           </div>
         </div>
       </header>
 
-      <!-- RIGA SUPERIORE: BANNER TORNEO + MY COLLECTION -->
+      <!-- TOP ROW: ACTIVE TOURNAMENT + MY COLLECTION -->
       <section class="top-grid">
         <article class="hero-banner" id="heroBanner">
           <img
             src="Image/non-fidarti.png"
-            alt="Torneo Attivo"
+            data-basename="non-fidarti"
+            alt="Active Tournament"
             class="hero-bg-img"
             id="heroBgImg"
-            onerror="this.style.display='none'"
+            onerror="smartImgFallback(this)"
           />
           <div class="hero-vignette"></div>
 
           <div class="hero-left">
             <div class="hero-badges-row">
-              <span class="tourney-badge">TORNEO ATTIVO</span>
+              <span class="tourney-badge">ACTIVE TOURNAMENT</span>
               <span class="tourney-xp-chip" id="tourneyXpBadge">+20,000 XP</span>
-              <span class="tourney-timer-pill" title="Tempo rimanente al termine del torneo">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span id="tourneyTimer">01:20:45</span>
-              </span>
             </div>
 
             <div class="hero-title-block">
@@ -1510,8 +1553,8 @@
                 <span class="line-white">NON</span>
                 <span class="line-purple">FIDARSI</span>
               </h1>
-              <div class="hero-genre" id="heroGenre">Avventura Investigativa &amp; Cyber Thriller</div>
-              <p class="hero-desc" id="heroDesc">Scopri i segreti del distretto e resta in Top 5 prima della scadenza del torneo.</p>
+              <div class="hero-genre" id="heroGenre">Investigative Cyber Thriller</div>
+              <p class="hero-desc" id="heroDesc">Uncover the district's hidden conspiracy and hold your Top 5 rank before the tournament ends.</p>
             </div>
 
             <div class="hero-cta-row">
@@ -1519,30 +1562,31 @@
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
                 <span>LAUNCH GAME</span>
               </button>
-              <button type="button" class="bookmark-btn" id="bookmarkBtn" title="Preferito">
+              <button type="button" class="bookmark-btn" id="bookmarkBtn" title="Bookmark Game">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg>
               </button>
             </div>
           </div>
 
-          <!-- MISSION PROGRESS -->
+          <!-- MISSION PROGRESS WITH TIME LEFT TIMER -->
           <div class="mission-card">
             <div>
               <div class="mission-kicker">MISSION PROGRESS</div>
-              <div class="mission-chapter" id="missionChapter">NON FIDARSI<br />TORNEO</div>
+              <div class="mission-chapter" id="missionChapter">NON FIDARSI<br />TOURNAMENT</div>
             </div>
 
             <div class="mission-ring" id="missionRing" style="--pct: 72;">
               <span id="missionPct">72%</span>
             </div>
+            <div class="mission-ratio-label" id="missionObjRatio">18 / 25 Objectives</div>
 
             <div class="mission-meta-list">
               <div class="mission-meta-item">
                 <span class="mission-meta-label">
                   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                  Time Played
+                  Time Left
                 </span>
-                <strong id="missionTime">36h 15m</strong>
+                <strong class="is-timer" id="tourneyTimer">01:20:45</strong>
               </div>
               <div class="mission-meta-item">
                 <span class="mission-meta-label">
@@ -1559,13 +1603,13 @@
         <aside class="panel">
           <div class="section-head">
             <h2 class="section-title">MY COLLECTION</h2>
-            <button type="button" class="view-all-btn" data-view-all="Arcade / Giochi">VIEW ALL</button>
+            <button type="button" class="view-all-btn" data-view-all="Arcade Games">VIEW ALL</button>
           </div>
 
           <div class="collection-list" id="collectionList">
             <div class="collection-card is-selected" data-game="unos">
               <div class="game-thumb">
-                <img src="Image/unos.png" alt="UNOS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <img src="Image/unos.png" data-basename="unos" alt="UNOS" onerror="smartImgFallback(this)" />
                 <span class="thumb-fallback">UNOS</span>
               </div>
               <div class="game-info">
@@ -1573,7 +1617,7 @@
                 <div class="game-genre">Card Arcade</div>
                 <div class="game-prog-row">
                   <div class="mini-track"><div class="mini-fill" style="width: 72%; background: linear-gradient(90deg, #5b6cff, #a335ff);"></div></div>
-                  <span class="game-prog-text">72%</span>
+                  <span class="game-prog-text">Mastery 72%</span>
                 </div>
               </div>
               <button type="button" class="col-play-btn" data-play="UNOS">▶ PLAY</button>
@@ -1581,7 +1625,7 @@
 
             <div class="collection-card" data-game="bomb">
               <div class="game-thumb">
-                <img src="Image/exploding-bomb.png" alt="EXPLODING BOMB" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <img src="Image/exploding-bomb.png" data-basename="exploding-bomb" alt="EXPLODING BOMB" onerror="smartImgFallback(this)" />
                 <span class="thumb-fallback">BOMB</span>
               </div>
               <div class="game-info">
@@ -1589,7 +1633,7 @@
                 <div class="game-genre">Fast Reflex</div>
                 <div class="game-prog-row">
                   <div class="mini-track"><div class="mini-fill" style="width: 59%; background: #ff8a2a;"></div></div>
-                  <span class="game-prog-text">59%</span>
+                  <span class="game-prog-text">Mastery 59%</span>
                 </div>
               </div>
               <button type="button" class="col-play-btn" data-play="EXPLODING BOMB">▶ PLAY</button>
@@ -1597,7 +1641,7 @@
 
             <div class="collection-card" data-game="wordrush">
               <div class="game-thumb">
-                <img src="Image/word-rush.png" alt="WORD RUSH" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <img src="Image/word-rush.png" data-basename="word-rush" alt="WORD RUSH" onerror="smartImgFallback(this)" />
                 <span class="thumb-fallback">WORD</span>
               </div>
               <div class="game-info">
@@ -1605,7 +1649,7 @@
                 <div class="game-genre">Word Challenge</div>
                 <div class="game-prog-row">
                   <div class="mini-track"><div class="mini-fill" style="width: 88%; background: #20e69a;"></div></div>
-                  <span class="game-prog-text">88%</span>
+                  <span class="game-prog-text">Mastery 88%</span>
                 </div>
               </div>
               <button type="button" class="col-play-btn" data-play="WORD RUSH">▶ PLAY</button>
@@ -1613,7 +1657,7 @@
 
             <div class="collection-card" data-game="impostore">
               <div class="game-thumb">
-                <img src="Image/impostore.png" alt="IMPOSTORE" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <img src="Image/impostore.png" data-basename="impostore" alt="IMPOSTORE" onerror="smartImgFallback(this)" />
                 <span class="thumb-fallback">IMP</span>
               </div>
               <div class="game-info">
@@ -1621,7 +1665,7 @@
                 <div class="game-genre">Social Party</div>
                 <div class="game-prog-row">
                   <div class="mini-track"><div class="mini-fill" style="width: 80%; background: #a335ff;"></div></div>
-                  <span class="game-prog-text">80%</span>
+                  <span class="game-prog-text">Mastery 80%</span>
                 </div>
               </div>
               <button type="button" class="col-play-btn" data-play="IMPOSTORE">▶ PLAY</button>
@@ -1630,20 +1674,20 @@
         </aside>
       </section>
 
-      <!-- RIGA INFERIORE -->
+      <!-- BOTTOM ROW -->
       <section class="bottom-grid">
-        <!-- COLONNA SINISTRA -->
+        <!-- LEFT COLUMN -->
         <div class="col-stack">
-          <div class="panel">
+          <div class="panel is-grow">
             <div class="section-head">
               <h2 class="section-title">RECENT ACTIVITIES</h2>
-              <button type="button" class="view-all-btn" data-view-all="Sfide">VIEW ALL</button>
+              <button type="button" class="view-all-btn" data-view-all="Challenges">VIEW ALL</button>
             </div>
 
             <div class="activities-grid" id="activitiesGrid">
               <article class="activity-card" style="--act-color:#21d9f5; --act-glow:rgba(33,217,245,0.22); --act-border:rgba(33,217,245,0.34);">
                 <div class="activity-icon-wrap">
-                  <img src="Image/code-breaker.png" alt="Code Breaker" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <img src="Image/code-breaker.png" data-basename="code-breaker" alt="Code Breaker" onerror="smartImgFallback(this)" />
                   <span class="act-fallback">◎</span>
                 </div>
                 <div class="activity-title">CODE BREAKER</div>
@@ -1655,7 +1699,7 @@
 
               <article class="activity-card" style="--act-color:#ff8a2a; --act-glow:rgba(255,138,42,0.22); --act-border:rgba(255,138,42,0.34);">
                 <div class="activity-icon-wrap">
-                  <img src="Image/free-the-key.png" alt="Free The Key" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <img src="Image/free-the-key.png" data-basename="free-the-key" alt="Free The Key" onerror="smartImgFallback(this)" />
                   <span class="act-fallback">★</span>
                 </div>
                 <div class="activity-title">FREE THE KEY</div>
@@ -1667,7 +1711,7 @@
 
               <article class="activity-card" style="--act-color:#20e69a; --act-glow:rgba(32,230,154,0.22); --act-border:rgba(32,230,154,0.34);">
                 <div class="activity-icon-wrap">
-                  <img src="Image/tris-battle.png" alt="Tris Battle" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <img src="Image/tris-battle.png" data-basename="tris-battle" alt="Tris Battle" onerror="smartImgFallback(this)" />
                   <span class="act-fallback">✦</span>
                 </div>
                 <div class="activity-title">TRIS BATTLE</div>
@@ -1679,53 +1723,53 @@
 
               <article class="activity-card" style="--act-color:#a335ff; --act-glow:rgba(163,53,255,0.24); --act-border:rgba(163,53,255,0.38);">
                 <div class="activity-icon-wrap">
-                  <img src="Image/neural-glitch.png" alt="Neural Glitch" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <img src="Image/neural-glitch.png" data-basename="neural-glitch" alt="Neural Glitch" onerror="smartImgFallback(this)" />
                   <span class="act-fallback">◆</span>
                 </div>
                 <div class="activity-title">NEURAL GLITCH</div>
-                <div class="activity-desc">Clear 3 daily runs</div>
+                <div class="activity-desc">Clear 3 ranked runs</div>
                 <div class="activity-ratio">2 / 3</div>
-                <div class="activity-track"><div class="activity-fill" style="width: 66%;"></div></div>
+                <div class="activity-track"><div class="activity-fill" style="width: 67%;"></div></div>
                 <div class="activity-time">Yesterday</div>
               </article>
             </div>
           </div>
 
-          <!-- SFIDE & RUOTA 24H -->
+          <!-- DAILY SPIN & QUICK CHALLENGES -->
           <div class="panel">
             <div class="section-head">
-              <h2 class="section-title">SFIDE &amp; RUOTA 24H</h2>
-              <button type="button" class="view-all-btn" data-view-all="Quick Challenges">2 / 5 COMPLETATE</button>
+              <h2 class="section-title">DAILY SPIN &amp; QUICK CHALLENGES</h2>
+              <button type="button" class="view-all-btn" data-view-all="Quick Challenges">2 / 5 COMPLETED</button>
             </div>
 
             <div class="wheel-box">
               <div class="wheel-thumb">
-                <img src="Image/fanta-classe.png" alt="Ruota 24H" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <span class="thumb-fallback">🎡</span>
+                <img src="Image/fanta-classe.png" data-basename="fanta-classe" alt="24H Wheel" onerror="smartImgFallback(this)" />
+                <span class="thumb-fallback">24H</span>
               </div>
               <div class="wheel-info">
-                <div class="wheel-title">RUOTA GIORNALIERA &amp; QUICK CHALLENGES</div>
-                <div class="wheel-sub" id="homeWheelStatus">Spin disponibile · Bonus XP attivo</div>
+                <div class="wheel-title">24H FORTUNE WHEEL &amp; BONUS RUNS</div>
+                <div class="wheel-sub" id="homeWheelStatus">Free spin available · 2x XP boost active</div>
                 <div class="wheel-track"><div class="wheel-fill" style="width: 40%;"></div></div>
                 <div class="wheel-stats">
-                  <span>Progresso sfide: 2/5</span>
-                  <span>Reset in 14h 22m</span>
+                  <span>Daily Progress: 40% (2/5)</span>
+                  <span>Resets in 14h 22m</span>
                 </div>
               </div>
-              <button type="button" class="wheel-action-btn" id="homeOpenWheelBtn">APRI</button>
+              <button type="button" class="wheel-action-btn" id="homeOpenWheelBtn">SPIN</button>
             </div>
           </div>
         </div>
 
-        <!-- COLONNA DESTRA -->
+        <!-- RIGHT COLUMN -->
         <div class="col-stack">
           <div class="panel profile-panel">
             <div class="section-head">
               <h2 class="section-title">PLAYER PROFILE</h2>
-              <select class="period-select" id="periodSelect" aria-label="Periodo">
+              <select class="period-select" id="periodSelect" aria-label="Time Period">
                 <option value="week" selected>This Week ▾</option>
-                <option value="lastweek">Scorsa Week ▾</option>
-                <option value="all">Sempre ▾</option>
+                <option value="lastweek">Last Week ▾</option>
+                <option value="all">All Time ▾</option>
               </select>
             </div>
 
@@ -1752,8 +1796,9 @@
               <div class="profile-avatar-ring">
                 <img
                   src="Image/Profilo1.jpg"
+                  data-basename="Profilo1"
                   alt="Alex"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                  onerror="smartImgFallback(this)"
                 />
                 <span class="avatar-fallback">A</span>
               </div>
@@ -1776,7 +1821,7 @@
 
             <div class="top-played-bar">
               <div class="top-played-thumb">
-                <img src="Image/non-fidarti.png" alt="NON FIDARSI" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <img src="Image/non-fidarti.png" data-basename="non-fidarti" alt="NON FIDARSI" onerror="smartImgFallback(this)" />
                 <span class="thumb-fallback">NF</span>
               </div>
               <div class="top-played-meta">
@@ -1784,61 +1829,61 @@
                 <strong id="cardTopGame">NON FIDARSI</strong>
               </div>
               <span class="top-played-time">36h 15m</span>
-              <button type="button" class="play-circle-btn" id="topPlayedBtn" title="Avvia NON FIDARSI">▶</button>
+              <button type="button" class="play-circle-btn" id="topPlayedBtn" title="Launch NON FIDARSI">▶</button>
             </div>
           </div>
 
-          <!-- RECENT ACHIEVEMENTS -->
-          <div class="panel">
+          <!-- HARDCORE MILESTONE ACHIEVEMENTS (NOT GAMES, NOT DAILY) -->
+          <div class="panel is-grow">
             <div class="section-head">
               <h2 class="section-title">RECENT ACHIEVEMENTS</h2>
-              <button type="button" class="view-all-btn" data-view-all="Profilo">VIEW ALL</button>
+              <button type="button" class="view-all-btn" data-view-all="Achievements">VIEW ALL</button>
             </div>
 
             <div class="achievements-grid" id="homeAchRow">
               <div class="ach-card" style="--ach-color:#21d9f5; --ach-glow:rgba(33,217,245,0.22); --ach-border:rgba(33,217,245,0.34);">
                 <div class="ach-icon">
-                  <img src="Image/blackjack.png" alt="Blackjack" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <span class="ach-fallback">⚡</span>
+                  <svg viewBox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg>
                 </div>
-                <div class="ach-name">BLACKJACK</div>
-                <div class="ach-xp">25 XP</div>
+                <div class="ach-name">UNTOUCHABLE</div>
+                <div class="ach-tier">10 Flawless Wins</div>
+                <div class="ach-xp">+500 XP</div>
               </div>
 
               <div class="ach-card" style="--ach-color:#f5b82e; --ach-glow:rgba(245,184,46,0.22); --ach-border:rgba(245,184,46,0.34);">
                 <div class="ach-icon">
-                  <img src="Image/royal-chess.png" alt="Royal Chess" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <span class="ach-fallback">🛡</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z"/></svg>
                 </div>
-                <div class="ach-name">ROYAL CHESS</div>
-                <div class="ach-xp">50 XP</div>
+                <div class="ach-name">GRANDMASTER</div>
+                <div class="ach-tier">Top 1% Season</div>
+                <div class="ach-xp">+750 XP</div>
               </div>
 
               <div class="ach-card" style="--ach-color:#20e69a; --ach-glow:rgba(32,230,154,0.22); --ach-border:rgba(32,230,154,0.34);">
                 <div class="ach-icon">
-                  <img src="Image/snake.png" alt="Snake" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <span class="ach-fallback">💎</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
                 </div>
-                <div class="ach-name">SNAKE</div>
-                <div class="ach-xp">30 XP</div>
+                <div class="ach-name">CENTURION</div>
+                <div class="ach-tier">100 Hard Trials</div>
+                <div class="ach-xp">+600 XP</div>
               </div>
 
               <div class="ach-card" style="--ach-color:#a335ff; --ach-glow:rgba(163,53,255,0.24); --ach-border:rgba(163,53,255,0.38);">
                 <div class="ach-icon">
-                  <img src="Image/sudoku.png" alt="Sudoku" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <span class="ach-fallback">👑</span>
+                  <svg viewBox="0 0 24 24"><polygon points="12,2 21,8.5 17.5,20 6.5,20 3,8.5"/><circle cx="12" cy="12" r="3"/></svg>
                 </div>
-                <div class="ach-name">SUDOKU</div>
-                <div class="ach-xp">40 XP</div>
+                <div class="ach-name">APEX TACTICIAN</div>
+                <div class="ach-tier">500 Logic Clears</div>
+                <div class="ach-xp">+650 XP</div>
               </div>
 
               <div class="ach-card" style="--ach-color:#ff3b5c; --ach-glow:rgba(255,59,92,0.22); --ach-border:rgba(255,59,92,0.34);">
                 <div class="ach-icon">
-                  <img src="Image/tetra-block.png" alt="Tetra Block" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <span class="ach-fallback">🔥</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 2c2.5 3.5 6 6.2 6 10.5a6 6 0 1 1-12 0c0-2.4 1.3-4.6 3-6.5.2 2 1.5 3 3 3-1-2.5-.5-4.8 0-7z"/></svg>
                 </div>
-                <div class="ach-name">TETRA BLOCK</div>
-                <div class="ach-xp">60 XP</div>
+                <div class="ach-name">IMMORTAL</div>
+                <div class="ach-tier">30-Win Streak</div>
+                <div class="ach-xp">+1,000 XP</div>
               </div>
             </div>
           </div>
@@ -1850,50 +1895,84 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    // Smart image extension/case fallback for GitHub Pages
+    function smartImgFallback(img) {
+      const base = img.dataset.basename;
+      const attempt = Number(img.dataset.attempt || 0);
+      if (!base) {
+        img.style.display = "none";
+        if (img.nextElementSibling) img.nextElementSibling.style.display = "flex";
+        return;
+      }
+      const variants = [
+        `Image/${base}.jpg`,
+        `Image/${base}.jpeg`,
+        `Image/${base}.PNG`,
+        `Image/${base}.JPG`,
+        `Image/${base.toLowerCase()}.png`,
+        `Image/${base.toLowerCase()}.jpg`,
+        `Image/${base.replace(/-/g, " ")}.png`,
+        `Image/${base.replace(/-/g, " ")}.jpg`
+      ];
+      if (attempt < variants.length) {
+        img.dataset.attempt = attempt + 1;
+        img.src = variants[attempt];
+      } else {
+        img.style.display = "none";
+        if (img.nextElementSibling) {
+          img.nextElementSibling.style.display = "flex";
+        }
+      }
+    }
+
     const gamesData = {
       unos: {
         line1: "UNOS",
         line2: "ARCADE",
         genre: "Card Arcade",
-        desc: "Sfida i tuoi amici con carte speciali e combo fulminee.",
-        chapter: "UNOS<br />RANKED",
+        desc: "Outsmart your rivals with wild action cards and lightning-fast combos.",
+        chapter: "UNOS<br />RANKED CUP",
         pct: 72,
-        time: "18h 20m",
+        ratio: "18 / 25 Objectives",
         last: "Today",
-        img: "Image/unos.png"
+        basename: "unos",
+        src: "Image/unos.png"
       },
       bomb: {
         line1: "EXPLODING",
         line2: "BOMB",
         genre: "Fast Reflex",
-        desc: "Disinnesca la bomba prima dello scadere del tempo.",
-        chapter: "BOMB<br />BLITZ",
+        desc: "Defuse high-voltage circuits under extreme pressure before detonation.",
+        chapter: "BOMB<br />DEFUSAL",
         pct: 59,
-        time: "11h 40m",
+        ratio: "13 / 22 Objectives",
         last: "Yesterday",
-        img: "Image/exploding-bomb.png"
+        basename: "exploding-bomb",
+        src: "Image/exploding-bomb.png"
       },
       wordrush: {
         line1: "WORD",
         line2: "RUSH",
         genre: "Word Challenge",
-        desc: "Trova più parole possibili prima che il timer si azzeri.",
-        chapter: "WORD RUSH<br />PRO",
+        desc: "Chain high-scoring words before the cyber clock hits zero.",
+        chapter: "WORD RUSH<br />MASTERS",
         pct: 88,
-        time: "24h 05m",
+        ratio: "22 / 25 Objectives",
         last: "Today",
-        img: "Image/word-rush.png"
+        basename: "word-rush",
+        src: "Image/word-rush.png"
       },
       impostore: {
         line1: "IMPOSTORE",
         line2: "LIVE",
         genre: "Social Party",
-        desc: "Scopri chi mente nel gruppo prima che sia troppo tardi.",
+        desc: "Expose the saboteur inside the crew before the station goes dark.",
         chapter: "PARTY<br />SEASON",
         pct: 80,
-        time: "29h 10m",
+        ratio: "16 / 20 Objectives",
         last: "2d ago",
-        img: "Image/impostore.png"
+        basename: "impostore",
+        src: "Image/impostore.png"
       }
     };
 
@@ -1912,7 +1991,7 @@
       toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
     }
 
-    // Countdown torneo attivo
+    // Live countdown inside Mission Progress -> Time Left
     let remainingSeconds = 1 * 3600 + 20 * 60 + 45;
     const timerEl = document.getElementById("tourneyTimer");
     setInterval(() => {
@@ -1929,11 +2008,11 @@
       btn.addEventListener("click", () => {
         document.querySelectorAll("#sidebarNav .nav-btn").forEach((b) => b.classList.remove("is-active"));
         btn.classList.add("is-active");
-        showToast("Sezione aperta: " + btn.dataset.section);
+        showToast("Opened section: " + btn.dataset.section);
       });
     });
 
-    // Selezione card in My Collection
+    // My Collection selection
     document.querySelectorAll(".collection-card").forEach((card) => {
       card.addEventListener("click", () => {
         document.querySelectorAll(".collection-card").forEach((c) => c.classList.remove("is-selected"));
@@ -1946,35 +2025,37 @@
         document.getElementById("missionChapter").innerHTML = g.chapter;
         document.getElementById("missionRing").style.setProperty("--pct", g.pct);
         document.getElementById("missionPct").textContent = g.pct + "%";
-        document.getElementById("missionTime").textContent = g.time;
+        document.getElementById("missionObjRatio").textContent = g.ratio;
         document.getElementById("missionLast").textContent = g.last;
         const bgImg = document.getElementById("heroBgImg");
+        bgImg.dataset.basename = g.basename;
+        bgImg.dataset.attempt = "0";
         bgImg.style.display = "block";
-        bgImg.src = g.img;
+        bgImg.src = g.src;
       });
     });
 
-    // Pulsanti PLAY in My Collection
+    // Play buttons in My Collection
     document.querySelectorAll(".col-play-btn").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        showToast("Avvio gioco: " + btn.dataset.play);
+        showToast("Launching game: " + btn.dataset.play);
       });
     });
 
     // Launch & Bookmark
     document.getElementById("launchGameBtn").addEventListener("click", () => {
       const title = document.getElementById("heroTitle").textContent.trim().replace(/\s+/g, " ");
-      showToast("Avvio di " + title + " in corso...");
+      showToast("Launching " + title + "...");
     });
 
     document.getElementById("bookmarkBtn").addEventListener("click", (e) => {
       const btn = e.currentTarget;
       btn.classList.toggle("is-saved");
-      showToast(btn.classList.contains("is-saved") ? "Salvato nei preferiti" : "Rimosso dai preferiti");
+      showToast(btn.classList.contains("is-saved") ? "Saved to bookmarks" : "Removed from bookmarks");
     });
 
-    // Filtro periodo profilo
+    // Profile period filter
     document.getElementById("periodSelect").addEventListener("change", (e) => {
       const data = periodStats[e.target.value];
       document.getElementById("stTime").textContent = data.time;
@@ -1983,7 +2064,7 @@
       document.getElementById("stScore").textContent = data.score;
     });
 
-    // Ricerca rapida
+    // Live search filter
     document.getElementById("searchInput").addEventListener("input", (e) => {
       const q = e.target.value.toLowerCase().trim();
       document.querySelectorAll(".collection-card, .activity-card, .ach-card").forEach((el) => {
@@ -1991,7 +2072,7 @@
       });
     });
 
-    // Notifiche & pulsanti rapidi
+    // Notifications & quick actions
     const notifPopover = document.getElementById("notifPopover");
     document.getElementById("notifBtn").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1999,12 +2080,12 @@
     });
     document.addEventListener("click", () => notifPopover.classList.remove("is-open"));
 
-    document.getElementById("homeOpenWheelBtn").addEventListener("click", () => showToast("Apertura Sfide & Ruota 24H"));
-    document.getElementById("topPlayedBtn").addEventListener("click", () => showToast("Avvio rapido: NON FIDARSI"));
-    document.getElementById("headerAvatarBtn").addEventListener("click", () => showToast("Profilo utente: Alex (Legend)"));
-    document.getElementById("gamepadBtn").addEventListener("click", () => showToast("Apertura Arcade / Giochi"));
+    document.getElementById("homeOpenWheelBtn").addEventListener("click", () => showToast("Opening 24H Daily Wheel"));
+    document.getElementById("topPlayedBtn").addEventListener("click", () => showToast("Quick Launch: NON FIDARSI"));
+    document.getElementById("headerAvatarBtn").addEventListener("click", () => showToast("Player Profile: Alex (Legend)"));
+    document.getElementById("gamepadBtn").addEventListener("click", () => showToast("Opening Arcade Games"));
     document.querySelectorAll("[data-view-all]").forEach((btn) => {
-      btn.addEventListener("click", () => showToast("Sezione: " + btn.dataset.viewAll));
+      btn.addEventListener("click", () => showToast("Viewing all: " + btn.dataset.viewAll));
     });
   </script>
 </body>

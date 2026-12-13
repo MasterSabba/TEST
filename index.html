@@ -2424,10 +2424,12 @@ TOURNAMENT</div>
         });
       },
       async syncGeneralPlayer(playerName, xp, level) {
-        if (!playerName) return false;
-        const key = sanitizeKey(playerName);
+        if (!playerName || !currentFirebaseUser?.uid) return false;
+        const uid = String(currentFirebaseUser.uid);
+        const key = sanitizeKey(uid);
         try {
           await set(ref(db, `leaderboard/general/${key}`), {
+            uid,
             username: String(playerName),
             xp: Number(xp) || 0,
             level: Number(level) || 1,
@@ -2444,11 +2446,13 @@ TOURNAMENT</div>
         }
       },
       async syncGameScore(gameId, gameTitle, playerName, score) {
-        if (!gameId || !playerName) return false;
+        if (!gameId || !playerName || !currentFirebaseUser?.uid) return false;
+        const uid = String(currentFirebaseUser.uid);
         const gKey = sanitizeKey(gameId);
-        const pKey = sanitizeKey(playerName);
+        const pKey = sanitizeKey(uid);
         try {
           await set(ref(db, `leaderboard/byGame/${gKey}/${pKey}`), {
+            uid,
             gameId: String(gameId),
             gameTitle: String(gameTitle || gameId),
             name: String(playerName),
@@ -2465,6 +2469,63 @@ TOURNAMENT</div>
           return false;
         }
       },
+      async migrateExistingUsersToLeaderboard() {
+        // Migrazione automatica eseguita solo dall'account amministratore.
+        // Legge i profili già presenti in users e crea le voci classifica
+        // senza richiedere agli altri giocatori di effettuare nuovamente il login.
+        const adminUid = "VVXZCZFHSJT1hBGOEis8WcMMTTo2";
+        if (!currentFirebaseUser || currentFirebaseUser.uid !== adminUid) return false;
+        try {
+          const usersSnapshot = await get(ref(db, "users"));
+          if (!usersSnapshot.exists()) return true;
+          const writes = [];
+          usersSnapshot.forEach((userChild) => {
+            const uid = String(userChild.key || "");
+            const profile = userChild.child("arcadeProfile").val() || {};
+            if (!uid || !profile || typeof profile !== "object") return;
+            const username = String(profile.username || profile.displayName || "").trim();
+            if (!username) return;
+            const xp = Math.max(0, Number(profile.xp) || 0);
+            if (xp > 0) {
+              const key = sanitizeKey(uid);
+              writes.push(set(ref(db, `leaderboard/general/${key}`), {
+                uid, username, xp,
+                level: Math.max(1, Number(profile.level) || 1),
+                updatedAt: Number(profile.updatedAt) || Date.now()
+              }));
+            }
+            // I profili cloud attuali salvano vittorie e partite per titolo.
+            // Il punteggio segue la stessa formula usata dal gioco.
+            for (const game of GAMES_CATALOG) {
+              const wins = Number(profile.winsPerGame?.[game.title]) || 0;
+              const plays = Number(profile.playsPerGame?.[game.title]) || 0;
+              const score = Math.max(
+                Number(profile.bestScoresPerGame?.[game.title]) || 0,
+                wins * 80,
+                plays * 50
+              );
+              if (score <= 0) continue;
+              const gameKey = sanitizeKey(game.id);
+              const playerKey = sanitizeKey(uid);
+              writes.push(set(ref(db, `leaderboard/byGame/${gameKey}/${playerKey}`), {
+                uid, gameId: String(game.id), gameTitle: String(game.title),
+                name: username, score,
+                updatedAt: Number(profile.updatedAt) || Date.now()
+              }));
+            }
+          });
+          await Promise.all(writes);
+          rtdbError = false;
+          emitConnectionState();
+          return true;
+        } catch (err) {
+          rtdbError = true;
+          window.firebaseDatabaseError = err || null;
+          console.warn("Migrazione automatica classifica non riuscita:", err);
+          emitConnectionState();
+          return false;
+        }
+      },
       async fetchGeneralLeaderboard() {
         try {
           const snap = await get(ref(db, "leaderboard/general"));
@@ -2474,10 +2535,11 @@ TOURNAMENT</div>
           const rows = [];
           snap.forEach((child) => {
             const v = child.val() || {};
-            if (v.username) {
+            const xp = Number(v.xp) || 0;
+            if (v.username && xp > 0) {
               rows.push({
                 username: String(v.username),
-                xp: Number(v.xp) || 0,
+                xp,
                 level: Number(v.level) || 1
               });
             }
@@ -2501,10 +2563,11 @@ TOURNAMENT</div>
           const rows = [];
           snap.forEach((child) => {
             const v = child.val() || {};
-            if (v.name) {
+            const score = Number(v.score) || 0;
+            if (v.name && score > 0) {
               rows.push({
                 name: String(v.name),
-                score: Number(v.score) || 0
+                score
               });
             }
           });
@@ -2632,6 +2695,15 @@ TOURNAMENT</div>
           }
         } catch (err) { console.warn("Lettura profilo Firebase non riuscita:", err); }
         saveState();
+        // Avvia la migrazione dei profili già registrati mentre l'amministratore
+        // è collegato: gli altri utenti non devono rientrare nel proprio account.
+        if (firebaseUser.uid === "VVXZCZFHSJT1hBGOEis8WcMMTTo2") {
+          window.MasterSabbaRTDB.migrateExistingUsersToLeaderboard().then(() => {
+            if (document.getElementById("view-leaderboard")?.classList.contains("active")) {
+              refreshLeaderboardData(false);
+            }
+          });
+        }
         renderProfileView();
       } else {
         try { localStorage.removeItem("mastersabba_firebase_uid"); } catch {}
@@ -3334,6 +3406,7 @@ TOURNAMENT</div>
           level: getLevelInfo(Number(userState.xp) || 0).level,
           gamesPlayed: Number(userState.gamesPlayed) || 0,
           winsPerGame: userState.winsPerGame || {}, playsPerGame: userState.playsPerGame || {},
+          bestScoresPerGame: userState.bestScoresPerGame || {},
           lastGachaClaim: Number(userState.lastGachaClaim) || 0,
           boosterUntil: Number(userState.boosterUntil) || 0,
           boosterMultiplier: Number(userState.boosterMultiplier) || 1,

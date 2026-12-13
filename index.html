@@ -4224,9 +4224,10 @@ TOURNAMENT</div>
         });
       }
 
-      const sortedRows = Array.from(rowMap.values())
+     const sortedRows = Array.from(rowMap.values())
         .filter((r) => r.score > 0 || r.isMe)
-        .sort((a, b) => b.score - a.score);
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);   
 
       const isHighlighted = selectedGameId === gameObj.id;
 

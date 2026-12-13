@@ -96,7 +96,6 @@
     --border-accent: rgba(245, 158, 11, 0.5);
   }
 
-  body.no-led-glow .brand-logo-box::before,
   body.no-led-glow .panel-card,
   body.no-led-glow .btn-launch-primary,
   body.no-led-glow .btn-card-play,
@@ -117,7 +116,8 @@
   }
 
   body.sidebar-collapsed .sidebar { width: 78px; padding: 20px 10px; }
-  body.sidebar-collapsed .brand-logo-box { height: 64px; padding: 0; border-radius: 12px; }
+  body.sidebar-collapsed .brand-logo-box { height: auto; margin-bottom: 24px; padding: 0; border-radius: 0; }
+  body.sidebar-collapsed .brand-logo-box img.official-full-logo { width: 52px; }
   body.sidebar-collapsed .nav-item { justify-content: center; padding: 12px 8px; }
   body.sidebar-collapsed .nav-item span[data-i18n],
   body.sidebar-collapsed .sidebar-level-meta,
@@ -160,41 +160,38 @@
     transition: width 0.25s ease, transform 0.28s ease, padding 0.25s ease;
   }
 
- /* LOGO GRANDE, SENZA SFONDO E BEN DISTANZIATO DA DASHBOARD */
   .brand-logo-box {
     width: 100%;
     height: auto;
-    cursor: pointer;
-    user-select: none;
-    margin-top: 4px;
-    margin-bottom: 34px; /* <-- Spazio maggiore prima di "Dashboard" */
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    margin: 4px 0 32px 0;
     padding: 0;
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
-  .brand-logo-box::before {
-    display: none !important;
-  }
+
   .brand-logo-box img.official-full-logo {
-    width: 156px; /* <-- Logo più grande */
-    max-width: 88%;
+    width: 152px;
+    max-width: 90%;
     height: auto;
     object-fit: contain;
-    display: block;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    mix-blend-mode: lighten; /* Rende trasparente lo sfondo scuro del JPEG */
-    filter: drop-shadow(0 4px 14px rgba(168, 85, 247, 0.38));
-    transition: transform 0.25s ease;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    mix-blend-mode: lighten;
+    transition: transform 0.22s ease;
   }
+
   .brand-logo-box:hover img.official-full-logo {
     transform: scale(1.04);
   }
+
   .nav-list {
     display: flex;
     flex-direction: column;
@@ -270,7 +267,7 @@
     scrollbar-gutter: stable;
   }
 
- /* TOPBAR */
+  /* TOPBAR */
   .topbar {
     position: relative;
     display: flex;
@@ -288,9 +285,6 @@
   }
 
   .topbar-center-brand {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
     font-size: 1.18rem;
     font-weight: 900;
     letter-spacing: 2px;
@@ -307,22 +301,6 @@
   .topbar-center-brand .brand-purple {
     color: #a855f7;
     text-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
-  }
-
-  @media (max-width: 1024px) {
-    .topbar-center-brand {
-      position: static;
-      transform: none;
-      margin: 0 auto;
-      font-size: 1rem;
-      letter-spacing: 1.5px;
-    }
-  }
-
-  @media (max-width: 680px) {
-    .topbar-center-brand {
-      display: none;
-    }
   }
 
   .mobile-menu-btn {
@@ -403,6 +381,8 @@
   .icon-circle-btn:hover { color: var(--text-primary); border-color: var(--border-accent); background: var(--bg-card-elevated); }
   .icon-circle-btn svg { width: 18px; height: 18px; }
 
+  .notif-anchor { position: relative; }
+
   .notif-ping {
     position: absolute; top: 7px; right: 8px; width: 9px; height: 9px;
     border-radius: 50%; background: var(--red-neon); box-shadow: 0 0 8px var(--red-neon); display: none;
@@ -422,6 +402,13 @@
     z-index: 120;
   }
   .notif-popover.open { display: flex; flex-direction: column; gap: 10px; }
+  .notif-popover-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #c084fc;
+  }
   .notif-item-row {
     padding: 10px 12px;
     border-radius: var(--radius-md);
@@ -432,6 +419,13 @@
     justify-content: space-between;
     gap: 10px;
   }
+  .notif-item-row.is-broadcast { border-color: rgba(255, 59, 92, 0.5); }
+  .notif-broadcast-label { font-size: 0.78rem; font-weight: 800; color: #fca5a5; }
+  .notif-broadcast-msg { font-size: 0.74rem; color: #ffffff; }
+  .notif-item-title { font-size: 0.82rem; font-weight: 700; color: #ffffff; }
+  .notif-item-sub { font-size: 0.74rem; color: var(--text-secondary); }
+  .btn-notif-spin { padding: 6px 11px; font-size: 0.72rem; }
+  .btn-notif-play { padding: 6px 10px; font-size: 0.72rem; }
 
   .avatar-status-anchor {
     position: relative;
@@ -448,12 +442,12 @@
   .topbar-avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
 
   .neon-avatar-frame {
-    box-shadow: 0 0 0 2px var(--cyan), 0 0 18px rgba(33, 217, 245, 0.7) !important;
-    border-color: var(--cyan) !important;
+    box-shadow: 0 0 0 2px var(--cyan), 0 0 18px rgba(33, 217, 245, 0.7);
+    border-color: var(--cyan);
   }
   .gold-avatar-frame {
-    box-shadow: 0 0 0 2px #f5b82e, 0 0 18px rgba(245, 184, 46, 0.7) !important;
-    border-color: #f5b82e !important;
+    box-shadow: 0 0 0 2px #f5b82e, 0 0 18px rgba(245, 184, 46, 0.7);
+    border-color: #f5b82e;
   }
 
   .system-status-dot {
@@ -506,6 +500,7 @@
     font-weight: 700;
   }
   .broadcast-strip.open { display: flex; }
+  .btn-broadcast-close { padding: 4px 10px; font-size: 0.72rem; }
 
   /* VIEWS */
   .view-section { display: none; flex-direction: column; gap: 20px; }
@@ -518,6 +513,7 @@
   }
   .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
   .panel-title { font-size: 0.86rem; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; color: var(--text-primary); }
+  .panel-subtitle { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; }
   .panel-link { background: none; border: none; color: #c084fc; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; cursor: pointer; }
   .panel-link:hover { color: #e9d5ff; text-decoration: underline; }
 
@@ -541,6 +537,9 @@
   .btn-card-play:disabled { opacity: 0.45; cursor: not-allowed; }
 
   /* GIOCHI ARCADE */
+  .games-panel-head { margin-bottom: 14px; }
+  .games-panel-title { font-size: 1.05rem; }
+  .games-tourney-hint { font-size: 0.82rem; color: #f5b82e; font-weight: 700; }
   .filter-pills-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .filter-pill-btn {
     padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-subtle);
@@ -587,7 +586,7 @@
     display: grid;
     place-items: center;
   }
-  .catalog-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; padding: 0; background: #0d1730; filter: brightness(1.06) contrast(1.03); transition: transform 0.35s ease, filter 0.35s ease; }
+  .catalog-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; background: #0d1730; filter: brightness(1.06) contrast(1.03); transition: transform 0.35s ease, filter 0.35s ease; }
   .catalog-card:hover .catalog-media img { transform: scale(1.04); filter: brightness(1.12) contrast(1.04); }
   .catalog-body {
     padding: 18px 20px 20px;
@@ -612,9 +611,9 @@
   }
   .catalog-plays-lbl { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
 
-  /* SCALA RANK / LIVELLI (PULITA, SENZA PREFISSI) */
+  /* SCALA RANK / LIVELLI */
   .rank-ladder-panel {
-    background: var(--bg-panel);
+    background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: 18px;
     padding: 20px;
@@ -627,6 +626,8 @@
     gap: 12px;
     margin-bottom: 16px;
   }
+  .rank-ladder-subtitle { font-size: 0.86rem; color: var(--text-secondary); margin-top: 4px; }
+  .rank-ladder-progress { font-size: 0.88rem; font-weight: 800; color: var(--cyan); }
   .rank-ladder-list {
     display: grid;
     gap: 10px;
@@ -679,7 +680,17 @@
   #view-leaderboard { width: 100%; max-width: 1120px; align-self: center; }
   #view-leaderboard > .panel-card { padding: 16px; }
   #view-leaderboard .panel-header { gap: 8px; }
-  #view-leaderboard #globalLeaderboardList { gap: 6px !important; }
+  .lb-title-pink { font-size: 0.98rem; color: #ec4899; }
+  .lb-section-head { margin-bottom: 12px; }
+  .lb-general-title { color: var(--cyan); }
+  .lb-pergame-title { color: #f5b82e; }
+  .lb-toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; justify-content: flex-end; }
+  .btn-lb-refresh { margin-left: auto; }
+  .lb-general-list { display: flex; flex-direction: column; gap: 8px; }
+  .lb-pergame-section { display: none; }
+  .lb-filter-inputs { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px; }
+  .lb-game-select { flex: 1; min-width: 200px; }
+  .lb-game-search { flex: 1; min-width: 180px; }
 
   .champion-spotlight-box {
     border: 1px solid var(--border-accent);
@@ -687,11 +698,10 @@
     border-radius: 12px;
     padding: 11px 14px;
     text-align: center;
-    box-shadow: none;
     margin-top: 10px;
   }
   .champion-label-top { font-size: 0.7rem; font-weight: 800; color: #f5b82e; letter-spacing: 0.04em; }
-  .champion-name-bold { font-size: 1.12rem; font-weight: 850; color: #ffffff; margin-top: 3px; }
+  .champion-name-bold { font-size: 1.12rem; font-weight: 800; color: #ffffff; margin-top: 3px; }
   .champion-xp-sub { font-size: 0.74rem; color: #d1d5db; font-weight: 600; margin-top: 1px; }
 
   .lb-horizontal-switch-row {
@@ -728,10 +738,6 @@
     box-shadow: 0 8px 24px var(--accent-glow);
   }
 
-  @media (max-width: 640px) {
-    .lb-horizontal-switch-row { flex-direction: column; }
-  }
-
   .lb-game-selector-bar {
     display: flex;
     align-items: center;
@@ -766,23 +772,13 @@
     box-shadow: 0 0 22px rgba(33, 217, 245, 0.18);
   }
 
-  .guest-lock-box {
-    padding: 24px;
-    border-radius: 16px;
-    text-align: center;
-    background: rgba(245, 158, 11, 0.08);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
   .ms-item-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 8px 11px; border-radius: 9px; background: var(--bg-inner);
     border: 1px solid rgba(163, 53, 255, 0.22); flex-wrap: wrap;
   }
+  .ms-benefit-title { font-size: 0.86rem; }
+  .ms-benefit-desc { font-size: 0.76rem; color: var(--text-secondary); }
 
   /* CYBER SHOP */
   .cyber-shop-shell {
@@ -808,6 +804,7 @@
   .cyber-shop-xp { font-size: 0.86rem; color: var(--text-secondary); margin-top: 4px; }
   .cyber-shop-xp strong { color: var(--cyan); font-weight: 800; }
   .cyber-promo-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .promo-input { width: 205px; }
   .cyber-shop-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -883,8 +880,36 @@
 
   /* PROFILO & ACHIEVEMENTS */
   .profile-centered-shell { width: 100%; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .profile-guest-screen { display: flex; flex-direction: column; gap: 18px; }
+  .profile-auth-screen { display: none; flex-direction: column; gap: 20px; }
+  .profile-guest-banner { border-color: var(--border-accent); }
+  .profile-guest-heading { font-size: 1.35rem; font-weight: 900; margin-top: 8px; }
+  .profile-guest-sub { font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px; }
   .profile-guest-box { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
   .profile-guest-card { background: var(--bg-inner); border: 1px solid rgba(163, 53, 255, 0.28); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .guest-auth-title { color: var(--cyan); }
+  .guest-benefits-title { color: #f5b82e; }
+  .guest-username-input,
+  .guest-referral-input,
+  .auth-forgot-btn--hidden { display: none; }
+  .auth-forgot-btn { align-self: flex-start; }
+  .auth-privacy-label {
+    display: none;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: var(--text-primary);
+    background: rgba(168, 85, 247, 0.12);
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    cursor: pointer;
+  }
+  .auth-privacy-label--visible { display: flex; }
+  .auth-privacy-checkbox { margin-top: 2px; accent-color: var(--accent-primary); }
+  .auth-privacy-link { color: var(--cyan); text-decoration: underline; }
+  .auth-error-text { font-size: 0.76rem; color: var(--red-neon); font-weight: 700; min-height: 16px; }
+  .auth-submit-full { width: 100%; }
 
   .profile-top-identity-card {
     background: linear-gradient(135deg, rgba(24, 18, 46, 0.96), rgba(16, 20, 36, 0.98));
@@ -896,6 +921,7 @@
     gap: 16px;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
   }
+  .hidden-file-input { display: none; }
   .profile-identity-main {
     display: flex;
     align-items: center;
@@ -919,6 +945,14 @@
     display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; overflow: hidden;
   }
   .profile-big-avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+  .profile-name-row-lg { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .profile-display-name { font-size: 1.5rem; font-weight: 900; color: #ffffff; }
+  .profile-session-status { font-size: 0.82rem; font-weight: 700; color: var(--red-neon); margin-top: 4px; }
+  .profile-xp-bar-wrap { margin-top: 10px; max-width: 340px; }
+  .profile-xp-bar-meta { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 5px; }
+  .profile-xp-bar-strong { color: #ffffff; }
+  .profile-xp-track-lg { height: 7px; }
+  .profile-avatar-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
   .profile-identity-controls {
     display: flex;
@@ -929,6 +963,10 @@
     padding-top: 14px;
     border-top: 1px solid var(--border-subtle);
   }
+  .profile-username-form { display: flex; gap: 8px; flex: 1; min-width: 240px; max-width: 440px; }
+  .profile-username-input { flex: 1; }
+  .btn-save-username { padding: 9px 16px; font-size: 0.78rem; }
+  .profile-referral-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
   .achievements-strip {
     display: grid;
@@ -976,15 +1014,6 @@
     border-radius: 999px; transition: width 0.3s ease;
   }
 
-  @media (max-width: 1024px) {
-    .achievements-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ach-tile { min-height: 142px; padding: 11px; }
-  }
-
-  @media (max-width: 560px) {
-    .achievements-strip { grid-template-columns: 1fr; }
-  }
-
   /* GRAFICI */
   .charts-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .charts-stack .chart-card-modern:last-child { grid-column: 1 / -1; }
@@ -1024,7 +1053,13 @@
   .kpi-card span { font-size: 0.66rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
   .kpi-card strong { font-size: 1.25rem; font-weight: 900; color: var(--cyan); }
 
+  .profile-ach-head { margin-bottom: 12px; }
+
   /* PRIVACY */
+  .privacy-card { border-color: var(--border-accent); max-width: 920px; margin: 0 auto; width: 100%; }
+  .privacy-title { font-size: 0.98rem; }
+  .privacy-subtitle { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; }
+  .privacy-articles { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
   .privacy-article-card {
     background: var(--bg-inner); border: 1px solid rgba(163, 53, 255, 0.24); border-radius: 12px;
     padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
@@ -1034,6 +1069,8 @@
   .privacy-list { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 
   /* IMPOSTAZIONI */
+  .settings-card { max-width: 920px; margin: 0 auto; width: 100%; border-color: var(--border-accent); }
+  .settings-title { font-size: 1rem; }
   .settings-clean-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
   .setting-tile {
     background: var(--bg-inner); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
@@ -1041,8 +1078,13 @@
     transition: border-color 0.2s ease;
   }
   .setting-tile:hover { border-color: var(--border-accent); }
+  .setting-tile--full { grid-column: 1 / -1; }
   .setting-tile-info h4 { font-size: 0.9rem; font-weight: 800; color: #ffffff; margin-bottom: 3px; }
   .setting-tile-info p { font-size: 0.76rem; color: var(--text-secondary); line-height: 1.35; }
+  .setting-danger-heading { color: #fca5a5; }
+  .setting-theme-controls { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  .setting-backup-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-backup-label { cursor: pointer; }
 
   .switch-pill { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
   .switch-pill input { opacity: 0; width: 0; height: 0; }
@@ -1110,6 +1152,16 @@
     gap: 10px;
   }
   .bot-chat-window.open { display: flex; }
+  .bot-chat-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
+  .bot-chat-title { font-size: 0.95rem; font-weight: 900; color: #ffffff; }
+  .bot-chat-sub { font-size: 0.72rem; color: var(--text-secondary); }
+  .btn-bot-close { padding: 5px 10px; }
+  .bot-quick-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .bot-quick-btn { padding: 5px 10px; font-size: 0.7rem; }
+  .bot-segnala-btn { padding: 5px 10px; font-size: 0.7rem; border-color: rgba(255, 59, 92, 0.5); color: #fda4af; }
+  .bot-bug-form { display: none; flex-direction: column; gap: 8px; }
+  .bot-chat-input-group { display: flex; gap: 8px; }
+  .bot-chat-input { flex: 1; }
 
   .chat-log {
     flex: 1;
@@ -1157,6 +1209,24 @@
   .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
   .modal-head h3 { font-size: 1.05rem; font-weight: 800; color: #ffffff; }
   .modal-close-btn { background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer; }
+  .modal-stack { display: flex; flex-direction: column; gap: 11px; }
+  .modal-tab-row { display: flex; gap: 8px; }
+  .modal-tab-btn { flex: 1; }
+  .modal-forgot-btn { align-self: flex-start; display: none; }
+  .modal-centered-box { text-align: center; }
+  .modal-prompt-desc { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px; }
+  .modal-actions-center { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .admin-modal-title { color: var(--red-neon); }
+  .admin-step { display: none; flex-direction: column; gap: 10px; }
+  .admin-step--active { display: flex; }
+  .admin-step-hint { font-size: 0.8rem; color: var(--text-secondary); }
+  .admin-step-warn { font-size: 0.8rem; color: #fca5a5; }
+  .admin-step-error { font-size: 0.78rem; color: var(--red-neon); font-weight: 700; }
+  .admin-controls-step { display: none; flex-direction: column; gap: 14px; }
+  .admin-inline-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .admin-flex-btn { flex: 1; }
+  .admin-flex-input { flex: 1; }
+  .admin-xp-input { width: 120px; }
 
   .admin-section-box {
     background: var(--bg-inner);
@@ -1176,6 +1246,7 @@
   }
 
   /* WHEEL MODAL */
+  .wheel-sub { font-size: 0.84rem; color: var(--text-secondary); }
   .wheel-stage { position: relative; width: 256px; height: 256px; margin: 14px auto 18px; }
   .wheel-pointer { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 23px solid #ffffff; z-index: 12; }
   .wheel-disc {
@@ -1188,7 +1259,6 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    transform-origin: 0 0;
     font-size: 0.66rem;
     font-weight: 900;
     color: #ffffff;
@@ -1196,7 +1266,16 @@
     pointer-events: none;
     white-space: nowrap;
   }
+  .wheel-slice-label--1 { transform: rotate(-60deg) translate(62px, -6px); }
+  .wheel-slice-label--2 { transform: rotate(0deg) translate(62px, -6px); }
+  .wheel-slice-label--3 { transform: rotate(60deg) translate(56px, -6px); }
+  .wheel-slice-label--4 { transform: rotate(120deg) translate(56px, -6px); }
+  .wheel-slice-label--5 { transform: rotate(180deg) translate(56px, -6px); }
+  .wheel-slice-label--6 { transform: rotate(240deg) translate(56px, -6px); }
   .wheel-cap { width: 56px; height: 56px; border-radius: 50%; background: var(--bg-main); border: 2px solid #ffffff; color: #ffffff; font-size: 0.74rem; font-weight: 900; display: flex; align-items: center; justify-content: center; z-index: 6; }
+  .wheel-prizes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; font-size: 0.72rem; font-weight: 800; }
+  .wheel-prize-chip { justify-content: center; padding: 6px; }
+  .wheel-spin-btn { width: 100%; }
 
   /* CERCHIO DI CARICAMENTO */
   .loading-circle-overlay {
@@ -1259,6 +1338,8 @@
     font-weight: 900;
     color: #ffffff;
   }
+  .loader-title { font-size: 0.95rem; font-weight: 800; color: #ffffff; }
+  .loader-sub { font-size: 0.78rem; color: var(--text-secondary); }
 
   /* TOAST */
   .toast-banner {
@@ -1271,32 +1352,6 @@
   .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 55; }
-
-  @media (min-width: 721px) and (max-width: 1180px) {
-    .sidebar { width: 210px; }
-    .main-area { padding: 18px 20px 88px; }
-    .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  @media (max-width: 1180px) {
-    .profile-guest-box, .charts-stack, .settings-clean-grid { grid-template-columns: 1fr; }
-    .charts-stack .chart-card-modern:last-child { grid-column: auto; }
-    .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-
-  @media (max-width: 900px) {
-    .sidebar { position: fixed; left: 0; top: 0; width: 244px !important; transform: translateX(-100%); }
-    .sidebar.open { transform: translateX(0); }
-    .sidebar-backdrop.open { display: block; }
-    .main-area { padding: 14px 14px 88px; }
-  }
-
-  @media (max-width: 680px) {
-    .catalog-grid { grid-template-columns: 1fr; }
-    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .search-input-wrap { width: 100%; order: 10; }
-    .bot-chat-window { right: 12px; bottom: 82px; width: calc(100vw - 24px); }
-  }
 
   /* DASHBOARD STILI */
   #view-dashboard {
@@ -1450,7 +1505,7 @@
 
   #view-dashboard .bottom-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 14px;
     align-items: stretch;
   }
@@ -1466,6 +1521,17 @@
   }
   #view-dashboard .panel.is-grow { flex: 1; }
 
+  #view-dashboard .panel.missions-panel {
+    height: 100%;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+  }
+
+  #view-dashboard .panel.missions-panel .activities-grid {
+    flex: 1 1 auto;
+    align-content: stretch;
+  }
+
   #view-dashboard .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
   #view-dashboard .section-title { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; color: var(--text-main); text-transform: uppercase; }
   #view-dashboard .section-explain { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4; }
@@ -1480,14 +1546,20 @@
     font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; text-transform: uppercase;
   }
 
-  #view-dashboard .activities-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1; }
+  #view-dashboard .activities-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; flex: 1; }
 
   #view-dashboard .activity-card {
+    min-width: 0;
     border-radius: 11px; padding: 12px 10px;
     background: radial-gradient(circle at 50% 18%, var(--act-glow), transparent 65%), var(--bg-inner);
     border: 1px solid var(--act-border);
     display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; gap: 6px;
   }
+  #view-dashboard .activity-card--marathon { --act-color: #21d9f5; --act-glow: rgba(33, 217, 245, 0.22); --act-border: rgba(33, 217, 245, 0.34); }
+  #view-dashboard .activity-card--dominator { --act-color: #ff8a2a; --act-glow: rgba(255, 138, 42, 0.22); --act-border: rgba(255, 138, 42, 0.34); }
+  #view-dashboard .activity-card--explorer { --act-color: #20e69a; --act-glow: rgba(32, 230, 154, 0.22); --act-border: rgba(32, 230, 154, 0.34); }
+  #view-dashboard .activity-card--critic { --act-color: #a335ff; --act-glow: rgba(163, 53, 255, 0.24); --act-border: rgba(163, 53, 255, 0.38); }
+
   #view-dashboard .activity-icon-wrap {
     width: 40px; height: 40px; border-radius: 50%; background: rgba(5, 6, 16, 0.65);
     border: 1.5px solid var(--act-color);
@@ -1544,7 +1616,7 @@
     padding: 9px 14px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
   }
 
-  #view-dashboard .profile-main { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+  #view-dashboard .profile-main { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; cursor: pointer; }
   #view-dashboard .profile-avatar-ring {
     width: 70px; height: 70px; border-radius: 50%; padding: 3px;
     background: linear-gradient(135deg, var(--purple-electric), var(--magenta));
@@ -1578,12 +1650,19 @@
 
   #view-dashboard .achievements-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; flex: 1; }
   #view-dashboard .ach-card {
+    min-width: 0;
     border-radius: 11px; padding: 10px 6px;
     background: radial-gradient(circle at 50% 26%, var(--ach-glow), transparent 68%), var(--bg-inner);
     border: 1px solid var(--ach-border);
     display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; gap: 4px;
     opacity: 0.48; filter: grayscale(0.45);
   }
+  #view-dashboard .ach-card--first-play { --ach-color: #21d9f5; --ach-glow: rgba(33, 217, 245, 0.22); --ach-border: rgba(33, 217, 245, 0.34); }
+  #view-dashboard .ach-card--first-vote { --ach-color: #f5b82e; --ach-glow: rgba(245, 184, 46, 0.22); --ach-border: rgba(245, 184, 46, 0.34); }
+  #view-dashboard .ach-card--tourney-ace { --ach-color: #20e69a; --ach-glow: rgba(32, 230, 154, 0.22); --ach-border: rgba(32, 230, 154, 0.34); }
+  #view-dashboard .ach-card--custom-profile { --ach-color: #a335ff; --ach-glow: rgba(163, 53, 255, 0.24); --ach-border: rgba(163, 53, 255, 0.38); }
+  #view-dashboard .ach-card--win-streak { --ach-color: #ff3b5c; --ach-glow: rgba(255, 59, 92, 0.22); --ach-border: rgba(255, 59, 92, 0.34); }
+
   #view-dashboard .ach-card.is-unlocked { opacity: 1; filter: none; border-color: var(--ach-color); }
   #view-dashboard .ach-icon {
     width: 34px; height: 34px; border-radius: 10px; background: rgba(5, 6, 16, 0.65);
@@ -1594,13 +1673,58 @@
   #view-dashboard .ach-tier { font-size: 0.56rem; color: var(--text-muted); line-height: 1.2; }
   #view-dashboard .ach-xp { font-size: 0.62rem; font-weight: 800; color: var(--ach-color); }
 
+  @media (max-width: 1200px) {
+    #view-dashboard .activities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #view-dashboard .achievements-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 721px) and (max-width: 1180px) {
+    .sidebar { width: 210px; }
+    .main-area { padding: 18px 20px 88px; }
+    .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1180px) {
+    .profile-guest-box, .charts-stack, .settings-clean-grid { grid-template-columns: 1fr; }
+    .charts-stack .chart-card-modern:last-child { grid-column: auto; }
+    .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   @media (max-width: 1024px) {
+    .topbar-center-brand {
+      position: static;
+      transform: none;
+      margin: 0 auto;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+    }
     #view-dashboard .bottom-grid { grid-template-columns: 1fr; }
+    #view-dashboard .panel.missions-panel { height: auto; }
+    .achievements-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ach-tile { min-height: 142px; padding: 11px; }
+  }
+  @media (max-width: 900px) {
+    .sidebar { position: fixed; left: 0; top: 0; width: 244px; transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-backdrop.open { display: block; }
+    .main-area { padding: 14px 14px 88px; }
   }
   @media (max-width: 720px) {
     #view-dashboard .hero-banner { flex-direction: column; padding: 16px; }
     #view-dashboard .mission-card { width: 100%; flex: none; }
     #view-dashboard .activities-grid, #view-dashboard .achievements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .topbar-center-brand { display: none; }
+    .catalog-grid { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bot-chat-window { right: 12px; bottom: 82px; width: calc(100vw - 24px); }
+  }
+  @media (max-width: 640px) {
+    .lb-horizontal-switch-row { flex-direction: column; }
+  }
+  @media (max-width: 560px) {
+    .achievements-strip { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    #view-dashboard .activities-grid, #view-dashboard .achievements-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -1617,35 +1741,35 @@
   </div>
   <nav aria-label="Menu principale" class="nav-list">
     <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="7" rx="1.5" width="7" x="3" y="3"></rect><rect height="7" rx="1.5" width="7" x="14" y="3"></rect><rect height="7" rx="1.5" width="7" x="3" y="14"></rect><rect height="7" rx="1.5" width="7" x="14" y="14"></rect></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="7" rx="1.5" width="7" x="3" y="3"></rect><rect height="7" rx="1.5" width="7" x="14" y="3"></rect><rect height="7" rx="1.5" width="7" x="3" y="14"></rect><rect height="7" rx="1.5" width="7" x="14" y="14"></rect></svg>
       <span data-i18n="nav_dashboard">Dashboard</span>
     </button>
     <button class="nav-item" data-view="games" onclick="switchView('games')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"></path><rect height="12" rx="4" width="20" x="2" y="6"></rect></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"></path><rect height="12" rx="4" width="20" x="2" y="6"></rect></svg>
       <span data-i18n="nav_games">Giochi</span>
     </button>
     <button class="nav-item" data-view="levels" onclick="switchView('levels')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path></svg>
       <span>Livelli &amp; Rank</span>
     </button>
     <button class="nav-item" data-view="leaderboard" onclick="switchView('leaderboard')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M8 21h8m-4-4v4m-5-8a5 5 0 0 1-5-5V5h5m10 8a5 5 0 0 0 5-5V5h-5M7 5h10v4a5 5 0 0 1-10 0V5z"></path></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4m-5-8a5 5 0 0 1-5-5V5h5m10 8a5 5 0 0 0 5-5V5h-5M7 5h10v4a5 5 0 0 1-10 0V5z"></path></svg>
       <span data-i18n="nav_leaderboard">Classifica</span>
     </button>
     <button class="nav-item" data-view="shop" onclick="switchView('shop')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
       <span data-i18n="nav_shop">Shop</span>
     </button>
     <button class="nav-item" data-view="profile" onclick="switchView('profile')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
       <span data-i18n="nav_profile">Profilo</span>
     </button>
     <button class="nav-item" data-view="privacy" onclick="switchView('privacy')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
       <span data-i18n="nav_privacy">Privacy</span>
     </button>
     <button class="nav-item" data-view="settings" onclick="switchView('settings')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
       <span data-i18n="nav_settings">Impostazioni</span>
     </button>
   </nav>
@@ -1669,7 +1793,7 @@
   <header class="topbar">
     <div class="topbar-left">
       <button aria-label="Menu" class="mobile-menu-btn" onclick="handleSidebarToggle()" title="Mostra/Nascondi Sidebar">
-        <svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+        <svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20"><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
       </button>
       <div class="welcome-block">
         <div class="welcome-kicker" data-i18n="welcome_back">BENTORNATO</div>
@@ -1684,41 +1808,41 @@
         <span id="topbarBoosterText">⚡ 2x XP 10:00</span>
       </div>
       <div class="topbar-center-brand" onclick="switchView('dashboard')" title="MasterSabba Arcade">
-      <span class="brand-white">MASTERSABBA</span> <span class="brand-purple">ARCADE</span>
-    </div>
+        <span class="brand-white">MASTERSABBA</span> <span class="brand-purple">ARCADE</span>
+      </div>
       <button class="icon-circle-btn" onclick="switchView('games')" title="Vai ai Giochi Arcade">
-        <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"></path><rect height="12" rx="4" width="20" x="2" y="6"></rect></svg>
+        <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"></path><rect height="12" rx="4" width="20" x="2" y="6"></rect></svg>
       </button>
       <button class="icon-circle-btn" onclick="openModal('wheelModal')" title="Ruota Fortuna 24H">
-        <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 3v7M12 14v7M3 12h7M14 12h7"></path></svg>
+        <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 3v7M12 14v7M3 12h7M14 12h7"></path></svg>
         <span class="notif-ping" id="wheelTopPingDot"></span>
       </button>
-      <div style="position:relative;">
+      <div class="notif-anchor">
         <button class="icon-circle-btn" id="bellBtn" onclick="toggleNotifPopover(event)" title="Notifiche">
-          <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
           <span class="notif-ping" id="wheelPingDot"></span>
         </button>
         <div class="notif-popover" id="notifPopover" onclick="event.stopPropagation()">
-          <div data-i18n="notif_panel_title" style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#c084fc;">Notifiche</div>
-          <div class="notif-item-row" id="notifBroadcastRow" style="display:none; border-color:rgba(255,59,92,0.5);">
+          <div class="notif-popover-title" data-i18n="notif_panel_title">Notifiche</div>
+          <div class="notif-item-row is-broadcast" id="notifBroadcastRow">
             <div>
-              <div style="font-size:0.78rem; font-weight:800; color:#fca5a5;">📢 Avviso Sistema</div>
-              <div id="notifBroadcastText" style="font-size:0.74rem; color:#ffffff;"></div>
+              <div class="notif-broadcast-label">📢 Avviso Sistema</div>
+              <div class="notif-broadcast-msg" id="notifBroadcastText"></div>
             </div>
           </div>
           <div class="notif-item-row">
             <div>
-              <div data-i18n="wheel_ready_title" id="notifWheelTitle" style="font-size:0.82rem; font-weight:700; color:#ffffff;">Giro gratuito disponibile!</div>
-              <div data-i18n="wheel_ready_sub" id="notifWheelSub" style="font-size:0.74rem; color:var(--text-secondary);">Gira ogni 24 ore per vincere XP o Booster.</div>
+              <div class="notif-item-title" data-i18n="wheel_ready_title" id="notifWheelTitle">Giro gratuito disponibile!</div>
+              <div class="notif-item-sub" data-i18n="wheel_ready_sub" id="notifWheelSub">Gira ogni 24 ore per vincere XP o Booster.</div>
             </div>
-            <button class="btn-card-play" data-i18n="spin_btn" onclick="closeNotifPopover(); openModal('wheelModal');" style="padding:6px 11px; font-size:0.72rem;" type="button">GIRA</button>
+            <button class="btn-card-play btn-notif-spin" data-i18n="spin_btn" onclick="closeNotifPopover(); openModal('wheelModal');" type="button">GIRA</button>
           </div>
           <div class="notif-item-row">
             <div>
-              <div data-i18n="tourney_badge" style="font-size:0.82rem; font-weight:700; color:#ffffff;">⚔️ TORNEO SETTIMANALE</div>
-              <div id="notifTourneySub" style="font-size:0.74rem; color:var(--text-secondary);">Free the Key</div>
+              <div class="notif-item-title" data-i18n="tourney_badge">⚔️ TORNEO SETTIMANALE</div>
+              <div class="notif-item-sub" id="notifTourneySub">Free the Key</div>
             </div>
-            <button class="btn-ghost" data-i18n="play_btn_card" onclick="closeNotifPopover(); launchHeroGame();" style="padding:6px 10px; font-size:0.72rem;" type="button">GIOCA</button>
+            <button class="btn-ghost btn-notif-play" data-i18n="play_btn_card" onclick="closeNotifPopover(); launchHeroGame();" type="button">GIOCA</button>
           </div>
         </div>
       </div>
@@ -1732,7 +1856,7 @@
   <!-- BROADCAST STRIP -->
   <div class="broadcast-strip" id="hubBroadcastStrip">
     <span id="hubBroadcastMsg">📢 Messaggio di sistema</span>
-    <button class="btn-ghost" onclick="dismissBroadcastBanner()" style="padding:4px 10px; font-size:0.72rem;" type="button">✕</button>
+    <button class="btn-ghost btn-broadcast-close" onclick="dismissBroadcastBanner()" type="button">✕</button>
   </div>
 
   <!-- VIEW 1: DASHBOARD -->
@@ -1754,7 +1878,7 @@
           </div>
           <div class="hero-cta-row">
             <button class="launch-btn" id="launchGameBtn" onclick="launchHeroGame()" type="button">
-              <svg fill="currentColor" height="13" viewbox="0 0 24 24" width="13"><polygon points="6,4 20,12 6,20"></polygon></svg>
+              <svg fill="currentColor" height="13" viewBox="0 0 24 24" width="13"><polygon points="6,4 20,12 6,20"></polygon></svg>
               <span data-i18n="launch_game">AVVIA GIOCO</span>
             </button>
           </div>
@@ -1765,21 +1889,21 @@
             <div class="mission-chapter" id="missionChapter">NON FIDARTI
 TOURNAMENT</div>
           </div>
-          <div class="mission-ring" id="missionRing" style="--pct: 0;">
+          <div class="mission-ring" id="missionRing">
             <span id="missionPct">0%</span>
           </div>
           <div class="mission-ratio-label" id="missionObjRatio">0 / 500 Punti</div>
           <div class="mission-meta-list">
             <div class="mission-meta-item">
               <span class="mission-meta-label">
-                <svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
                 <span data-i18n="time_left">Timer</span>
               </span>
               <strong class="is-timer" id="tourneyTimer">00:00:00:00</strong>
             </div>
             <div class="mission-meta-item">
               <span class="mission-meta-label">
-                <svg viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+                <svg viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
                 <span data-i18n="best_score">Record</span>
               </span>
               <strong id="missionBestScore">0 pts</strong>
@@ -1792,51 +1916,51 @@ TOURNAMENT</div>
       <section class="bottom-grid">
         <!-- COLONNA SINISTRA: MISSIONI GIORNALIERE -->
         <div class="col-stack">
-          <div class="panel is-grow">
+          <div class="panel missions-panel is-grow">
             <div class="section-head">
               <h2 class="section-title" data-i18n="daily_missions">MISSIONI GIORNALIERE</h2>
               <span class="legend-pill" id="dailyResetTag">Reset 24H</span>
             </div>
             <p class="section-explain">Completa gli obiettivi del giorno per riscattare un bonus moderato sincronizzato con livelli, shop e classifica.</p>
             <div class="activities-grid">
-              <article class="activity-card" style="--act-color:#21d9f5; --act-glow:rgba(33,217,245,0.22); --act-border:rgba(33,217,245,0.34);">
+              <article class="activity-card activity-card--marathon">
                 <div class="activity-icon-wrap">
-                  <svg viewbox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>
                 </div>
                 <div class="activity-title">MARATONETA</div>
                 <div class="activity-desc">Avvia 4 partite oggi</div>
                 <div class="activity-ratio" id="m-prog-marathon">0 / 4</div>
-                <div class="activity-track"><div class="activity-fill" id="m-bar-marathon" style="width: 0%;"></div></div>
+                <div class="activity-track"><div class="activity-fill" id="m-bar-marathon"></div></div>
                 <button class="mission-claim-btn" id="m-btn-marathon" onclick="claimDashboardMission('marathon')" type="button">IN CORSO</button>
               </article>
-              <article class="activity-card" style="--act-color:#ff8a2a; --act-glow:rgba(255,138,42,0.22); --act-border:rgba(255,138,42,0.34);">
+              <article class="activity-card activity-card--dominator">
                 <div class="activity-icon-wrap">
-                  <svg viewbox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path></svg>
+                  <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path></svg>
                 </div>
                 <div class="activity-title">DOMINATORE</div>
                 <div class="activity-desc">Vinci 5 partite oggi</div>
                 <div class="activity-ratio" id="m-prog-dominator">0 / 5</div>
-                <div class="activity-track"><div class="activity-fill" id="m-bar-dominator" style="width: 0%;"></div></div>
+                <div class="activity-track"><div class="activity-fill" id="m-bar-dominator"></div></div>
                 <button class="mission-claim-btn" id="m-btn-dominator" onclick="claimDashboardMission('dominator')" type="button">IN CORSO</button>
               </article>
-              <article class="activity-card" style="--act-color:#20e69a; --act-glow:rgba(32,230,154,0.22); --act-border:rgba(32,230,154,0.34);">
+              <article class="activity-card activity-card--explorer">
                 <div class="activity-icon-wrap">
-                  <svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"></polygon></svg>
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"></polygon></svg>
                 </div>
                 <div class="activity-title">ESPLORATORE PRO</div>
                 <div class="activity-desc">Prova 4 titoli diversi</div>
                 <div class="activity-ratio" id="m-prog-explorer">0 / 4</div>
-                <div class="activity-track"><div class="activity-fill" id="m-bar-explorer" style="width: 0%;"></div></div>
+                <div class="activity-track"><div class="activity-fill" id="m-bar-explorer"></div></div>
                 <button class="mission-claim-btn" id="m-btn-explorer" onclick="claimDashboardMission('explorer')" type="button">IN CORSO</button>
               </article>
-              <article class="activity-card" style="--act-color:#a335ff; --act-glow:rgba(163,53,255,0.24); --act-border:rgba(163,53,255,0.38);">
+              <article class="activity-card activity-card--critic">
                 <div class="activity-icon-wrap">
-                  <svg viewbox="0 0 24 24"><path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z"></path></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z"></path></svg>
                 </div>
                 <div class="activity-title">CRITICO ESPERTO</div>
                 <div class="activity-desc">Vota 3 giochi diversi</div>
                 <div class="activity-ratio" id="m-prog-critic">0 / 3</div>
-                <div class="activity-track"><div class="activity-fill" id="m-bar-critic" style="width: 0%;"></div></div>
+                <div class="activity-track"><div class="activity-fill" id="m-bar-critic"></div></div>
                 <button class="mission-claim-btn" id="m-btn-critic" onclick="claimDashboardMission('critic')" type="button">IN CORSO</button>
               </article>
             </div>
@@ -1850,7 +1974,7 @@ TOURNAMENT</div>
               <h2 class="section-title" data-i18n="player_profile">PROFILO GIOCATORE</h2>
               <button class="view-all-btn" onclick="switchView('levels')" type="button">SCALA RANK</button>
             </div>
-            <div class="profile-main" onclick="switchView('profile')" style="cursor:pointer;">
+            <div class="profile-main" onclick="switchView('profile')">
               <div class="profile-avatar-ring" id="dashAvatarWrap"></div>
               <div class="profile-details">
                 <div class="profile-name-row">
@@ -1886,7 +2010,7 @@ TOURNAMENT</div>
             </div>
             <div class="invite-box-panel">
               <div class="invite-icon-box">
-                <svg viewbox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" x2="20" y1="8" y2="14"></line><line x1="23" x2="17" y1="11" y2="11"></line></svg>
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" x2="20" y1="8" y2="14"></line><line x1="23" x2="17" y1="11" y2="11"></line></svg>
               </div>
               <div class="invite-info">
                 <div class="invite-title">CONDIVIDI IL TUO CODICE ARENA</div>
@@ -1907,32 +2031,32 @@ TOURNAMENT</div>
             </div>
             <p class="section-explain">Prove impegnative: sblocchi rari, vittorie importanti e maestria nell'Arcade.</p>
             <div class="achievements-grid" id="homeAchRow">
-              <div class="ach-card" id="ach-firstPlay" style="--ach-color:#21d9f5; --ach-glow:rgba(33,217,245,0.22); --ach-border:rgba(33,217,245,0.34);">
-                <div class="ach-icon"><svg viewbox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"></polygon></svg></div>
+              <div class="ach-card ach-card--first-play" id="ach-firstPlay">
+                <div class="ach-icon"><svg viewBox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"></polygon></svg></div>
                 <div class="ach-name">MARATONA 25</div>
                 <div class="ach-tier">25+ partite giocate</div>
                 <div class="ach-xp">+600 XP</div>
               </div>
-              <div class="ach-card" id="ach-firstVote" style="--ach-color:#f5b82e; --ach-glow:rgba(245,184,46,0.22); --ach-border:rgba(245,184,46,0.34);">
-                <div class="ach-icon"><svg viewbox="0 0 24 24"><path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z"></path></svg></div>
+              <div class="ach-card ach-card--first-vote" id="ach-firstVote">
+                <div class="ach-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z"></path></svg></div>
                 <div class="ach-name">CRITICO 10</div>
                 <div class="ach-tier">Vota 10 giochi</div>
                 <div class="ach-xp">+500 XP</div>
               </div>
-              <div class="ach-card" id="ach-tourneyAce" style="--ach-color:#20e69a; --ach-glow:rgba(32,230,154,0.22); --ach-border:rgba(32,230,154,0.34);">
-                <div class="ach-icon"><svg viewbox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+              <div class="ach-card ach-card--tourney-ace" id="ach-tourneyAce">
+                <div class="ach-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
                 <div class="ach-name">ARENA MASTER</div>
                 <div class="ach-tier">10+ partite torneo</div>
                 <div class="ach-xp">+800 XP</div>
               </div>
-              <div class="ach-card" id="ach-customProfile" style="--ach-color:#a335ff; --ach-glow:rgba(163,53,255,0.24); --ach-border:rgba(163,53,255,0.38);">
-                <div class="ach-icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"></path></svg></div>
+              <div class="ach-card ach-card--custom-profile" id="ach-customProfile">
+                <div class="ach-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"></path></svg></div>
                 <div class="ach-name">COLLEZIONISTA</div>
                 <div class="ach-tier">3+ sblocchi shop</div>
                 <div class="ach-xp">+1.000 XP</div>
               </div>
-              <div class="ach-card" id="ach-winStreak" style="--ach-color:#ff3b5c; --ach-glow:rgba(255,59,92,0.22); --ach-border:rgba(255,59,92,0.34);">
-                <div class="ach-icon"><svg viewbox="0 0 24 24"><path d="M12 2c2.5 3.5 6 6.2 6 10.5a6 6 0 1 1-12 0c0-2.4 1.3-4.6 3-6.5.2 2 1.5 3 3 3-1-2.5-.5-4.8 0-7z"></path></svg></div>
+              <div class="ach-card ach-card--win-streak" id="ach-winStreak">
+                <div class="ach-icon"><svg viewBox="0 0 24 24"><path d="M12 2c2.5 3.5 6 6.2 6 10.5a6 6 0 1 1-12 0c0-2.4 1.3-4.6 3-6.5.2 2 1.5 3 3 3-1-2.5-.5-4.8 0-7z"></path></svg></div>
                 <div class="ach-name">LEGGENDA 15</div>
                 <div class="ach-tier">15+ vittorie totali</div>
                 <div class="ach-xp">+1.500 XP</div>
@@ -1947,9 +2071,9 @@ TOURNAMENT</div>
   <!-- VIEW 2: GIOCHI ARCADE -->
   <section class="view-section" id="view-games">
     <div class="panel-card">
-      <div class="panel-header" style="margin-bottom:14px;">
-        <span class="panel-title" data-i18n="all_games_title" style="font-size:1.05rem;">TUTTI I GIOCHI</span>
-        <span id="gamesTourneyHint" style="font-size:0.82rem; color:#f5b82e; font-weight:700;"></span>
+      <div class="panel-header games-panel-head">
+        <span class="panel-title games-panel-title" data-i18n="all_games_title">TUTTI I GIOCHI</span>
+        <span class="games-tourney-hint" id="gamesTourneyHint"></span>
       </div>
       <div class="filter-pills-row" id="categoryFilterRow">
         <button class="filter-pill-btn active" data-cat="all" data-i18n="cat_all" onclick="setGameCategory('all', this)">Tutti</button>
@@ -1964,17 +2088,17 @@ TOURNAMENT</div>
     <div class="catalog-grid" id="gamesCatalogGrid"></div>
   </section>
 
-  <!-- VIEW LIVELLI & SCALA RANK (NOMI PULITI SENZA PREFISSI) -->
+  <!-- VIEW LIVELLI & SCALA RANK -->
   <section class="view-section" id="view-levels">
     <div class="rank-ladder-panel">
       <div class="rank-ladder-header">
         <div>
           <h2 id="currentRankTitle">Rank Attuale: Iniziativa</h2>
-          <p id="currentLevelSubtitle" style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">
+          <p class="rank-ladder-subtitle" id="currentLevelSubtitle">
             Stato: Guest · Livello 0 · 0 XP totali
           </p>
         </div>
-        <div id="nextLevelProgressText" style="font-size:0.88rem; font-weight:800; color:var(--cyan);">
+        <div class="rank-ladder-progress" id="nextLevelProgressText">
           Registrati per salire oltre il Livello 0
         </div>
       </div>
@@ -1983,60 +2107,61 @@ TOURNAMENT</div>
   </section>
 
   <!-- VIEW 3: CLASSIFICA CON FIREBASE REALTIME DATABASE -->
-<section class="view-section" id="view-leaderboard">
-<div class="panel-card">
-<div class="panel-header">
-<div>
-<span class="panel-title" data-i18n="nav_leaderboard" style="font-size:0.98rem; color:#ec4899;">CLASSIFICA</span>
-<div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">Classifica sincronizzata su Firebase Realtime Database (Generale e Per Gioco).</div>
-</div>
-<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto; justify-content:flex-end;">
-<span class="rank-pill" id="lbActiveUserPill">Giocatore: Guest</span>
-<button class="btn-ghost" data-i18n="refresh_btn" onclick="refreshLeaderboardData(true)" style="margin-left:auto;" type="button">Aggiorna</button>
-</div>
-</div>
-<div class="champion-spotlight-box">
-<div class="champion-label-top">👑 CAMPIONE ASSOLUTO</div>
-<div class="champion-name-bold" id="fullLbChampion">-</div>
-<div class="champion-xp-sub" id="fullLbChampionXp">0 XP Totali</div>
-</div>
-<!-- DUE BOTTONI AFFIANCATI IN ORIZZONTALE -->
-<div class="lb-horizontal-switch-row">
-<button class="lb-horizontal-btn active" id="btnLbModeGeneral" onclick="switchLeaderboardTab('general')" type="button">
-<span>🌐 CLASSIFICA GENERALE</span>
-</button>
-<button class="lb-horizontal-btn" id="btnLbModePerGame" onclick="switchLeaderboardTab('per_game')" type="button">
-<span>🕹️ CLASSIFICA PER GIOCO</span>
-</button>
-</div>
-</div>
-<!-- TAB 1: CLASSIFICA GENERALE -->
-<div class="panel-card" id="lbGeneralSection">
-<div class="panel-header" style="margin-bottom:12px;">
-<span class="panel-title" style="color:var(--cyan);">🌐 CLASSIFICA GENERALE (XP TOTALI)</span>
-<span class="rank-pill" id="lbGeneralSourceBadge">Firebase Live</span>
-</div>
-<div id="globalLeaderboardList" style="display:flex; flex-direction:column; gap:8px;"></div>
-</div>
-<!-- TAB 2: CLASSIFICA PER GIOCO -->
-<div class="panel-card" id="lbPerGameSection" style="display:none;">
-<div class="panel-header" style="margin-bottom:12px;">
-<span class="panel-title" style="color:#f5b82e;">🕹️ CLASSIFICA PER GIOCO</span>
-<span class="rank-pill" id="lbSelectedGameBadge">Tutti i giochi</span>
-</div>
-<div class="lb-game-selector-bar">
-<div style="display:flex; gap:8px; flex-wrap:wrap; flex:1; min-width:240px;">
-<select class="ui-select" id="lbGameSelectDropdown" onchange="renderGameSpecificLeaderboard()" style="flex:1; min-width:200px;">
-<option value="__ALL__">Mostra tutti i giochi</option>
-</select>
-<input class="ui-input" id="lbGameSearchInput" oninput="renderGameSpecificLeaderboard()" placeholder="Filtra per nome gioco..." style="flex:1; min-width:180px;" type="text"/>
-</div>
-<button class="btn-ghost" onclick="resetGameLeaderboardFilter()" type="button">Mostra Tutti</button>
-</div>
-<div class="lb-per-game-grid" id="gameSpecificLeaderboardList"></div>
-</div>
-</section>
-<!-- VIEW 4: CYBER SHOP -->
+  <section class="view-section" id="view-leaderboard">
+    <div class="panel-card">
+      <div class="panel-header">
+        <div>
+          <span class="panel-title lb-title-pink" data-i18n="nav_leaderboard">CLASSIFICA</span>
+          <div class="panel-subtitle">Classifica sincronizzata su Firebase Realtime Database (Generale e Per Gioco).</div>
+        </div>
+        <div class="lb-toolbar-actions">
+          <span class="rank-pill" id="lbActiveUserPill">Giocatore: Guest</span>
+          <button class="btn-ghost btn-lb-refresh" data-i18n="refresh_btn" onclick="refreshLeaderboardData(true)" type="button">Aggiorna</button>
+        </div>
+      </div>
+      <div class="champion-spotlight-box">
+        <div class="champion-label-top">👑 CAMPIONE ASSOLUTO</div>
+        <div class="champion-name-bold" id="fullLbChampion">-</div>
+        <div class="champion-xp-sub" id="fullLbChampionXp">0 XP Totali</div>
+      </div>
+      <!-- DUE BOTTONI AFFIANCATI IN ORIZZONTALE -->
+      <div class="lb-horizontal-switch-row">
+        <button class="lb-horizontal-btn active" id="btnLbModeGeneral" onclick="switchLeaderboardTab('general')" type="button">
+          <span>🌐 CLASSIFICA GENERALE</span>
+        </button>
+        <button class="lb-horizontal-btn" id="btnLbModePerGame" onclick="switchLeaderboardTab('per_game')" type="button">
+          <span>🕹️ CLASSIFICA PER GIOCO</span>
+        </button>
+      </div>
+    </div>
+    <!-- TAB 1: CLASSIFICA GENERALE -->
+    <div class="panel-card" id="lbGeneralSection">
+      <div class="panel-header lb-section-head">
+        <span class="panel-title lb-general-title">🌐 CLASSIFICA GENERALE (XP TOTALI)</span>
+        <span class="rank-pill" id="lbGeneralSourceBadge">Firebase Live</span>
+      </div>
+      <div class="lb-general-list" id="globalLeaderboardList"></div>
+    </div>
+    <!-- TAB 2: CLASSIFICA PER GIOCO -->
+    <div class="panel-card lb-pergame-section" id="lbPerGameSection">
+      <div class="panel-header lb-section-head">
+        <span class="panel-title lb-pergame-title">🕹️ CLASSIFICA PER GIOCO</span>
+        <span class="rank-pill" id="lbSelectedGameBadge">Tutti i giochi</span>
+      </div>
+      <div class="lb-game-selector-bar">
+        <div class="lb-filter-inputs">
+          <select class="ui-select lb-game-select" id="lbGameSelectDropdown" onchange="renderGameSpecificLeaderboard()">
+            <option value="__ALL__">Mostra tutti i giochi</option>
+          </select>
+          <input class="ui-input lb-game-search" id="lbGameSearchInput" oninput="renderGameSpecificLeaderboard()" placeholder="Filtra per nome gioco..." type="text"/>
+        </div>
+        <button class="btn-ghost" onclick="resetGameLeaderboardFilter()" type="button">Mostra Tutti</button>
+      </div>
+      <div class="lb-per-game-grid" id="gameSpecificLeaderboardList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: CYBER SHOP -->
   <section class="view-section" id="view-shop">
     <div class="cyber-shop-shell">
       <div class="cyber-shop-header">
@@ -2047,7 +2172,7 @@ TOURNAMENT</div>
           </div>
         </div>
         <div class="cyber-promo-box">
-          <input class="ui-input" id="promoInput" placeholder="Codice Promo" style="width:205px;" type="text"/>
+          <input class="ui-input promo-input" id="promoInput" placeholder="Codice Promo" type="text"/>
           <button class="btn-card-play" data-i18n="redeem_btn" onclick="redeemPromoCode()" type="button">RISCATTA</button>
         </div>
       </div>
@@ -2058,43 +2183,43 @@ TOURNAMENT</div>
   <!-- VIEW 5: PROFILO -->
   <section class="view-section" id="view-profile">
     <div class="profile-centered-shell">
-      <div id="profileGuestScreen" style="display:flex; flex-direction:column; gap:18px;">
-        <div class="panel-card" style="border-color: var(--border-accent);">
+      <div class="profile-guest-screen" id="profileGuestScreen">
+        <div class="panel-card profile-guest-banner">
           <span class="rank-pill">GUEST · LIVELLO 0</span>
-          <h2 style="font-size:1.35rem; font-weight:900; margin-top:8px;">Accedi o Crea il tuo Account</h2>
-          <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Sei attualmente in modalità Guest (Livello 0). Registrati o accedi per salire di livello, sbloccare la classifica e sincronizzare i tuoi progressi su Firebase Realtime Database.</p>
+          <h2 class="profile-guest-heading">Accedi o Crea il tuo Account</h2>
+          <p class="profile-guest-sub">Sei attualmente in modalità Guest (Livello 0). Registrati o accedi per salire di livello, sbloccare la classifica e sincronizzare i tuoi progressi su Firebase Realtime Database.</p>
         </div>
         <div class="panel-card">
           <div class="profile-guest-box">
             <div class="profile-guest-card">
               <div class="panel-header">
-                <span class="panel-title" id="guestAuthHeading" style="color:var(--cyan);">🔐 ACCEDI AL TUO ACCOUNT</span>
+                <span class="panel-title guest-auth-title" id="guestAuthHeading">🔐 ACCEDI AL TUO ACCOUNT</span>
                 <button class="btn-ghost" id="guestSwitchModeBtn" onclick="toggleGuestProfileMode()" type="button">Crea Account</button>
               </div>
-              <input class="ui-input" id="guestRegUsername" placeholder="Nome Giocatore (GamerTag)" style="display:none;" type="text"/>
+              <input class="ui-input guest-username-input" id="guestRegUsername" placeholder="Nome Giocatore (GamerTag)" type="text"/>
               <input class="ui-input" id="guestRegEmail" placeholder="Indirizzo Email" type="email"/>
               <input class="ui-input" id="guestRegPassword" placeholder="Password" type="password"/>
-              <button class="panel-link" id="guestForgotPasswordBtn" onclick="sendPasswordReset('guestRegEmail','guestAuthError')" style="align-self:flex-start;" type="button">Password dimenticata?</button>
-              <input class="ui-input" id="guestReferralCodeInput" placeholder="Codice Invito Amico (Opzionale)" style="display:none;" type="text"/>
-              <label id="guestPrivacyLabel" style="display:none; align-items:flex-start; gap:8px; font-size:0.76rem; color:var(--text-primary); background:rgba(168,85,247,0.12); padding:10px 12px; border-radius:9px; border:1px solid rgba(168,85,247,0.35); cursor:pointer;">
-                <input id="guestPrivacyCheckbox" style="margin-top:2px; accent-color:var(--accent-primary);" type="checkbox"/>
-                <span>Dichiaro di aver letto e accettato l'<a href="#" onclick="event.preventDefault(); switchView('privacy');" style="color:var(--cyan); text-decoration:underline;">Informativa sulla Privacy (GDPR)</a>.</span>
+              <button class="panel-link auth-forgot-btn" id="guestForgotPasswordBtn" onclick="sendPasswordReset('guestRegEmail','guestAuthError')" type="button">Password dimenticata?</button>
+              <input class="ui-input guest-referral-input" id="guestReferralCodeInput" placeholder="Codice Invito Amico (Opzionale)" type="text"/>
+              <label class="auth-privacy-label" id="guestPrivacyLabel">
+                <input class="auth-privacy-checkbox" id="guestPrivacyCheckbox" type="checkbox"/>
+                <span>Dichiaro di aver letto e accettato l'<a class="auth-privacy-link" href="#" onclick="event.preventDefault(); switchView('privacy');">Informativa sulla Privacy (GDPR)</a>.</span>
               </label>
-              <div id="guestAuthError" style="font-size:0.76rem; color:var(--red-neon); font-weight:700; min-height:16px;"></div>
-              <button class="btn-launch-primary" id="guestPrimarySubmitBtn" onclick="handleGuestProfileSubmit()" style="width:100%;" type="button">Accedi</button>
+              <div class="auth-error-text" id="guestAuthError"></div>
+              <button class="btn-launch-primary auth-submit-full" id="guestPrimarySubmitBtn" onclick="handleGuestProfileSubmit()" type="button">Accedi</button>
             </div>
             <div class="profile-guest-card">
-              <span class="panel-title" style="color:#f5b82e;">✨ VANTAGGI ACCOUNT &amp; REFERRAL</span>
+              <span class="panel-title guest-benefits-title">✨ VANTAGGI ACCOUNT &amp; REFERRAL</span>
               <div class="ms-item-row">
                 <div>
-                  <h4 style="font-size:0.86rem;">🤝 Bonus Invita un Amico (+6.000 XP)</h4>
-                  <p style="font-size:0.76rem; color:var(--text-secondary);">Se ti registri con un codice invito ricevi +1.500 XP, e quando arrivi a 10.000 XP il tuo amico ottiene +6.000 XP.</p>
+                  <h4 class="ms-benefit-title">🤝 Bonus Invita un Amico (+6.000 XP)</h4>
+                  <p class="ms-benefit-desc">Se ti registri con un codice invito ricevi +1.500 XP, e quando arrivi a 10.000 XP il tuo amico ottiene +6.000 XP.</p>
                 </div>
               </div>
               <div class="ms-item-row">
                 <div>
-                  <h4 style="font-size:0.86rem;">📊 Grafici &amp; Statistiche Avanzate</h4>
-                  <p style="font-size:0.76rem; color:var(--text-secondary);">Analizza vittorie, progressione livelli e tempo di gioco.</p>
+                  <h4 class="ms-benefit-title">📊 Grafici &amp; Statistiche Avanzate</h4>
+                  <p class="ms-benefit-desc">Analizza vittorie, progressione livelli e tempo di gioco.</p>
                 </div>
               </div>
             </div>
@@ -2102,9 +2227,9 @@ TOURNAMENT</div>
         </div>
       </div>
 
-      <div id="profileAuthenticatedScreen" style="display:none; flex-direction:column; gap:20px;">
+      <div class="profile-auth-screen" id="profileAuthenticatedScreen">
         <div class="profile-top-identity-card">
-          <input accept="image/*" id="avatarFileInput" onchange="handleAvatarFileUpload(event)" style="display:none;" type="file"/>
+          <input accept="image/*" class="hidden-file-input" id="avatarFileInput" onchange="handleAvatarFileUpload(event)" type="file"/>
           <div class="profile-identity-main">
             <div class="profile-identity-left">
               <div class="avatar-status-anchor">
@@ -2114,23 +2239,23 @@ TOURNAMENT</div>
                 <span class="system-status-dot large is-disconnected" id="profileStatusDot" title="Disconnesso account"></span>
               </div>
               <div>
-                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <h2 id="fullProfileNameDisplay" style="font-size:1.5rem; font-weight:900; color:#ffffff;">Player</h2>
+                <div class="profile-name-row-lg">
+                  <h2 class="profile-display-name" id="fullProfileNameDisplay">Player</h2>
                   <span class="rank-pill" id="fullProfileRank">Iniziativa</span>
                 </div>
-                <div id="profileSessionStatusText" style="font-size:0.82rem; font-weight:700; color:var(--red-neon); margin-top:4px;">🔴 Disconnesso account</div>
-                <div style="margin-top:10px; max-width:340px;">
-                  <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary); margin-bottom:5px;">
-                    <span>Livello <strong id="fullProfileLevel" style="color:#ffffff;">0</strong></span>
+                <div class="profile-session-status" id="profileSessionStatusText">🔴 Disconnesso account</div>
+                <div class="profile-xp-bar-wrap">
+                  <div class="profile-xp-bar-meta">
+                    <span>Livello <strong class="profile-xp-bar-strong" id="fullProfileLevel">0</strong></span>
                     <span id="fullProfileXpProgress">0 / 350 XP</span>
                   </div>
-                  <div class="xp-mini-track" style="height:7px;">
+                  <div class="xp-mini-track profile-xp-track-lg">
                     <div class="xp-mini-fill" id="fullProfileXpBar"></div>
                   </div>
                 </div>
               </div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="profile-avatar-actions">
               <button class="btn-ghost" onclick="document.getElementById('avatarFileInput').click()" type="button">📷 Carica Foto</button>
               <button class="btn-ghost" onclick="setDefaultImageAvatar('Image/Profilo1.jpg')" type="button">🖼️ Default</button>
               <button class="btn-ghost" onclick="setDefaultEmojiAvatar('⚡')" type="button">⚡</button>
@@ -2140,11 +2265,11 @@ TOURNAMENT</div>
             </div>
           </div>
           <div class="profile-identity-controls">
-            <div style="display:flex; gap:8px; flex:1; min-width:240px; max-width:440px;">
-              <input class="ui-input" id="profileUsernameInput" placeholder="Nuovo Nome Giocatore" style="flex:1;" type="text"/>
-              <button class="btn-launch-primary" onclick="saveProfileUsername()" style="padding:9px 16px; font-size:0.78rem;">Salva Nome</button>
+            <div class="profile-username-form">
+              <input class="ui-input profile-username-input" id="profileUsernameInput" placeholder="Nuovo Nome Giocatore" type="text"/>
+              <button class="btn-launch-primary btn-save-username" onclick="saveProfileUsername()" type="button">Salva Nome</button>
             </div>
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div class="profile-referral-actions">
               <span class="invite-code-pill" id="profileReferralCode">MS-GUEST</span>
               <button class="btn-ghost" onclick="copyReferralCode()" type="button">Copia Invito</button>
               <button class="btn-danger-soft" onclick="handleLogout()" type="button">Disconnetti</button>
@@ -2192,7 +2317,7 @@ TOURNAMENT</div>
           </div>
         </div>
         <div class="panel-card">
-          <div class="panel-header" style="margin-bottom:12px;">
+          <div class="panel-header profile-ach-head">
             <span class="panel-title">ACHIEVEMENTS E TRAGUARDI</span>
             <span class="rank-pill" id="profileAchCounterPill">0 / 5 Sbloccati</span>
           </div>
@@ -2204,15 +2329,15 @@ TOURNAMENT</div>
 
   <!-- VIEW 6: PRIVACY -->
   <section class="view-section" id="view-privacy">
-    <div class="panel-card" style="border-color: var(--border-accent); max-width:920px; margin:0 auto; width:100%;">
+    <div class="panel-card privacy-card">
       <div class="panel-header">
         <div>
-          <span class="panel-title" style="font-size:0.98rem;">REGOLAMENTO E INFORMATIVA SULLA PRIVACY</span>
-          <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">Disciplina sul trattamento dei dati personali e sull'utilizzo della piattaforma MasterSabba Arcade (Regolamento UE 2016/679 - GDPR e D.Lgs. 196/2003).</div>
+          <span class="panel-title privacy-title">REGOLAMENTO E INFORMATIVA SULLA PRIVACY</span>
+          <div class="privacy-subtitle">Disciplina sul trattamento dei dati personali e sull'utilizzo della piattaforma MasterSabba Arcade (Regolamento UE 2016/679 - GDPR e D.Lgs. 196/2003).</div>
         </div>
         <span class="rank-pill">REGOLAMENTO ATTIVO · GDPR</span>
       </div>
-      <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+      <div class="privacy-articles">
         <div class="privacy-article-card">
           <h4>Art. 1 – Titolare del Trattamento e Finalità del Servizio</h4>
           <p>Il Titolare del trattamento per la piattaforma <strong>MasterSabba Arcade</strong> gestisce l'erogazione dei giochi, il calcolo dei punti esperienza (XP), i livelli, i tornei settimanali e le classifiche generali e per gioco. Il trattamento avviene in conformità ai principi di liceità, correttezza, trasparenza e minimizzazione dei dati previsti dall'Art. 5 del GDPR.</p>
@@ -2243,11 +2368,11 @@ TOURNAMENT</div>
 
   <!-- VIEW 7: IMPOSTAZIONI -->
   <section class="view-section" id="view-settings">
-    <div class="panel-card" style="max-width:920px; margin:0 auto; width:100%; border-color: var(--border-accent);">
+    <div class="panel-card settings-card">
       <div class="panel-header">
         <div>
-          <span class="panel-title" data-i18n="nav_settings" style="font-size:1rem;">IMPOSTAZIONI</span>
-          <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">Ottimizzato per iPad, Telefono e PC · Temi, effetti grafici, audio e backup.</div>
+          <span class="panel-title settings-title" data-i18n="nav_settings">IMPOSTAZIONI</span>
+          <div class="panel-subtitle">Ottimizzato per iPad, Telefono e PC · Temi, effetti grafici, audio e backup.</div>
         </div>
         <span class="rank-pill" id="settingsConnPill">🔴 Disconnesso account</span>
       </div>
@@ -2267,7 +2392,7 @@ TOURNAMENT</div>
             <h4>🎨 Tema Visivo (Sbloccabile)</h4>
             <p>Seleziona i temi sbloccati nel Cyber Shop.</p>
           </div>
-          <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+          <div class="setting-theme-controls">
             <select class="ui-select" id="themeSelect" onchange="changeThemeFromSettings(this.value)">
               <option value="default">Arcade Viola (Base)</option>
               <option id="optThemeMatrix" value="matrix">🔒 Matrix Emerald (Shop)</option>
@@ -2332,17 +2457,17 @@ TOURNAMENT</div>
             <h4>💾 Backup Progressi</h4>
             <p>Scarica o ripristina un file JSON dei tuoi dati.</p>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div class="setting-backup-actions">
             <button class="btn-ghost" onclick="exportBackupJson()" type="button">Esporta</button>
-            <label class="btn-ghost" style="cursor:pointer;">
+            <label class="btn-ghost btn-backup-label">
               Importa
-              <input accept=".json" onchange="importBackupJson(event)" style="display:none;" type="file"/>
+              <input accept=".json" class="hidden-file-input" onchange="importBackupJson(event)" type="file"/>
             </label>
           </div>
         </div>
-        <div class="setting-tile" style="grid-column: 1 / -1;">
+        <div class="setting-tile setting-tile--full">
           <div class="setting-tile-info">
-            <h4 style="color:#fca5a5;">⚠️ Reset Locale</h4>
+            <h4 class="setting-danger-heading">⚠️ Reset Locale</h4>
             <p>Azzera i dati salvati localmente nel browser e ricomincia da capo.</p>
           </div>
           <button class="btn-danger-soft" onclick="resetLocalProgress()" type="button">Azzera Tutto</button>
@@ -2357,45 +2482,45 @@ TOURNAMENT</div>
 <div aria-live="polite" class="loading-circle-overlay" id="circleLoadingOverlay">
   <div class="loading-circle-card">
     <div class="loader-ring-box">
-      <svg viewbox="0 0 112 112">
+      <svg viewBox="0 0 112 112">
         <defs>
-          <lineargradient id="loaderCircleGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+          <linearGradient id="loaderCircleGrad" x1="0%" x2="100%" y1="0%" y2="0%">
             <stop offset="0%" stop-color="#21d9f5"></stop>
             <stop offset="50%" stop-color="#a855f7"></stop>
             <stop offset="100%" stop-color="#ec4899"></stop>
-          </lineargradient>
+          </linearGradient>
         </defs>
         <circle class="loader-ring-track" cx="56" cy="56" r="46"></circle>
         <circle class="loader-ring-progress" cx="56" cy="56" id="loaderCircleStroke" r="46"></circle>
       </svg>
       <div class="loader-pct-readout" id="loaderCirclePct">0%</div>
     </div>
-    <div id="loaderCircleTitle" style="font-size:0.95rem; font-weight:800; color:#ffffff;">Caricamento in corso...</div>
-    <div id="loaderCircleSub" style="font-size:0.78rem; color:var(--text-secondary);">Preparazione MasterSabba Arcade</div>
+    <div class="loader-title" id="loaderCircleTitle">Caricamento in corso...</div>
+    <div class="loader-sub" id="loaderCircleSub">Preparazione MasterSabba Arcade</div>
   </div>
 </div>
 
 <!-- BOT FLOATING CHAT -->
 <button aria-label="Apri chat MasterBot" class="chat-fab" onclick="toggleBotChat()" title="Apri MasterBot" type="button">
-  <svg viewbox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1-4a7.5 7.5 0 1 1 16-3.5z"></path><path d="M8 11h8M8 14h5"></path></svg>
+  <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1-4a7.5 7.5 0 1 1 16-3.5z"></path><path d="M8 11h8M8 14h5"></path></svg>
 </button>
 <div aria-label="Chat MasterBot" class="bot-chat-window" id="botChatWindow" role="dialog">
-  <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+  <div class="bot-chat-header">
     <div>
-      <div style="font-size:0.95rem; font-weight:900; color:#ffffff;">🤖 MasterBot AI</div>
-      <div style="font-size:0.72rem; color:var(--text-secondary);">Assistenza Arcade, Livelli, Shop &amp; Segnalazioni</div>
+      <div class="bot-chat-title">🤖 MasterBot AI</div>
+      <div class="bot-chat-sub">Assistenza Arcade, Livelli, Shop &amp; Segnalazioni</div>
     </div>
-    <button class="btn-ghost" onclick="toggleBotChat(false)" style="padding:5px 10px;" type="button">✕</button>
+    <button class="btn-ghost btn-bot-close" onclick="toggleBotChat(false)" type="button">✕</button>
   </div>
   <div class="chat-log" id="fullChatMessages">
     <div class="chat-msg bot">Ciao! Sono MasterBot. Chiedimi come funzionano livelli e XP, sblocchi nello Shop, tornei, classifiche o inviti amici. Se non so rispondere ti indicherò il tasto <strong>Segnala</strong>!</div>
   </div>
-  <div style="display:flex; gap:6px; flex-wrap:wrap;">
-    <button class="filter-pill-btn" onclick="sendFullQuickMsg('Come funzionano livelli e XP?')" style="padding:5px 10px; font-size:0.7rem;" type="button">⭐ Livelli &amp; XP</button>
-    <button class="filter-pill-btn" onclick="sendFullQuickMsg('Come sblocco oggetti nello shop?')" style="padding:5px 10px; font-size:0.7rem;" type="button">🛍️ Shop &amp; Livelli</button>
-    <button class="filter-pill-btn" id="botSegnalaBtn" onclick="toggleFullBugForm()" style="padding:5px 10px; font-size:0.7rem; border-color:rgba(255,59,92,0.5); color:#fda4af;" type="button">⚠️ Segnala</button>
+  <div class="bot-quick-row">
+    <button class="filter-pill-btn bot-quick-btn" onclick="sendFullQuickMsg('Come funzionano livelli e XP?')" type="button">⭐ Livelli &amp; XP</button>
+    <button class="filter-pill-btn bot-quick-btn" onclick="sendFullQuickMsg('Come sblocco oggetti nello shop?')" type="button">🛍️ Shop &amp; Livelli</button>
+    <button class="filter-pill-btn bot-segnala-btn" id="botSegnalaBtn" onclick="toggleFullBugForm()" type="button">⚠️ Segnala</button>
   </div>
-  <form id="fullBugReportForm" onsubmit="sendFullBugReport(event)" style="display:none; flex-direction:column; gap:8px;">
+  <form class="bot-bug-form" id="fullBugReportForm" onsubmit="sendFullBugReport(event)">
     <select class="ui-select" id="fullBugCategory" name="category">
       <option value="Game Bug">Bug Gioco</option>
       <option value="XP / Leaderboard">XP / Classifica</option>
@@ -2406,8 +2531,8 @@ TOURNAMENT</div>
     <textarea class="ui-input" id="fullBugMessage" name="message" placeholder="Descrivi la domanda o il problema..." required="" rows="3"></textarea>
     <button class="btn-card-play" id="fullBugSubmitBtn" type="submit">Invia Segnalazione</button>
   </form>
-  <div id="fullChatInputGroup" style="display:flex; gap:8px;">
-    <input class="ui-input" id="fullChatInput" onkeypress="if(event.key==='Enter') sendFullChatMessage()" placeholder="Scrivi a MasterBot..." style="flex:1;" type="text"/>
+  <div class="bot-chat-input-group" id="fullChatInputGroup">
+    <input class="ui-input bot-chat-input" id="fullChatInput" onkeypress="if(event.key==='Enter') sendFullChatMessage()" placeholder="Scrivi a MasterBot..." type="text"/>
     <button class="btn-card-play" onclick="sendFullChatMessage()" type="button">Invia</button>
   </div>
 </div>
@@ -2419,37 +2544,37 @@ TOURNAMENT</div>
       <h3 id="modalAuthTitle">CREA ACCOUNT O ACCEDI</h3>
       <button class="modal-close-btn" onclick="closeModal('authQuickModal')" type="button">✕</button>
     </div>
-    <div style="display:flex; flex-direction:column; gap:11px;">
-      <div style="display:flex; gap:8px;">
-        <button class="filter-pill-btn active" id="modalTabRegister" onclick="setQuickAuthMode(true)" style="flex:1;" type="button">Registrati</button>
-        <button class="filter-pill-btn" id="modalTabLogin" onclick="setQuickAuthMode(false)" style="flex:1;" type="button">Accedi</button>
+    <div class="modal-stack">
+      <div class="modal-tab-row">
+        <button class="filter-pill-btn active modal-tab-btn" id="modalTabRegister" onclick="setQuickAuthMode(true)" type="button">Registrati</button>
+        <button class="filter-pill-btn modal-tab-btn" id="modalTabLogin" onclick="setQuickAuthMode(false)" type="button">Accedi</button>
       </div>
       <input class="ui-input" id="modalRegUsername" placeholder="Nome Giocatore (GamerTag)" type="text"/>
       <input class="ui-input" id="modalRegEmail" placeholder="Indirizzo Email" type="email"/>
       <input class="ui-input" id="modalRegPassword" placeholder="Password" type="password"/>
-      <button class="panel-link" id="modalForgotPasswordBtn" onclick="sendPasswordReset('modalRegEmail','modalAuthError')" style="align-self:flex-start; display:none;" type="button">Password dimenticata?</button>
+      <button class="panel-link modal-forgot-btn" id="modalForgotPasswordBtn" onclick="sendPasswordReset('modalRegEmail','modalAuthError')" type="button">Password dimenticata?</button>
       <input class="ui-input" id="modalReferralCodeInput" placeholder="Codice Invito Amico (Opzionale, +1.500 XP)" type="text"/>
-      <label id="modalPrivacyLabel" style="display:flex; align-items:flex-start; gap:8px; font-size:0.76rem; color:var(--text-primary); background:rgba(168,85,247,0.12); padding:10px 12px; border-radius:9px; border:1px solid rgba(168,85,247,0.35); cursor:pointer;">
-        <input id="modalPrivacyCheckbox" style="margin-top:2px; accent-color:var(--accent-primary);" type="checkbox"/>
-        <span>Accetto l'<a href="#" onclick="event.preventDefault(); closeModal('authQuickModal'); switchView('privacy');" style="color:var(--cyan); text-decoration:underline;">Informativa sulla Privacy (GDPR)</a>.</span>
+      <label class="auth-privacy-label auth-privacy-label--visible" id="modalPrivacyLabel">
+        <input class="auth-privacy-checkbox" id="modalPrivacyCheckbox" type="checkbox"/>
+        <span>Accetto l'<a class="auth-privacy-link" href="#" onclick="event.preventDefault(); closeModal('authQuickModal'); switchView('privacy');">Informativa sulla Privacy (GDPR)</a>.</span>
       </label>
-      <div id="modalAuthError" style="font-size:0.76rem; color:var(--red-neon); font-weight:700; min-height:14px;"></div>
-      <button class="btn-launch-primary" id="modalAuthSubmitBtn" onclick="handleQuickModalAuthSubmit()" style="width:100%;" type="button">Completa Registrazione</button>
+      <div class="auth-error-text" id="modalAuthError"></div>
+      <button class="btn-launch-primary auth-submit-full" id="modalAuthSubmitBtn" onclick="handleQuickModalAuthSubmit()" type="button">Completa Registrazione</button>
     </div>
   </div>
 </div>
 
 <!-- POP-UP INVITO REGISTRAZIONE AUTOMATICO DOPO TOT LIVELLI -->
 <div aria-labelledby="registerPromptTitle" aria-modal="true" class="modal-backdrop" id="registerLevelModal" role="dialog">
-  <div class="modal-box" style="text-align:center;">
+  <div class="modal-box modal-centered-box">
     <div class="modal-head">
       <h3 id="registerPromptTitle">Hai raggiunto il Livello 3!</h3>
       <button class="modal-close-btn" onclick="closeRegistrationLevelPopup()" type="button">✕</button>
     </div>
-    <p id="registerPromptDesc" style="font-size:0.86rem; color:var(--text-secondary); line-height:1.5; margin-bottom:14px;">
+    <p class="modal-prompt-desc" id="registerPromptDesc">
       Stai ancora giocando come <strong>Guest</strong>. Registrati ora per salvare in modo permanente livelli, rank, ruota, shop e classifica.
     </p>
-    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+    <div class="modal-actions-center">
       <button class="btn-launch-primary" onclick="closeRegistrationLevelPopup(); setQuickAuthMode(true); openModal('authQuickModal');" type="button">
         Registrati Ora
       </button>
@@ -2462,33 +2587,33 @@ TOURNAMENT</div>
 
 <!-- WHEEL 24H MODAL -->
 <div class="modal-backdrop" id="wheelModal">
-  <div class="modal-box" style="text-align:center;">
+  <div class="modal-box modal-centered-box">
     <div class="modal-head">
       <h3>RUOTA FORTUNA 24H</h3>
       <button class="modal-close-btn" onclick="closeModal('wheelModal')" type="button">✕</button>
     </div>
-    <p style="font-size:0.84rem; color:var(--text-secondary);">Ogni giro aggiorna XP, livello, rank, shop e classifica.</p>
+    <p class="wheel-sub">Ogni giro aggiorna XP, livello, rank, shop e classifica.</p>
     <div class="wheel-stage">
       <div class="wheel-pointer"></div>
       <div class="wheel-disc" id="wheelDisc">
-        <span class="wheel-slice-label" style="transform: rotate(-60deg) translate(62px, -6px);">+500 XP</span>
-        <span class="wheel-slice-label" style="transform: rotate(0deg) translate(62px, -6px);">+1.200 XP</span>
-        <span class="wheel-slice-label" style="transform: rotate(60deg) translate(56px, -6px);">2x XP (10m)</span>
-        <span class="wheel-slice-label" style="transform: rotate(120deg) translate(56px, -6px);">+2.500 XP</span>
-        <span class="wheel-slice-label" style="transform: rotate(180deg) translate(56px, -6px);">3x XP (10m)</span>
-        <span class="wheel-slice-label" style="transform: rotate(240deg) translate(56px, -6px);">+4.000 XP</span>
+        <span class="wheel-slice-label wheel-slice-label--1">+500 XP</span>
+        <span class="wheel-slice-label wheel-slice-label--2">+1.200 XP</span>
+        <span class="wheel-slice-label wheel-slice-label--3">2x XP (10m)</span>
+        <span class="wheel-slice-label wheel-slice-label--4">+2.500 XP</span>
+        <span class="wheel-slice-label wheel-slice-label--5">3x XP (10m)</span>
+        <span class="wheel-slice-label wheel-slice-label--6">+4.000 XP</span>
         <div class="wheel-cap">24H</div>
       </div>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:14px; font-size:0.72rem; font-weight:800;">
-      <div class="ms-item-row" style="justify-content:center; padding:6px;">🎁 +500 XP</div>
-      <div class="ms-item-row" style="justify-content:center; padding:6px;">💎 +1.200 XP</div>
-      <div class="ms-item-row" style="justify-content:center; padding:6px;">⚡ 2x XP (10m)</div>
-      <div class="ms-item-row" style="justify-content:center; padding:6px;">🔥 +2.500 XP</div>
-      <div class="ms-item-row" style="justify-content:center; padding:6px;">🚀 3x XP (10m)</div>
-      <div class="ms-item-row" style="justify-content:center; padding:6px;">👑 +4.000 XP</div>
+    <div class="wheel-prizes-grid">
+      <div class="ms-item-row wheel-prize-chip">🎁 +500 XP</div>
+      <div class="ms-item-row wheel-prize-chip">💎 +1.200 XP</div>
+      <div class="ms-item-row wheel-prize-chip">⚡ 2x XP (10m)</div>
+      <div class="ms-item-row wheel-prize-chip">🔥 +2.500 XP</div>
+      <div class="ms-item-row wheel-prize-chip">🚀 3x XP (10m)</div>
+      <div class="ms-item-row wheel-prize-chip">👑 +4.000 XP</div>
     </div>
-    <button class="btn-launch-primary" id="spinWheelActionBtn" onclick="spinDailyWheel()" style="width:100%;" type="button">GIRA LA RUOTA</button>
+    <button class="btn-launch-primary wheel-spin-btn" id="spinWheelActionBtn" onclick="spinDailyWheel()" type="button">GIRA LA RUOTA</button>
   </div>
 </div>
 
@@ -2496,35 +2621,35 @@ TOURNAMENT</div>
 <div class="modal-backdrop" id="adminModal">
   <div class="modal-box admin-wide">
     <div class="modal-head">
-      <h3 style="color:var(--red-neon);">🛡️ COMMAND CENTER // ADMIN</h3>
+      <h3 class="admin-modal-title">🛡️ COMMAND CENTER // ADMIN</h3>
       <button class="modal-close-btn" onclick="closeModal('adminModal')" type="button">✕</button>
     </div>
-    <div id="adminStep1" style="display:flex; flex-direction:column; gap:10px;">
-      <p style="font-size:0.8rem; color:var(--text-secondary);">Verifica di sicurezza Step 1/2 — Inserisci Password Admin e PIN di sicurezza.</p>
+    <div class="admin-step admin-step--active" id="adminStep1">
+      <p class="admin-step-hint">Verifica di sicurezza Step 1/2 — Inserisci Password Admin e PIN di sicurezza.</p>
       <input class="ui-input" id="adminPassInput" placeholder="Password Admin" type="password"/>
       <input class="ui-input" id="adminPinInput" placeholder="PIN Sicurezza (4 cifre)" type="password"/>
-      <div id="adminStep1Error" style="font-size:0.78rem; color:var(--red-neon); font-weight:700;"></div>
-      <button class="btn-launch-primary" onclick="verifyAdminStep1()" style="width:100%;" type="button">Procedi allo Step 2</button>
+      <div class="admin-step-error" id="adminStep1Error"></div>
+      <button class="btn-launch-primary auth-submit-full" onclick="verifyAdminStep1()" type="button">Procedi allo Step 2</button>
     </div>
-    <div id="adminStep2" style="display:none; flex-direction:column; gap:10px;">
-      <p style="font-size:0.8rem; color:#fca5a5;">⚠️ Verifica finale Step 2/2 — Al 3° tentativo errato l'accesso viene bloccato permanentemente.</p>
+    <div class="admin-step" id="adminStep2">
+      <p class="admin-step-warn">⚠️ Verifica finale Step 2/2 — Al 3° tentativo errato l'accesso viene bloccato permanentemente.</p>
       <input class="ui-input" id="adminFinalPinInput" placeholder="PIN Definitivo (15 cifre)" type="password"/>
-      <div id="adminStep2Error" style="font-size:0.78rem; color:var(--red-neon); font-weight:700;"></div>
-      <button class="btn-launch-primary" onclick="verifyAdminStep2()" style="width:100%;" type="button">Sblocca Command Center</button>
+      <div class="admin-step-error" id="adminStep2Error"></div>
+      <button class="btn-launch-primary auth-submit-full" onclick="verifyAdminStep2()" type="button">Sblocca Command Center</button>
     </div>
-    <div id="adminControlsStep" style="display:none; flex-direction:column; gap:14px;">
+    <div class="admin-controls-step" id="adminControlsStep">
       <div class="admin-section-box">
         <span class="admin-section-label">⚡ Iniezione XP Rapida (Account Corrente)</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-ghost" onclick="adminGrantXp(5000)" style="flex:1;" type="button">+5.000 XP</button>
-          <button class="btn-ghost" onclick="adminGrantXp(25000)" style="flex:1;" type="button">+25.000 XP</button>
-          <button class="btn-ghost" onclick="adminGrantXp(100000)" style="flex:1;" type="button">+100.000 XP</button>
+        <div class="admin-inline-row">
+          <button class="btn-ghost admin-flex-btn" onclick="adminGrantXp(5000)" type="button">+5.000 XP</button>
+          <button class="btn-ghost admin-flex-btn" onclick="adminGrantXp(25000)" type="button">+25.000 XP</button>
+          <button class="btn-ghost admin-flex-btn" onclick="adminGrantXp(100000)" type="button">+100.000 XP</button>
         </div>
       </div>
       <div class="admin-section-box">
         <span class="admin-section-label">📢 Sistema Broadcast Globale</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input class="ui-input" id="adminBroadcastInput" placeholder="Testo annuncio globale..." style="flex:1;" type="text"/>
+        <div class="admin-inline-row">
+          <input class="ui-input admin-flex-input" id="adminBroadcastInput" placeholder="Testo annuncio globale..." type="text"/>
           <select class="ui-select" id="adminBroadcastMode">
             <option value="both">Hub + Notifica</option>
             <option value="hub">Solo Hub</option>
@@ -2535,21 +2660,21 @@ TOURNAMENT</div>
       </div>
       <div class="admin-section-box">
         <span class="admin-section-label">🎟️ Generatore Codici Promo</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input class="ui-input" id="adminPromoCodeName" placeholder="Codice (es. SABBA2026)" style="flex:1;" type="text"/>
-          <input class="ui-input" id="adminPromoCodeXp" placeholder="XP (es. 5000)" style="width:120px;" type="number"/>
+        <div class="admin-inline-row">
+          <input class="ui-input admin-flex-input" id="adminPromoCodeName" placeholder="Codice (es. SABBA2026)" type="text"/>
+          <input class="ui-input admin-xp-input" id="adminPromoCodeXp" placeholder="XP (es. 5000)" type="number"/>
           <button class="btn-card-play" onclick="adminCreatePromoCode()" type="button">Crea Codice</button>
         </div>
       </div>
       <div class="admin-section-box">
         <span class="admin-section-label">🏆 Torneo Settimanale &amp; Manutenzione</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <select class="ui-select" id="adminTournamentSelect" style="flex:1;"></select>
+        <div class="admin-inline-row">
+          <select class="ui-select admin-flex-input" id="adminTournamentSelect"></select>
           <button class="btn-card-play" onclick="adminForceTournament()" type="button">Forza Torneo</button>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-danger-soft" onclick="adminResetLeaderboards()" style="flex:1;" type="button">🗑️ Reset Classifiche</button>
-          <button class="btn-ghost" onclick="adminClearLocalCache()" style="flex:1;" type="button">🧹 Svuota Cache Locale</button>
+        <div class="admin-inline-row">
+          <button class="btn-danger-soft admin-flex-btn" onclick="adminResetLeaderboards()" type="button">🗑️ Reset Classifiche</button>
+          <button class="btn-ghost admin-flex-btn" onclick="adminClearLocalCache()" type="button">🧹 Svuota Cache Locale</button>
         </div>
       </div>
     </div>
@@ -2557,7 +2682,6 @@ TOURNAMENT</div>
 </div>
 
 <div class="toast-banner" id="toastBanner"></div>
-
 <!-- Firebase compat: sincronizzazione completa in tempo reale -->
 <script>
   const initializeApp = (config) => firebase.apps.length ? firebase.app() : firebase.initializeApp(config);

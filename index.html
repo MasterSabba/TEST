@@ -2338,7 +2338,8 @@ TOURNAMENT</div>
 </div>
 </div>
 <div class="toast-banner" id="toastBanner"></div>
-<!-- Firebase compat: inizializzazione e connessione riprese dall'Arcade precedente. -->
+
+<!-- Firebase compat: sincronizzazione completa in tempo reale -->
 <script>
     const initializeApp = (config) => firebase.apps.length ? firebase.app() : firebase.initializeApp(config);
     const getAnalytics = () => null;
@@ -2376,6 +2377,7 @@ TOURNAMENT</div>
     window.firebaseAuthReady = new Promise((resolve) => { resolveFirebaseAuthReady = resolve; });
     let rtdbVerified = false;
     let rtdbError = false;
+    let isApplyingCloudSnapshot = false;
 
     window.firebaseConfig = firebaseConfig;
     window.firebaseApp = app;
@@ -2392,9 +2394,160 @@ TOURNAMENT</div>
       return encodeURIComponent(String(raw || "player").trim().toLowerCase().replace(/[.#$[\]/]/g, "_"));
     }
 
+    function sanitizeFirebaseFieldKey(raw) {
+      return String(raw || "item").replace(/[.#$[\]/]/g, "_");
+    }
+
     function getGameByIdOrTitle(gameIdOrTitle) {
       if (typeof GAMES_CATALOG === "undefined" || !Array.isArray(GAMES_CATALOG)) return null;
       return GAMES_CATALOG.find((g) => g.id === gameIdOrTitle || g.title === gameIdOrTitle) || null;
+    }
+
+    function buildFullCloudProfilePayload() {
+      const xpVal = Math.max(0, Number(userState.xp) || 0);
+      const lvlVal = typeof getLevelInfo === "function" ? getLevelInfo(xpVal).level : 1;
+      return {
+        uid: currentFirebaseUser ? String(currentFirebaseUser.uid) : "",
+        email: (currentFirebaseUser && currentFirebaseUser.email) || userState.email || "",
+        username: String(userState.username || "Player"),
+        avatar: String(userState.avatar || "Image/Profilo1.jpg"),
+        xp: xpVal,
+        level: lvlVal,
+        gamesPlayed: Math.max(0, Number(userState.gamesPlayed) || 0),
+        tourneyPlays: Math.max(0, Number(userState.tourneyPlays) || 0),
+        ratings: userState.ratings || {},
+        winsPerGame: userState.winsPerGame || {},
+        playsPerGame: userState.playsPerGame || {},
+        bestScoresPerGame: userState.bestScoresPerGame || {},
+        achievements: userState.achievements || {},
+        claimedAchievements: userState.claimedAchievements || {},
+        claimedMissions: userState.claimedMissions || {},
+        lastGachaClaim: Number(userState.lastGachaClaim) || 0,
+        boosterMultiplier: Number(userState.boosterMultiplier) || 1,
+        boosterUntil: Number(userState.boosterUntil) || 0,
+        purchaseCounts: userState.purchaseCounts || { booster_2x: 0, booster_3x: 0 },
+        levelUpgrade: Math.min(35, Math.max(1, Number(userState.levelUpgrade) || 1)),
+        activeTheme: String(userState.activeTheme || "default"),
+        inventory: userState.inventory || {},
+        redeemedCodes: userState.redeemedCodes || {},
+        referralCode: String(userState.referralCode || ""),
+        referredBy: String(userState.referredBy || ""),
+        referralBonusPaid: Boolean(userState.referralBonusPaid),
+        referralsCount: Math.max(0, Number(userState.referralsCount) || 0),
+        bellDismissedToday: String(userState.bellDismissedToday || ""),
+        preferences: userState.preferences || {},
+        updatedAt: Date.now()
+      };
+    }
+
+    function mergeCloudProfileIntoLocal(cloudProfile) {
+      if (!cloudProfile || typeof cloudProfile !== "object") return false;
+      isApplyingCloudSnapshot = true;
+      try {
+        const mergedWins = { ...(userState.winsPerGame || {}) };
+        for (const [k, v] of Object.entries(cloudProfile.winsPerGame || {})) {
+          mergedWins[k] = Math.max(Number(mergedWins[k]) || 0, Number(v) || 0);
+        }
+
+        const mergedPlays = { ...(userState.playsPerGame || {}) };
+        for (const [k, v] of Object.entries(cloudProfile.playsPerGame || {})) {
+          mergedPlays[k] = Math.max(Number(mergedPlays[k]) || 0, Number(v) || 0);
+        }
+
+        const mergedBestScores = { ...(userState.bestScoresPerGame || {}) };
+        for (const [k, v] of Object.entries(cloudProfile.bestScoresPerGame || {})) {
+          mergedBestScores[k] = Math.max(Number(mergedBestScores[k]) || 0, Number(v) || 0);
+        }
+
+        const mergedRatings = { ...(userState.ratings || {}), ...(cloudProfile.ratings || {}) };
+        const mergedInventory = { ...(userState.inventory || {}), ...(cloudProfile.inventory || {}) };
+        const mergedAchievements = { ...(userState.achievements || {}) };
+        for (const [k, v] of Object.entries(cloudProfile.achievements || {})) {
+          if (v) mergedAchievements[k] = true;
+        }
+        const mergedClaimedAch = { ...(userState.claimedAchievements || {}), ...(cloudProfile.claimedAchievements || {}) };
+        const mergedClaimedMissions = { ...(userState.claimedMissions || {}), ...(cloudProfile.claimedMissions || {}) };
+        const mergedRedeemedCodes = { ...(userState.redeemedCodes || {}), ...(cloudProfile.redeemedCodes || {}) };
+        const mergedPurchaseCounts = {
+          booster_2x: Math.max(Number(userState.purchaseCounts?.booster_2x) || 0, Number(cloudProfile.purchaseCounts?.booster_2x) || 0),
+          booster_3x: Math.max(Number(userState.purchaseCounts?.booster_3x) || 0, Number(cloudProfile.purchaseCounts?.booster_3x) || 0)
+        };
+
+        const cloudUpdated = Number(cloudProfile.updatedAt) || 0;
+        const localUpdated = Number(userState.updatedAt) || 0;
+        const cloudIsNewer = cloudUpdated >= localUpdated;
+
+        userState = normalizeState({
+          ...userState,
+          loggedIn: true,
+          email: cloudProfile.email || userState.email || "",
+          username: cloudProfile.username && cloudProfile.username !== "Guest" ? cloudProfile.username : userState.username,
+          avatar: cloudProfile.avatar || userState.avatar,
+          xp: Math.max(Number(userState.xp) || 0, Number(cloudProfile.xp) || 0),
+          gamesPlayed: Math.max(Number(userState.gamesPlayed) || 0, Number(cloudProfile.gamesPlayed) || 0),
+          tourneyPlays: Math.max(Number(userState.tourneyPlays) || 0, Number(cloudProfile.tourneyPlays) || 0),
+          ratings: mergedRatings,
+          winsPerGame: mergedWins,
+          playsPerGame: mergedPlays,
+          bestScoresPerGame: mergedBestScores,
+          achievements: mergedAchievements,
+          claimedAchievements: mergedClaimedAch,
+          claimedMissions: mergedClaimedMissions,
+          lastGachaClaim: Math.max(Number(userState.lastGachaClaim) || 0, Number(cloudProfile.lastGachaClaim) || 0),
+          boosterUntil: Math.max(Number(userState.boosterUntil) || 0, Number(cloudProfile.boosterUntil) || 0),
+          boosterMultiplier: Math.max(Number(userState.boosterMultiplier) || 1, Number(cloudProfile.boosterMultiplier) || 1),
+          purchaseCounts: mergedPurchaseCounts,
+          levelUpgrade: Math.max(Number(userState.levelUpgrade) || 1, Number(cloudProfile.levelUpgrade) || 1),
+          activeTheme: cloudIsNewer && cloudProfile.activeTheme ? cloudProfile.activeTheme : userState.activeTheme,
+          inventory: mergedInventory,
+          redeemedCodes: mergedRedeemedCodes,
+          referralCode: cloudProfile.referralCode || userState.referralCode,
+          referredBy: cloudProfile.referredBy || userState.referredBy,
+          referralBonusPaid: Boolean(userState.referralBonusPaid || cloudProfile.referralBonusPaid),
+          referralsCount: Math.max(Number(userState.referralsCount) || 0, Number(cloudProfile.referralsCount) || 0),
+          bellDismissedToday: cloudProfile.bellDismissedToday || userState.bellDismissedToday,
+          preferences: cloudIsNewer && cloudProfile.preferences
+            ? { ...(userState.preferences || {}), ...cloudProfile.preferences }
+            : userState.preferences,
+          updatedAt: Math.max(cloudUpdated, localUpdated)
+        });
+
+        localStorage.setItem("mastersabba_hub_state_v1", JSON.stringify(userState));
+        updateAllUI();
+        if (document.getElementById("view-profile")?.classList.contains("active")) {
+          renderProfileView();
+        }
+        return true;
+      } finally {
+        isApplyingCloudSnapshot = false;
+      }
+    }
+
+    let userProfileRef = null;
+    let userProfileListener = null;
+
+    function attachUserProfileListener(uid) {
+      detachUserProfileListener();
+      if (!uid) return;
+      userProfileRef = ref(db, `users/${uid}/arcadeProfile`);
+      userProfileListener = (snap) => {
+        if (!snap.exists()) return;
+        const val = snap.val();
+        if (val && typeof val === "object") {
+          mergeCloudProfileIntoLocal(val);
+        }
+      };
+      onValue(userProfileRef, userProfileListener, (err) => {
+        console.warn("Listener profilo Firebase:", err);
+      });
+    }
+
+    function detachUserProfileListener() {
+      if (userProfileRef && userProfileListener) {
+        userProfileRef.off("value", userProfileListener);
+      }
+      userProfileRef = null;
+      userProfileListener = null;
     }
 
     window.MasterSabbaRTDB = {
@@ -2429,17 +2582,12 @@ TOURNAMENT</div>
         });
       },
 
-      async syncGeneralPlayer(playerName, xp, level) {
-        if (!playerName || !currentFirebaseUser?.uid) return false;
+      async syncFullProfile() {
+        if (!currentFirebaseUser?.uid || isApplyingCloudSnapshot) return false;
         const uid = String(currentFirebaseUser.uid);
         try {
-          await update(ref(db, `users/${uid}/arcadeProfile`), {
-            uid,
-            username: String(playerName),
-            xp: Number(xp) || 0,
-            level: Number(level) || 1,
-            updatedAt: Date.now()
-          });
+          const payload = buildFullCloudProfilePayload();
+          await set(ref(db, `users/${uid}/arcadeProfile`), payload);
           rtdbError = false;
           emitConnectionState();
           return true;
@@ -2451,10 +2599,15 @@ TOURNAMENT</div>
         }
       },
 
+      async syncGeneralPlayer(playerName, xp, level) {
+        if (!playerName || !currentFirebaseUser?.uid) return false;
+        return this.syncFullProfile();
+      },
+
       async syncGameScore(gameId, gameTitle, playerName, score) {
         if (!gameId || !playerName || !currentFirebaseUser?.uid) return false;
         const uid = String(currentFirebaseUser.uid);
-        const safeTitle = String(gameTitle || gameId).replace(/[.#$[\]/]/g, "_");
+        const safeTitle = sanitizeFirebaseFieldKey(gameTitle || gameId);
         const numericScore = Number(score) || 0;
         try {
           await update(ref(db, `users/${uid}/arcadeProfile/bestScoresPerGame`), {
@@ -2521,6 +2674,7 @@ TOURNAMENT</div>
         if (!gameId) return null;
         const gameObj = getGameByIdOrTitle(gameId);
         const targetTitle = gameObj ? gameObj.title : String(gameId);
+        const safeTitle = sanitizeFirebaseFieldKey(targetTitle);
         try {
           const snap = await get(ref(db, "users"));
           rtdbError = false;
@@ -2534,6 +2688,7 @@ TOURNAMENT</div>
             if (!name) return;
             const score = Math.max(
               Number(profile.bestScoresPerGame?.[targetTitle]) || 0,
+              Number(profile.bestScoresPerGame?.[safeTitle]) || 0,
               Number(profile.bestScoresPerGame?.[gameId]) || 0,
               (Number(profile.winsPerGame?.[targetTitle]) || 0) * 80,
               (Number(profile.playsPerGame?.[targetTitle]) || 0) * 50
@@ -2589,6 +2744,7 @@ TOURNAMENT</div>
               xp: 0,
               level: 1,
               gamesPlayed: 0,
+              tourneyPlays: 0,
               winsPerGame: {},
               playsPerGame: {},
               bestScoresPerGame: {},
@@ -2678,36 +2834,16 @@ TOURNAMENT</div>
           const cloudSnapshot = await db.ref(`users/${firebaseUser.uid}/arcadeProfile`).once("value");
           const cloudProfile = cloudSnapshot.val();
           if (cloudProfile && typeof cloudProfile === "object") {
-            userState.xp = Math.max(Number(userState.xp) || 0, Number(cloudProfile.xp) || 0);
-            userState.gamesPlayed = Math.max(Number(userState.gamesPlayed) || 0, Number(cloudProfile.gamesPlayed) || 0);
-            userState.winsPerGame = { ...(userState.winsPerGame || {}) };
-            userState.playsPerGame = { ...(userState.playsPerGame || {}) };
-            userState.bestScoresPerGame = { ...(userState.bestScoresPerGame || {}) };
-            for (const [key, value] of Object.entries(cloudProfile.winsPerGame || {})) {
-              userState.winsPerGame[key] = Math.max(Number(userState.winsPerGame[key]) || 0, Number(value) || 0);
-            }
-            for (const [key, value] of Object.entries(cloudProfile.playsPerGame || {})) {
-              userState.playsPerGame[key] = Math.max(Number(userState.playsPerGame[key]) || 0, Number(value) || 0);
-            }
-            for (const [key, value] of Object.entries(cloudProfile.bestScoresPerGame || {})) {
-              userState.bestScoresPerGame[key] = Math.max(Number(userState.bestScoresPerGame[key]) || 0, Number(value) || 0);
-            }
-            userState.lastGachaClaim = Math.max(Number(userState.lastGachaClaim) || 0, Number(cloudProfile.lastGachaClaim) || 0);
-            userState.boosterUntil = Math.max(Number(userState.boosterUntil) || 0, Number(cloudProfile.boosterUntil) || 0);
-            userState.boosterMultiplier = Math.max(Number(userState.boosterMultiplier) || 1, Number(cloudProfile.boosterMultiplier) || 1);
-            if (cloudProfile.username && (!userState.username || userState.username === "Guest")) {
-              userState.username = cloudProfile.username;
-            }
-            if (cloudProfile.referralCode && !userState.referralCode) {
-              userState.referralCode = cloudProfile.referralCode;
-            }
+            mergeCloudProfileIntoLocal(cloudProfile);
           }
         } catch (err) {
           console.warn("Lettura profilo Firebase non riuscita:", err);
         }
+        attachUserProfileListener(firebaseUser.uid);
         saveState();
         renderProfileView();
       } else {
+        detachUserProfileListener();
         try { localStorage.removeItem("mastersabba_firebase_uid"); } catch {}
         if (userState.loggedIn) {
           userState.loggedIn = false;
@@ -2723,10 +2859,8 @@ TOURNAMENT</div>
       window.onMasterSabbaFirebaseReady();
     }
   </script>
-
-
 <script>
-    // Catalogo completo dei 16 giochi (categoria "Lab" rimossa)
+    // Catalogo completo dei 16 giochi
     const GAMES_CATALOG = [
       { id: "master-key", title: "Free the Key", cat: "riflessi", img: "Image/free-the-key.png", url: "https://mastersabba.github.io/MasterKey/", desc: "Digita i codici d'accesso a tempo record per sbloccare i varchi di sicurezza prima che scada il conto alla rovescia." },
       { id: "non-fidarti", title: "Non Fidarti", cat: "investigazione", img: "Image/non-fidarti.png", url: "https://mastersabba.github.io/Non-Fidarti/", desc: "Thriller investigativo tra chat sospette, messaggi contraddittori e scelte ad alta tensione dove fidarsi può costare caro." },
@@ -2864,6 +2998,7 @@ TOURNAMENT</div>
       referralBonusPaid: false,
       referralsCount: 0,
       bellDismissedToday: "",
+      updatedAt: 0,
       preferences: {
         lang: "it",
         compactCards: false,
@@ -2919,6 +3054,7 @@ TOURNAMENT</div>
         referralBonusPaid: Boolean(src.referralBonusPaid),
         referralsCount: Math.max(0, Number(src.referralsCount) || 0),
         bellDismissedToday: String(src.bellDismissedToday || ""),
+        updatedAt: Number(src.updatedAt) || 0,
         preferences: { ...base.preferences, ...(src.preferences || {}) }
       };
     }
@@ -2933,6 +3069,7 @@ TOURNAMENT</div>
     let rtdbConnectionInfo = { verified: false, error: false };
     let cachedCloudGeneral = null;
     const cachedCloudByGame = {};
+    let boosterTickInterval = null;
 
     const MIRROR_KEY = "mastersabba_lb_mirror_v2";
 
@@ -2954,7 +3091,6 @@ TOURNAMENT</div>
       } catch {}
     }
 
-    // Stato account: connesso o disconnesso.
     function getConnectionStatusMeta() {
       if (!userState.loggedIn) {
         return {
@@ -3007,7 +3143,6 @@ TOURNAMENT</div>
       }
     }
 
-    // Cerchio di caricamento 0% -> 100% (solo avvio pagina e avvio giochi)
     function runCircleLoader(title, sub, onComplete, durationMs = 700) {
       if (userState.preferences?.reduceMotion) {
         if (typeof onComplete === "function") onComplete();
@@ -3315,7 +3450,6 @@ TOURNAMENT</div>
       }
     }
 
-    // Cambio tra sezioni istantaneo (nessun overlay di caricamento)
     function switchView(viewName) {
       document.querySelectorAll(".view-section").forEach((sec) => sec.classList.remove("active"));
       const targetSec = document.getElementById("view-" + viewName);
@@ -3374,22 +3508,19 @@ TOURNAMENT</div>
         return false;
       }
 
-      const okGen = await window.MasterSabbaRTDB.syncGeneralPlayer(playerName, totalXp, lvl);
+      const okProfile = await window.MasterSabbaRTDB.syncFullProfile();
       let okGames = false;
-      for (const g of gamesToSync) {
+      if (targetGameObj) {
         const score = Math.max(
-          Number(userState.bestScoresPerGame?.[g.title]) || 0,
-          (Number(userState.winsPerGame?.[g.title]) || 0) * 80,
-          (Number(userState.playsPerGame?.[g.title]) || 0) * 50
+          Number(userState.bestScoresPerGame?.[targetGameObj.title]) || 0,
+          (Number(userState.winsPerGame?.[targetGameObj.title]) || 0) * 80,
+          (Number(userState.playsPerGame?.[targetGameObj.title]) || 0) * 50
         );
-        const resG = await window.MasterSabbaRTDB.syncGameScore(g.id, g.title, playerName, score);
-        if (resG) okGames = true;
+        okGames = await window.MasterSabbaRTDB.syncGameScore(targetGameObj.id, targetGameObj.title, playerName, score);
       }
 
-      const anyOk = Boolean(okGen || okGames);
+      const anyOk = Boolean(okProfile || okGames);
       const liveState = window.MasterSabbaRTDB.getState();
-      // Lo stato verde descrive la connessione effettiva al Realtime Database;
-      // un eventuale permesso negato su una singola scrittura non significa offline.
       rtdbConnectionInfo = {
         verified: Boolean(liveState?.verified),
         error: !anyOk
@@ -3399,25 +3530,11 @@ TOURNAMENT</div>
     }
 
     function saveState(syncGameObj = null) {
+      userState.updatedAt = Date.now();
       userState = normalizeState(userState);
       evaluateAchievements();
       checkReferralMilestone();
       localStorage.setItem("mastersabba_hub_state_v1", JSON.stringify(userState));
-      if (currentFirebaseUser && db) {
-        const cloudProfile = {
-          uid: currentFirebaseUser.uid, email: currentFirebaseUser.email || userState.email || "",
-          username: userState.username || "Player", xp: Number(userState.xp) || 0,
-          level: getLevelInfo(Number(userState.xp) || 0).level,
-          gamesPlayed: Number(userState.gamesPlayed) || 0,
-          winsPerGame: userState.winsPerGame || {}, playsPerGame: userState.playsPerGame || {},
-          bestScoresPerGame: userState.bestScoresPerGame || {},
-          lastGachaClaim: Number(userState.lastGachaClaim) || 0,
-          boosterUntil: Number(userState.boosterUntil) || 0,
-          boosterMultiplier: Number(userState.boosterMultiplier) || 1,
-          referralCode: userState.referralCode || "", updatedAt: Date.now()
-        };
-        db.ref(`users/${currentFirebaseUser.uid}/arcadeProfile`).update(cloudProfile).catch((err) => console.warn("Sincronizzazione profilo Firebase non riuscita:", err));
-      }
       updateAllUI();
       syncLeaderboardFirebase(syncGameObj).then(() => {
         if (document.getElementById("view-leaderboard")?.classList.contains("active")) {
@@ -3446,7 +3563,6 @@ TOURNAMENT</div>
       return Math.round(350 + (lvl - 1) * 150 + Math.pow(lvl - 1, 1.35) * 45);
     }
 
-    // Rank puliti senza alcun riferimento a [ROOT]
     function getLevelInfo(xp) {
       const safeXp = Math.max(0, Number(xp) || 0);
       let level = 1;
@@ -3510,7 +3626,6 @@ TOURNAMENT</div>
       launchGameById(getFavoriteGameInfo().id);
     }
 
-    // Avvio gioco con cerchio di caricamento 0% -> 100%
     function launchGameById(gameId) {
       const game = GAMES_CATALOG.find((g) => g.id === gameId);
       if (!game) return;
@@ -3538,7 +3653,8 @@ TOURNAMENT</div>
 
           if (game.url && game.url !== "#") {
             const sep = game.url.includes("?") ? "&" : "?";
-            window.open(`${game.url}${sep}player=${encodeURIComponent(userState.username)}`, "_blank", "noopener,noreferrer");
+            const uidParam = currentFirebaseUser?.uid ? `&uid=${encodeURIComponent(currentFirebaseUser.uid)}` : "";
+            window.open(`${game.url}${sep}player=${encodeURIComponent(userState.username)}${uidParam}`, "_blank", "noopener,noreferrer");
           }
         },
         850
@@ -3563,7 +3679,6 @@ TOURNAMENT</div>
       return new Date().toISOString().slice(0, 10);
     }
 
-    // Ricompensa moderata (~1,6% degli XP totali, con minimo 120 e tetto massimo 18.000 XP)
     function getModeratedMissionReward() {
       const currentXp = Math.max(0, Number(userState.xp) || 0);
       const raw = currentXp * 0.016;
@@ -3629,7 +3744,6 @@ TOURNAMENT</div>
       }
     }
 
-    /* GIOCHI ARCADE */
     function setGameCategory(cat, btnEl) {
       currentGameCategory = cat;
       document.querySelectorAll("#categoryFilterRow .filter-pill-btn").forEach((b) => b.classList.remove("active"));
@@ -3689,7 +3803,6 @@ TOURNAMENT</div>
       }).join("");
     }
 
-    /* CLASSIFICA SINCRONIZZATA CON FIREBASE REALTIME DATABASE */
     function switchLeaderboardTab(tab) {
       currentLeaderboardTab = tab === "per_game" ? "per_game" : "general";
       document.getElementById("btnLbModeGeneral").classList.toggle("active", currentLeaderboardTab === "general");
@@ -3723,8 +3836,6 @@ TOURNAMENT</div>
       const myName = userState.username || "Guest";
       const pill = document.getElementById("lbActiveUserPill");
       if (pill) pill.textContent = `Giocatore: ${myName}`;
-
-      await syncLeaderboardFirebase();
 
       const mirror = readLocalMirror();
       const fallbackPlayers = [
@@ -3839,15 +3950,32 @@ TOURNAMENT</div>
         }
       }
 
+      let allUsersSnap = null;
+      try {
+        allUsersSnap = await get(ref(db, "users"));
+      } catch {}
+
       const cardsHtml = [];
 
       for (const gameObj of filteredGames) {
-        let cloudRows = null;
-        if (window.MasterSabbaRTDB && (selectedGameId === gameObj.id || filteredGames.length <= 4)) {
-          cloudRows = await window.MasterSabbaRTDB.fetchGameLeaderboard(gameObj.id);
-          if (Array.isArray(cloudRows)) {
-            cachedCloudByGame[gameObj.id] = cloudRows;
-          }
+        if (allUsersSnap && allUsersSnap.exists()) {
+          const safeTitle = sanitizeFirebaseFieldKey(gameObj.title);
+          const rows = [];
+          allUsersSnap.forEach((child) => {
+            const rootVal = child.val() || {};
+            const profile = rootVal.arcadeProfile || rootVal;
+            const name = String(profile.username || profile.displayName || "").trim();
+            if (!name) return;
+            const score = Math.max(
+              Number(profile.bestScoresPerGame?.[gameObj.title]) || 0,
+              Number(profile.bestScoresPerGame?.[safeTitle]) || 0,
+              Number(profile.bestScoresPerGame?.[gameObj.id]) || 0,
+              (Number(profile.winsPerGame?.[gameObj.title]) || 0) * 80,
+              (Number(profile.playsPerGame?.[gameObj.title]) || 0) * 50
+            );
+            if (score > 0) rows.push({ name, score });
+          });
+          cachedCloudByGame[gameObj.id] = rows;
         }
 
         const myScore = Math.max(
@@ -3907,7 +4035,6 @@ TOURNAMENT</div>
         : `<div class="ms-item-row"><span style="color:var(--text-secondary);">Nessun gioco corrisponde al filtro selezionato.</span></div>`;
     }
 
-    /* CYBER SHOP */
     function getShopPrice(k) {
       if (k === "booster_2x") return 2500 + (userState.purchaseCounts?.booster_2x || 0) * 1200;
       if (k === "booster_3x") return 5500 + (userState.purchaseCounts?.booster_3x || 0) * 2500;
@@ -4088,7 +4215,6 @@ TOURNAMENT</div>
       showToast(`🎉 Codice riscattato: +${gained.toLocaleString("it-IT")} XP!`);
     }
 
-    /* PROFILO */
     function toggleGuestProfileMode() {
       isGuestRegisterMode = !isGuestRegisterMode;
       document.getElementById("guestAuthError").textContent = "";
@@ -4403,7 +4529,6 @@ TOURNAMENT</div>
       showToast(`✅ Nome aggiornato in "${val}"`);
     }
 
-    /* IMPOSTAZIONI */
     function changeLanguage(lang) {
       userState.preferences.lang = lang === "en" ? "en" : "it";
       saveState();
@@ -4488,7 +4613,6 @@ TOURNAMENT</div>
       showToast("🗑️ Dati locali azzerati.");
     }
 
-    /* RUOTA 24H */
     function spinDailyWheel() {
       if (isWheelSpinning) return;
       const now = Date.now();
@@ -4533,7 +4657,6 @@ TOURNAMENT</div>
       }, 3450);
     }
 
-    /* MASTERBOT */
     function appendFullChatMsg(text, sender = "bot") {
       const log = document.getElementById("fullChatMessages");
       if (!log) return;
@@ -4610,7 +4733,6 @@ TOURNAMENT</div>
       }
     }
 
-    /* ADMIN COMMAND CENTER */
     function verifyAdminStep1() {
       const pass = document.getElementById("adminPassInput")?.value || "";
       const pin = document.getElementById("adminPinInput")?.value || "";
@@ -4744,7 +4866,6 @@ TOURNAMENT</div>
       showToast("🧹 Cache locale ripulita.");
     }
 
-    /* AGGIORNAMENTO UI GLOBALE */
     function getDashboardMissionProgress() {
       const todayKey = getTodayKey();
       const totalGames = Number(userState.gamesPlayed) || 0;
@@ -4760,6 +4881,50 @@ TOURNAMENT</div>
         critic: { cur: Math.min(3, distinctRated), target: 3 },
         claimedCount
       };
+    }
+
+    function updateBoosterBadgeUI() {
+      const mult = getActiveMultiplier();
+      const boostChip = document.getElementById("topbarBoosterChip");
+      if (!boostChip) return;
+      if (mult > 1 && userState.boosterUntil > Date.now()) {
+        const remSec = Math.max(1, Math.floor((userState.boosterUntil - Date.now()) / 1000));
+        const mm = String(Math.floor(remSec / 60)).padStart(2, "0");
+        const ss = String(remSec % 60).padStart(2, "0");
+        boostChip.style.display = "inline-flex";
+        document.getElementById("topbarBoosterText").textContent = `⚡ ${mult}x XP ${mm}:${ss}`;
+      } else {
+        boostChip.style.display = "none";
+      }
+    }
+
+    function updateWheelTimerUI() {
+      const wheelBtn = document.getElementById("spinWheelActionBtn");
+      const notifTitle = document.getElementById("notifWheelTitle");
+      const notifSub = document.getElementById("notifWheelSub");
+      const cooldownMs = 24 * 60 * 60 * 1000;
+      const elapsed = userState.lastGachaClaim ? (Date.now() - userState.lastGachaClaim) : cooldownMs + 1;
+      const ready = elapsed >= cooldownMs;
+
+      if (ready) {
+        if (wheelBtn && !isWheelSpinning) {
+          wheelBtn.disabled = false;
+          wheelBtn.textContent = "GIRA LA RUOTA";
+        }
+        if (notifTitle) notifTitle.textContent = t("wheel_ready_title");
+        if (notifSub) notifSub.textContent = t("wheel_ready_sub");
+      } else {
+        const rem = Math.max(1000, cooldownMs - elapsed);
+        const hh = String(Math.floor(rem / 3600000)).padStart(2, "0");
+        const mm = String(Math.floor((rem % 3600000) / 60000)).padStart(2, "0");
+        const ss = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
+        if (wheelBtn && !isWheelSpinning) {
+          wheelBtn.disabled = true;
+          wheelBtn.textContent = `PROSSIMO GIRO TRA ${hh}:${mm}:${ss}`;
+        }
+        if (notifTitle) notifTitle.textContent = "Ruota 24H in ricarica";
+        if (notifSub) notifSub.textContent = `Prossimo giro tra ${hh}:${mm}:${ss}`;
+      }
     }
 
     function updateAllUI() {
@@ -4818,18 +4983,8 @@ TOURNAMENT</div>
       renderAvatarInto(sideAv, userState.avatar, displayName.charAt(0).toUpperCase());
 
       updateStatusIndicators();
-
-      const mult = getActiveMultiplier();
-      const boostChip = document.getElementById("topbarBoosterChip");
-      if (mult > 1 && userState.boosterUntil > Date.now()) {
-        const remSec = Math.max(1, Math.floor((userState.boosterUntil - Date.now()) / 1000));
-        const mm = String(Math.floor(remSec / 60)).padStart(2, "0");
-        const ss = String(remSec % 60).padStart(2, "0");
-        boostChip.style.display = "inline-flex";
-        document.getElementById("topbarBoosterText").textContent = `⚡ ${mult}x XP ${mm}:${ss}`;
-      } else {
-        boostChip.style.display = "none";
-      }
+      updateBoosterBadgeUI();
+      updateWheelTimerUI();
 
       const wheelReady = !userState.lastGachaClaim || (Date.now() - userState.lastGachaClaim >= 24 * 60 * 60 * 1000);
       const wheelTopPing = document.getElementById("wheelTopPingDot");
@@ -4988,6 +5143,7 @@ TOURNAMENT</div>
     }
 
     function startCountdownTimers() {
+      if (boosterTickInterval) clearInterval(boosterTickInterval);
       function tick() {
         const now = new Date();
         const nextSunday = new Date(now);
@@ -5009,9 +5165,12 @@ TOURNAMENT</div>
         const dMm = String(Math.floor((remDay % 3600000) / 60000)).padStart(2, "0");
         const resetTag = document.getElementById("dailyResetTag");
         if (resetTag) resetTag.textContent = `Reset ${dHh}h ${dMm}m`;
+
+        updateBoosterBadgeUI();
+        updateWheelTimerUI();
       }
       tick();
-      setInterval(tick, 1000);
+      boosterTickInterval = setInterval(tick, 1000);
     }
 
     window.addEventListener("click", (e) => {
@@ -5072,7 +5231,6 @@ TOURNAMENT</div>
       syncLeaderboardFirebase();
     };
 
-    // Cerchio 0% -> 100% solo all'avvio della pagina
     document.addEventListener("DOMContentLoaded", () => {
       applyTranslations();
       updateAllUI();
@@ -5093,3 +5251,8 @@ TOURNAMENT</div>
   </script>
 </body>
 </html>
+
+
+
+
+

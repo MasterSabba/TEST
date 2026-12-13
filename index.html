@@ -2392,6 +2392,11 @@ TOURNAMENT</div>
       return encodeURIComponent(String(raw || "player").trim().toLowerCase().replace(/[.#$[\]/]/g, "_"));
     }
 
+    function getGameByIdOrTitle(gameIdOrTitle) {
+      if (typeof GAMES_CATALOG === "undefined" || !Array.isArray(GAMES_CATALOG)) return null;
+      return GAMES_CATALOG.find((g) => g.id === gameIdOrTitle || g.title === gameIdOrTitle) || null;
+    }
+
     window.MasterSabbaRTDB = {
       getState: () => ({ verified: rtdbVerified, error: rtdbError }),
       async verifyConnection() {
@@ -2423,12 +2428,12 @@ TOURNAMENT</div>
           }, 10000);
         });
       },
+
       async syncGeneralPlayer(playerName, xp, level) {
         if (!playerName || !currentFirebaseUser?.uid) return false;
         const uid = String(currentFirebaseUser.uid);
-        const key = sanitizeKey(uid);
         try {
-          await set(ref(db, `leaderboard/general/${key}`), {
+          await update(ref(db, `users/${uid}/arcadeProfile`), {
             uid,
             username: String(playerName),
             xp: Number(xp) || 0,
@@ -2445,20 +2450,33 @@ TOURNAMENT</div>
           return false;
         }
       },
+
       async syncGameScore(gameId, gameTitle, playerName, score) {
         if (!gameId || !playerName || !currentFirebaseUser?.uid) return false;
         const uid = String(currentFirebaseUser.uid);
-        const gKey = sanitizeKey(gameId);
-        const pKey = sanitizeKey(uid);
+        const safeTitle = String(gameTitle || gameId).replace(/[.#$[\]/]/g, "_");
+        const numericScore = Number(score) || 0;
         try {
-          await set(ref(db, `leaderboard/byGame/${gKey}/${pKey}`), {
-            uid,
-            gameId: String(gameId),
-            gameTitle: String(gameTitle || gameId),
-            name: String(playerName),
-            score: Number(score) || 0,
+          await update(ref(db, `users/${uid}/arcadeProfile/bestScoresPerGame`), {
+            [safeTitle]: numericScore
+          });
+          await update(ref(db, `users/${uid}/arcadeProfile`), {
+            username: String(playerName),
             updatedAt: Date.now()
           });
+
+          if (numericScore > 0) {
+            const eventId = `${uid}_${sanitizeKey(gameId)}_${Date.now()}`;
+            await set(ref(db, `scoreEvents/${eventId}`), {
+              uid,
+              gameId: String(gameId),
+              gameTitle: String(gameTitle || gameId),
+              username: String(playerName),
+              score: numericScore,
+              createdAt: Date.now()
+            });
+          }
+
           rtdbError = false;
           emitConnectionState();
           return true;
@@ -2469,78 +2487,24 @@ TOURNAMENT</div>
           return false;
         }
       },
-      async migrateExistingUsersToLeaderboard() {
-        // Migrazione automatica eseguita solo dall'account amministratore.
-        // Legge i profili già presenti in users e crea le voci classifica
-        // senza richiedere agli altri giocatori di effettuare nuovamente il login.
-        const adminUid = "VVXZCZFHSJT1hBGOEis8WcMMTTo2";
-        if (!currentFirebaseUser || currentFirebaseUser.uid !== adminUid) return false;
-        try {
-          const usersSnapshot = await get(ref(db, "users"));
-          if (!usersSnapshot.exists()) return true;
-          const writes = [];
-          usersSnapshot.forEach((userChild) => {
-            const uid = String(userChild.key || "");
-            const profile = userChild.child("arcadeProfile").val() || {};
-            if (!uid || !profile || typeof profile !== "object") return;
-            const username = String(profile.username || profile.displayName || "").trim();
-            if (!username) return;
-            const xp = Math.max(0, Number(profile.xp) || 0);
-            if (xp > 0) {
-              const key = sanitizeKey(uid);
-              writes.push(set(ref(db, `leaderboard/general/${key}`), {
-                uid, username, xp,
-                level: Math.max(1, Number(profile.level) || 1),
-                updatedAt: Number(profile.updatedAt) || Date.now()
-              }));
-            }
-            // I profili cloud attuali salvano vittorie e partite per titolo.
-            // Il punteggio segue la stessa formula usata dal gioco.
-            for (const game of GAMES_CATALOG) {
-              const wins = Number(profile.winsPerGame?.[game.title]) || 0;
-              const plays = Number(profile.playsPerGame?.[game.title]) || 0;
-              const score = Math.max(
-                Number(profile.bestScoresPerGame?.[game.title]) || 0,
-                wins * 80,
-                plays * 50
-              );
-              if (score <= 0) continue;
-              const gameKey = sanitizeKey(game.id);
-              const playerKey = sanitizeKey(uid);
-              writes.push(set(ref(db, `leaderboard/byGame/${gameKey}/${playerKey}`), {
-                uid, gameId: String(game.id), gameTitle: String(game.title),
-                name: username, score,
-                updatedAt: Number(profile.updatedAt) || Date.now()
-              }));
-            }
-          });
-          await Promise.all(writes);
-          rtdbError = false;
-          emitConnectionState();
-          return true;
-        } catch (err) {
-          rtdbError = true;
-          window.firebaseDatabaseError = err || null;
-          console.warn("Migrazione automatica classifica non riuscita:", err);
-          emitConnectionState();
-          return false;
-        }
-      },
+
       async fetchGeneralLeaderboard() {
         try {
-          const snap = await get(ref(db, "leaderboard/general"));
+          const snap = await get(ref(db, "users"));
           rtdbError = false;
           emitConnectionState();
           if (!snap.exists()) return [];
           const rows = [];
           snap.forEach((child) => {
-            const v = child.val() || {};
-            const xp = Number(v.xp) || 0;
-            if (v.username && xp > 0) {
+            const rootVal = child.val() || {};
+            const profile = rootVal.arcadeProfile || rootVal;
+            const username = String(profile.username || profile.displayName || "").trim();
+            const xp = Number(profile.xp) || 0;
+            if (username && xp > 0) {
               rows.push({
-                username: String(v.username),
+                username,
                 xp,
-                level: Number(v.level) || 1
+                level: Number(profile.level) || 1
               });
             }
           });
@@ -2552,23 +2516,30 @@ TOURNAMENT</div>
           return null;
         }
       },
+
       async fetchGameLeaderboard(gameId) {
         if (!gameId) return null;
-        const gKey = sanitizeKey(gameId);
+        const gameObj = getGameByIdOrTitle(gameId);
+        const targetTitle = gameObj ? gameObj.title : String(gameId);
         try {
-          const snap = await get(ref(db, `leaderboard/byGame/${gKey}`));
+          const snap = await get(ref(db, "users"));
           rtdbError = false;
           emitConnectionState();
           if (!snap.exists()) return [];
           const rows = [];
           snap.forEach((child) => {
-            const v = child.val() || {};
-            const score = Number(v.score) || 0;
-            if (v.name && score > 0) {
-              rows.push({
-                name: String(v.name),
-                score
-              });
+            const rootVal = child.val() || {};
+            const profile = rootVal.arcadeProfile || rootVal;
+            const name = String(profile.username || profile.displayName || "").trim();
+            if (!name) return;
+            const score = Math.max(
+              Number(profile.bestScoresPerGame?.[targetTitle]) || 0,
+              Number(profile.bestScoresPerGame?.[gameId]) || 0,
+              (Number(profile.winsPerGame?.[targetTitle]) || 0) * 80,
+              (Number(profile.playsPerGame?.[targetTitle]) || 0) * 50
+            );
+            if (score > 0) {
+              rows.push({ name, score });
             }
           });
           return rows;
@@ -2579,52 +2550,78 @@ TOURNAMENT</div>
           return null;
         }
       },
+
       async saveBroadcast(payload) {
         try {
           if (!payload || payload.mode === "clear") {
-            await remove(ref(db, "systemBroadcast"));
+            await remove(ref(db, "broadcast"));
           } else {
-            await set(ref(db, "systemBroadcast"), payload);
+            await set(ref(db, "broadcast"), payload);
           }
           return true;
         } catch {
           return false;
         }
       },
+
       async saveForcedTournament(gameTitle) {
         try {
-          await set(ref(db, "activeTournament"), { game: String(gameTitle), updatedAt: Date.now() });
+          await set(ref(db, "settings/activeTournament"), {
+            game: String(gameTitle),
+            updatedAt: Date.now()
+          });
           return true;
         } catch {
           return false;
         }
       },
+
       async resetLeaderboards() {
+        const adminUid = "VVXZCZFHSJT1hBGOEis8WcMMTTo2";
+        if (!currentFirebaseUser || currentFirebaseUser.uid !== adminUid) return false;
         try {
-          await remove(ref(db, "leaderboard"));
+          const snap = await get(ref(db, "users"));
+          if (!snap.exists()) return true;
+          const updates = [];
+          snap.forEach((child) => {
+            const uid = child.key;
+            updates.push(update(ref(db, `users/${uid}/arcadeProfile`), {
+              xp: 0,
+              level: 1,
+              gamesPlayed: 0,
+              winsPerGame: {},
+              playsPerGame: {},
+              bestScoresPerGame: {},
+              updatedAt: Date.now()
+            }));
+          });
+          await Promise.all(updates);
           return true;
         } catch {
           return false;
         }
       },
+
       async redeemPromoFromDb(code) {
         const cleanCode = String(code || "").trim().toUpperCase();
-        if (!cleanCode) return null;
+        if (!cleanCode || !currentFirebaseUser) return null;
         try {
-          const snap = await get(ref(db, `promoCodes/${cleanCode}`));
+          const codeRef = ref(db, `promoCodes/${cleanCode}`);
+          const snap = await get(codeRef);
           if (!snap.exists()) return null;
           const raw = snap.val();
           const xpVal = typeof raw === "object" ? Number(raw.xp) : Number(raw);
           const singleUse = typeof raw === "object" ? raw.singleUse !== false : true;
           if (!xpVal || xpVal <= 0) return null;
           if (singleUse) {
-            await update(ref(db, "promoCodes"), { [cleanCode]: null });
+            await set(codeRef, null);
           }
           return xpVal;
         } catch {
           return null;
         }
       },
+
       subscribeRealtime({ onBroadcast, onTournament, onLeaderboardChange }) {
         try {
           onValue(ref(db, ".info/connected"), (snap) => {
@@ -2637,19 +2634,19 @@ TOURNAMENT</div>
             emitConnectionState();
           });
 
-          onValue(ref(db, "systemBroadcast"), (snap) => {
+          onValue(ref(db, "broadcast"), (snap) => {
             if (typeof onBroadcast === "function") {
               onBroadcast(snap.exists() ? snap.val() : null);
             }
           });
 
-          onValue(ref(db, "activeTournament"), (snap) => {
+          onValue(ref(db, "settings/activeTournament"), (snap) => {
             if (typeof onTournament === "function" && snap.exists() && snap.val()?.game) {
               onTournament(snap.val().game);
             }
           });
 
-          onValue(ref(db, "leaderboard"), () => {
+          onValue(ref(db, "users"), () => {
             if (typeof onLeaderboardChange === "function") onLeaderboardChange();
           }, (err) => {
             rtdbError = true;
@@ -2685,25 +2682,30 @@ TOURNAMENT</div>
             userState.gamesPlayed = Math.max(Number(userState.gamesPlayed) || 0, Number(cloudProfile.gamesPlayed) || 0);
             userState.winsPerGame = { ...(userState.winsPerGame || {}) };
             userState.playsPerGame = { ...(userState.playsPerGame || {}) };
-            for (const [key, value] of Object.entries(cloudProfile.winsPerGame || {})) userState.winsPerGame[key] = Math.max(Number(userState.winsPerGame[key]) || 0, Number(value) || 0);
-            for (const [key, value] of Object.entries(cloudProfile.playsPerGame || {})) userState.playsPerGame[key] = Math.max(Number(userState.playsPerGame[key]) || 0, Number(value) || 0);
+            userState.bestScoresPerGame = { ...(userState.bestScoresPerGame || {}) };
+            for (const [key, value] of Object.entries(cloudProfile.winsPerGame || {})) {
+              userState.winsPerGame[key] = Math.max(Number(userState.winsPerGame[key]) || 0, Number(value) || 0);
+            }
+            for (const [key, value] of Object.entries(cloudProfile.playsPerGame || {})) {
+              userState.playsPerGame[key] = Math.max(Number(userState.playsPerGame[key]) || 0, Number(value) || 0);
+            }
+            for (const [key, value] of Object.entries(cloudProfile.bestScoresPerGame || {})) {
+              userState.bestScoresPerGame[key] = Math.max(Number(userState.bestScoresPerGame[key]) || 0, Number(value) || 0);
+            }
             userState.lastGachaClaim = Math.max(Number(userState.lastGachaClaim) || 0, Number(cloudProfile.lastGachaClaim) || 0);
             userState.boosterUntil = Math.max(Number(userState.boosterUntil) || 0, Number(cloudProfile.boosterUntil) || 0);
             userState.boosterMultiplier = Math.max(Number(userState.boosterMultiplier) || 1, Number(cloudProfile.boosterMultiplier) || 1);
-            if (cloudProfile.username && (!userState.username || userState.username === "Guest")) userState.username = cloudProfile.username;
-            if (cloudProfile.referralCode && !userState.referralCode) userState.referralCode = cloudProfile.referralCode;
-          }
-        } catch (err) { console.warn("Lettura profilo Firebase non riuscita:", err); }
-        saveState();
-        // Avvia la migrazione dei profili già registrati mentre l'amministratore
-        // è collegato: gli altri utenti non devono rientrare nel proprio account.
-        if (firebaseUser.uid === "VVXZCZFHSJT1hBGOEis8WcMMTTo2") {
-          window.MasterSabbaRTDB.migrateExistingUsersToLeaderboard().then(() => {
-            if (document.getElementById("view-leaderboard")?.classList.contains("active")) {
-              refreshLeaderboardData(false);
+            if (cloudProfile.username && (!userState.username || userState.username === "Guest")) {
+              userState.username = cloudProfile.username;
             }
-          });
+            if (cloudProfile.referralCode && !userState.referralCode) {
+              userState.referralCode = cloudProfile.referralCode;
+            }
+          }
+        } catch (err) {
+          console.warn("Lettura profilo Firebase non riuscita:", err);
         }
+        saveState();
         renderProfileView();
       } else {
         try { localStorage.removeItem("mastersabba_firebase_uid"); } catch {}
@@ -2721,6 +2723,8 @@ TOURNAMENT</div>
       window.onMasterSabbaFirebaseReady();
     }
   </script>
+
+
 <script>
     // Catalogo completo dei 16 giochi (categoria "Lab" rimossa)
     const GAMES_CATALOG = [
@@ -4689,7 +4693,7 @@ TOURNAMENT</div>
       showToast("📢 Broadcast aggiornato!");
     }
 
-    function adminCreatePromoCode() {
+    async function adminCreatePromoCode() {
       const code = (document.getElementById("adminPromoCodeName")?.value || "").trim().toUpperCase();
       const xpVal = Number(document.getElementById("adminPromoCodeXp")?.value) || 2500;
       if (!code) {
@@ -4699,7 +4703,16 @@ TOURNAMENT</div>
       const pool = JSON.parse(localStorage.getItem("mastersabba_custom_promos") || "{}");
       pool[code] = xpVal;
       localStorage.setItem("mastersabba_custom_promos", JSON.stringify(pool));
-      showToast(`🎟️ Codice ${code} (+${xpVal} XP) creato!`);
+      try {
+        await set(ref(db, `promoCodes/${code}`), {
+          xp: xpVal,
+          singleUse: true,
+          createdAt: Date.now()
+        });
+        showToast(`🎟️ Codice ${code} (+${xpVal} XP) salvato su Firebase!`);
+      } catch {
+        showToast("⚠️ Salvato in locale (accedi con l'account Admin per salvarlo su Firebase).");
+      }
     }
 
     async function adminForceTournament() {

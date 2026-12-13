@@ -160,53 +160,41 @@
     transition: width 0.25s ease, transform 0.28s ease, padding 0.25s ease;
   }
 
-  /* LOGO SFUMATO ATTORNO */
+ /* LOGO GRANDE, SENZA SFONDO E BEN DISTANZIATO DA DASHBOARD */
   .brand-logo-box {
     width: 100%;
-    height: 132px;
-    border-radius: 18px;
-    overflow: visible;
+    height: auto;
     cursor: pointer;
     user-select: none;
-    margin-bottom: 16px;
-    position: relative;
-    display: block;
+    margin-top: 4px;
+    margin-bottom: 34px; /* <-- Spazio maggiore prima di "Dashboard" */
+    display: flex;
+    justify-content: center;
+    align-items: center;
     padding: 0;
-    border: none;
-    background: transparent;
-    isolation: isolate;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
   .brand-logo-box::before {
-    content: "";
-    position: absolute;
-    inset: -12px -16px;
-    z-index: -1;
-    border-radius: 26px;
-    background: radial-gradient(
-      ellipse at center,
-      rgba(168, 85, 247, 0.45) 0%,
-      rgba(33, 217, 245, 0.22) 52%,
-      rgba(9, 11, 18, 0) 78%
-    );
-    filter: blur(14px);
-    pointer-events: none;
-    transition: transform 0.25s ease, opacity 0.25s ease;
-  }
-  .brand-logo-box:hover::before {
-    transform: scale(1.04);
-    opacity: 1;
+    display: none !important;
   }
   .brand-logo-box img.official-full-logo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+    width: 156px; /* <-- Logo più grande */
+    max-width: 88%;
+    height: auto;
+    object-fit: contain;
     display: block;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    mix-blend-mode: lighten; /* Rende trasparente lo sfondo scuro del JPEG */
+    filter: drop-shadow(0 4px 14px rgba(168, 85, 247, 0.38));
+    transition: transform 0.25s ease;
   }
-
+  .brand-logo-box:hover img.official-full-logo {
+    transform: scale(1.04);
+  }
   .nav-list {
     display: flex;
     flex-direction: column;
@@ -282,38 +270,134 @@
     scrollbar-gutter: stable;
   }
 
-  /* TOPBAR */
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-  .mobile-menu-btn {
-    display: inline-flex; width: 42px; height: 42px; border-radius: var(--radius-md);
-    background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-primary);
-    align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease;
-  }
-  .mobile-menu-btn:hover { border-color: var(--border-accent); background: var(--bg-card-elevated); }
-  .welcome-block .welcome-kicker { font-size: 0.68rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); }
-  .welcome-user-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
-  .welcome-name { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); }
-  .rank-pill {
-    display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
-    font-size: 0.72rem; font-weight: 700; background: rgba(168, 85, 247, 0.16);
-    border: 1px solid rgba(168, 85, 247, 0.4); color: #d8b4fe;
+ /* TOPBAR */
+  .topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
   }
 
-  .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .search-input-wrap { position: relative; width: 250px; max-width: 100%; }
-  .search-input-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-muted); pointer-events: none; }
-  .search-input {
-    width: 100%; height: 42px; padding: 0 14px 0 36px; border-radius: var(--radius-md);
-    background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-primary);
-    font-size: 0.86rem; font-family: inherit; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
   }
-  .search-input:focus { border-color: var(--border-accent); box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14); }
+
+  .topbar-center-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.18rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .topbar-center-brand .brand-white {
+    color: #ffffff;
+  }
+
+  .topbar-center-brand .brand-purple {
+    color: #a855f7;
+    text-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
+  }
+
+  @media (max-width: 1024px) {
+    .topbar-center-brand {
+      position: static;
+      transform: none;
+      margin: 0 auto;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .topbar-center-brand {
+      display: none;
+    }
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-menu-btn:hover {
+    border-color: var(--border-accent);
+    background: var(--bg-card-elevated);
+  }
+
+  .welcome-block .welcome-kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .welcome-user-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  .welcome-name {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .rank-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    color: #d8b4fe;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
 
   .icon-circle-btn {
-    width: 42px; height: 42px; border-radius: 50%; background: var(--bg-card);
-    border: 1px solid var(--border-subtle); color: var(--text-secondary);
-    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
     transition: all 0.2s ease;
   }
   .icon-circle-btn:hover { color: var(--text-primary); border-color: var(--border-accent); background: var(--bg-card-elevated); }
@@ -1599,10 +1683,9 @@
       <div class="booster-chip" id="topbarBoosterChip">
         <span id="topbarBoosterText">⚡ 2x XP 10:00</span>
       </div>
-      <div class="search-input-wrap">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-        <input class="search-input" data-i18n-placeholder="search_placeholder" id="globalSearchInput" oninput="handleGlobalSearch(this.value)" placeholder="Cerca giochi, categorie..." type="text"/>
-      </div>
+      <div class="topbar-center-brand" onclick="switchView('dashboard')" title="MasterSabba Arcade">
+      <span class="brand-white">MASTERSABBA</span> <span class="brand-purple">ARCADE</span>
+    </div>
       <button class="icon-circle-btn" onclick="switchView('games')" title="Vai ai Giochi Arcade">
         <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"></path><rect height="12" rx="4" width="20" x="2" y="6"></rect></svg>
       </button>

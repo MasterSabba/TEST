@@ -1,26 +1,24 @@
 <!DOCTYPE html>
+
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="MasterSabba" />
-  <link rel="apple-touch-icon" href="Image/LogoArcade.jpeg" />
-  <link rel="icon" type="image/jpeg" href="Image/LogoArcade.jpeg" />
-  <title>MasterSabba — Gaming Dashboard &amp; Arcade Hub</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Firebase compat SDK: stesso progetto e configurazione dell'Arcade precedente -->
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-
-  <!-- Fallback immagine SVG inline qualora un asset locale o esterno non sia raggiungibile -->
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="MasterSabba" name="apple-mobile-web-app-title"/>
+<link href="Image/LogoArcade.jpeg" rel="apple-touch-icon"/>
+<link href="Image/LogoArcade.jpeg" rel="icon" type="image/jpeg"/>
+<title>MasterSabba — Gaming Dashboard &amp; Arcade Hub</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Firebase compat SDK: stesso progetto e configurazione dell'Arcade precedente -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<!-- Fallback immagine SVG inline qualora un asset locale o esterno non sia raggiungibile -->
+<script>
     window.smartImgFallback = function smartImgFallback(imgEl, labelText = "ARCADE") {
       if (!imgEl || imgEl.dataset.fallbackApplied === "true") return;
       imgEl.dataset.fallbackApplied = "true";
@@ -50,8 +48,7 @@
       imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     };
   </script>
-
-  <style>
+<style>
     :root {
       --bg-main: #090b12;
       --bg-sidebar: #0d101b;
@@ -134,8 +131,9 @@
       background-color: var(--bg-main);
       color: var(--text-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -144,7 +142,7 @@
     ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.35); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(168, 85, 247, 0.65); }
 
-    .app-shell { display: flex; min-height: 100vh; width: 100%; }
+    .app-shell { display: flex; height: 100dvh; min-height: 0; width: 100%; overflow: hidden; }
 
     /* SIDEBAR */
     .sidebar {
@@ -156,7 +154,7 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 16px 14px 20px;
-      position: sticky;
+      position: relative;
       top: 0;
       height: 100dvh;
       z-index: 60;
@@ -255,6 +253,12 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      height: 100dvh;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
     }
 
     /* TOPBAR */
@@ -479,7 +483,8 @@
       display: grid;
       place-items: center;
     }
-    .catalog-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; padding: 8px; background: radial-gradient(circle at center, rgba(168,85,247,.10), transparent 72%); }
+    .catalog-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; padding: 0; background: #0d1730; filter: brightness(1.06) contrast(1.03); transition: transform 0.35s ease, filter 0.35s ease; }
+    .catalog-card:hover .catalog-media img { transform: scale(1.04); filter: brightness(1.12) contrast(1.04); }
     .catalog-body {
       padding: 18px 20px 20px;
       display: flex;
@@ -503,37 +508,42 @@
     }
     .catalog-plays-lbl { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
 
+    #view-leaderboard { width: 100%; max-width: 1120px; align-self: center; }
+    #view-leaderboard > .panel-card { padding: 16px; }
+    #view-leaderboard .panel-header { gap: 8px; }
+    #view-leaderboard #globalLeaderboardList { gap: 6px !important; }
+
     /* CLASSIFICA: PULSANTI AFFIANCATI IN ORIZZONTALE */
     .champion-spotlight-box {
-      border: 2px solid var(--accent-primary);
-      background: linear-gradient(180deg, rgba(98, 22, 189, 0.42), rgba(24, 12, 54, 0.92));
-      border-radius: 14px;
-      padding: 18px 20px;
+      border: 1px solid var(--border-accent);
+      background: linear-gradient(180deg, rgba(98, 22, 189, 0.20), rgba(24, 12, 54, 0.52));
+      border-radius: 12px;
+      padding: 11px 14px;
       text-align: center;
-      box-shadow: 0 0 24px rgba(163, 53, 255, 0.35);
-      margin-top: 14px;
+      box-shadow: none;
+      margin-top: 10px;
     }
-    .champion-label-top { font-size: 0.84rem; font-weight: 800; color: #f5b82e; letter-spacing: 0.04em; }
-    .champion-name-bold { font-size: 1.5rem; font-weight: 900; color: #ffffff; margin-top: 4px; }
-    .champion-xp-sub { font-size: 0.86rem; color: #d1d5db; font-weight: 600; margin-top: 2px; }
+    .champion-label-top { font-size: 0.7rem; font-weight: 800; color: #f5b82e; letter-spacing: 0.04em; }
+    .champion-name-bold { font-size: 1.12rem; font-weight: 850; color: #ffffff; margin-top: 3px; }
+    .champion-xp-sub { font-size: 0.74rem; color: #d1d5db; font-weight: 600; margin-top: 1px; }
 
     .lb-horizontal-switch-row {
       display: flex;
       flex-direction: row;
-      gap: 12px;
-      margin-top: 16px;
+      gap: 8px;
+      margin-top: 11px;
       width: 100%;
     }
     .lb-horizontal-btn {
       flex: 1 1 0;
       min-width: 0;
-      padding: 15px 20px;
-      border-radius: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-inner);
       color: var(--text-secondary);
-      font-size: 0.92rem;
-      font-weight: 900;
+      font-size: 0.78rem;
+      font-weight: 800;
       letter-spacing: 0.03em;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -590,8 +600,8 @@
     }
 
     .ms-item-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 11px 14px; border-radius: 10px; background: var(--bg-inner);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 11px; border-radius: 9px; background: var(--bg-inner);
       border: 1px solid rgba(163, 53, 255, 0.22); flex-wrap: wrap;
     }
 
@@ -1292,7 +1302,6 @@
       gap: 14px;
       align-items: stretch;
     }
-
     #view-dashboard .col-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; height: 100%; }
 
     #view-dashboard .panel {
@@ -1444,1013 +1453,893 @@
   </style>
 </head>
 <body>
-  <div class="cyber-cursor-trail" id="cyberCursorTrail"></div>
-  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
-
-  <div class="app-shell">
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="appSidebar">
-      <div>
-        <div class="brand-logo-box" onclick="handleBrandClick()" title="MasterSabba Arcade">
-          <img src="Image/LogoArcade.jpeg" alt="MasterSabba Logo" class="official-full-logo" onerror="smartImgFallback(this, 'MASTER SABBA')" />
-        </div>
-      </div>
-
-      <nav class="nav-list" aria-label="Menu principale">
-        <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span data-i18n="nav_dashboard">Dashboard</span>
-        </button>
-
-        <button class="nav-item" data-view="games" onclick="switchView('games')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
-          <span data-i18n="nav_games">Giochi</span>
-        </button>
-
-        <button class="nav-item" data-view="leaderboard" onclick="switchView('leaderboard')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8m-4-4v4m-5-8a5 5 0 0 1-5-5V5h5m10 8a5 5 0 0 0 5-5V5h-5M7 5h10v4a5 5 0 0 1-10 0V5z"/></svg>
-          <span data-i18n="nav_leaderboard">Classifica</span>
-        </button>
-
-        <button class="nav-item" data-view="shop" onclick="switchView('shop')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span data-i18n="nav_shop">Shop</span>
-        </button>
-
-        <button class="nav-item" data-view="profile" onclick="switchView('profile')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span data-i18n="nav_profile">Profilo</span>
-        </button>
-
-        <button class="nav-item" data-view="privacy" onclick="switchView('privacy')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span data-i18n="nav_privacy">Privacy</span>
-        </button>
-
-        <button class="nav-item" data-view="settings" onclick="switchView('settings')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span data-i18n="nav_settings">Impostazioni</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-level-card" onclick="handleTopProfileClick()" title="Apri Profilo e Livello">
-        <div class="sidebar-level-row">
-          <div class="sidebar-avatar-circle" id="sidebarAvatarBox">G</div>
-          <div class="sidebar-level-meta">
-            <div class="sidebar-level-title"><span data-i18n="level_word">Livello</span> <span id="sidebarLevelNum">1</span></div>
-            <div class="sidebar-level-sub" id="sidebarXpText">0 / 350 XP</div>
-          </div>
-        </div>
-        <div class="xp-mini-track">
-          <div class="xp-mini-fill" id="sidebarXpFill"></div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <div class="main-area">
-      <!-- TOPBAR -->
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="mobile-menu-btn" aria-label="Menu" onclick="handleSidebarToggle()" title="Mostra/Nascondi Sidebar">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          </button>
-          <div class="welcome-block">
-            <div class="welcome-kicker" data-i18n="welcome_back">BENTORNATO</div>
-            <div class="welcome-user-line">
-              <h1 class="welcome-name" id="topbarUsername">Guest</h1>
-              <span class="rank-pill" id="topbarRankPill">[0x00] Ghost in Shell</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="topbar-right">
-          <div class="booster-chip" id="topbarBoosterChip">
-            <span id="topbarBoosterText">⚡ 2x XP 10:00</span>
-          </div>
-
-          <div class="search-input-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="globalSearchInput" class="search-input" placeholder="Cerca giochi, categorie..." data-i18n-placeholder="search_placeholder" oninput="handleGlobalSearch(this.value)" />
-          </div>
-
-          <button class="icon-circle-btn" title="Vai ai Giochi Arcade" onclick="switchView('games')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
-          </button>
-
-          <button class="icon-circle-btn" title="Ruota Fortuna 24H" onclick="openModal('wheelModal')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/></svg>
-            <span class="notif-ping" id="wheelTopPingDot"></span>
-          </button>
-
-          <div style="position:relative;">
-            <button class="icon-circle-btn" id="bellBtn" title="Notifiche" onclick="toggleNotifPopover(event)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              <span class="notif-ping" id="wheelPingDot"></span>
-            </button>
-
-            <div class="notif-popover" id="notifPopover" onclick="event.stopPropagation()">
-              <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#c084fc;" data-i18n="notif_panel_title">Notifiche</div>
-              <div class="notif-item-row" id="notifBroadcastRow" style="display:none; border-color:rgba(255,59,92,0.5);">
-                <div>
-                  <div style="font-size:0.78rem; font-weight:800; color:#fca5a5;">📢 Avviso Sistema</div>
-                  <div style="font-size:0.74rem; color:#ffffff;" id="notifBroadcastText"></div>
-                </div>
-              </div>
-              <div class="notif-item-row">
-                <div>
-                  <div style="font-size:0.82rem; font-weight:700; color:#ffffff;" id="notifWheelTitle" data-i18n="wheel_ready_title">Giro gratuito disponibile!</div>
-                  <div style="font-size:0.74rem; color:var(--text-secondary);" id="notifWheelSub" data-i18n="wheel_ready_sub">Gira ogni 24 ore per vincere XP o Booster.</div>
-                </div>
-                <button type="button" class="btn-card-play" style="padding:6px 11px; font-size:0.72rem;" onclick="closeNotifPopover(); openModal('wheelModal');" data-i18n="spin_btn">GIRA</button>
-              </div>
-              <div class="notif-item-row">
-                <div>
-                  <div style="font-size:0.82rem; font-weight:700; color:#ffffff;" data-i18n="tourney_badge">⚔️ TORNEO SETTIMANALE</div>
-                  <div style="font-size:0.74rem; color:var(--text-secondary);" id="notifTourneySub">Free the Key</div>
-                </div>
-                <button type="button" class="btn-ghost" style="padding:6px 10px; font-size:0.72rem;" onclick="closeNotifPopover(); launchHeroGame();" data-i18n="play_btn_card">GIOCA</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="avatar-status-anchor">
-            <button class="topbar-avatar-btn" title="Profilo / Accedi" onclick="handleTopProfileClick()" id="topbarAvatarBtn">G</button>
-            <span class="system-status-dot is-disconnected" id="topbarStatusDot" title="Disconnesso account"></span>
-          </div>
-        </div>
-      </header>
-
-      <!-- BROADCAST STRIP -->
-      <div class="broadcast-strip" id="hubBroadcastStrip">
-        <span id="hubBroadcastMsg">📢 Messaggio di sistema</span>
-        <button type="button" class="btn-ghost" style="padding:4px 10px; font-size:0.72rem;" onclick="dismissBroadcastBanner()">✕</button>
-      </div>
-
-      <!-- VIEW 1: DASHBOARD -->
-      <section class="view-section active" id="view-dashboard">
-        <div class="dashboard-shell">
-          <!-- TIER 1: BANNER TORNEO -->
-          <article class="hero-banner" id="heroBanner">
-            <img src="Image/non-fidarti.png" data-basename="non-fidarti" alt="Active Tournament" class="hero-bg-img" id="heroBgImg" onerror="smartImgFallback(this)" />
-            <div class="hero-vignette"></div>
-
-            <div class="hero-left">
-              <div class="hero-badges-row">
-                <span class="tourney-badge" data-i18n="active_tourney">TORNEO ATTIVO</span>
-                <span class="tourney-xp-chip">+20,000 XP</span>
-              </div>
-
-              <div class="hero-title-block">
-                <h1 class="hero-title" id="heroTitle">NON FIDARTI</h1>
-                <div class="hero-genre" id="heroGenre">Investigative Thriller</div>
-                <p class="hero-desc" id="heroDesc">Indaga tra chat criptate, messaggi ambigui e scelte morali dove ogni decisione può smascherare l'inganno.</p>
-              </div>
-
-              <div class="hero-cta-row">
-                <button type="button" class="launch-btn" id="launchGameBtn" onclick="launchHeroGame()">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-                  <span data-i18n="launch_game">AVVIA GIOCO</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="mission-card">
-              <div>
-                <div class="mission-kicker" data-i18n="mission_progress">PROGRESSO MISSIONE</div>
-                <div class="mission-chapter" id="missionChapter">NON FIDARTI
+<div class="cyber-cursor-trail" id="cyberCursorTrail"></div>
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
+<div class="app-shell">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="appSidebar">
+<div>
+<div class="brand-logo-box" onclick="handleBrandClick()" title="MasterSabba Arcade">
+<img alt="MasterSabba Logo" class="official-full-logo" onerror="smartImgFallback(this, 'MASTER SABBA')" src="Image/LogoArcade.jpeg"/>
+</div>
+</div>
+<nav aria-label="Menu principale" class="nav-list">
+<button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="7" rx="1.5" width="7" x="3" y="3"></rect><rect height="7" rx="1.5" width="7" x="14" y="3"></rect><rect height="7" rx="1.5" width="7" x="3" y="14"></rect><rect height="7" rx="1.5" width="7" x="14" y="14"></rect></svg>
+<span data-i18n="nav_dashboard">Dashboard</span>
+</button>
+<button class="nav-item" data-view="games" onclick="switchView('games')">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"></path><rect height="12" rx="4" width="20" x="2" y="6"></rect></svg>
+<span data-i18n="nav_games">Giochi</span>
+</button>
+<button class="nav-item" data-view="leaderboard" onclick="switchView('leaderboard')">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M8 21h8m-4-4v4m-5-8a5 5 0 0 1-5-5V5h5m10 8a5 5 0 0 0 5-5V5h-5M7 5h10v4a5 5 0 0 1-10 0V5z"></path></svg>
+<span data-i18n="nav_leaderboard">Classifica</span>
+</button>
+<button class="nav-item" data-view="shop" onclick="switchView('shop')">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+<span data-i18n="nav_shop">Shop</span>
+</button>
+<button class="nav-item" data-view="profile" onclick="switchView('profile')">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+<span data-i18n="nav_profile">Profilo</span>
+</button>
+<button class="nav-item" data-view="privacy" onclick="switchView('privacy')">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+<span data-i18n="nav_privacy">Privacy</span>
+</button>
+<button class="nav-item" data-view="settings" onclick="switchView('settings')">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+<span data-i18n="nav_settings">Impostazioni</span>
+</button>
+</nav>
+<div class="sidebar-level-card" onclick="handleTopProfileClick()" title="Apri Profilo e Livello">
+<div class="sidebar-level-row">
+<div class="sidebar-avatar-circle" id="sidebarAvatarBox">G</div>
+<div class="sidebar-level-meta">
+<div class="sidebar-level-title"><span data-i18n="level_word">Livello</span> <span id="sidebarLevelNum">1</span></div>
+<div class="sidebar-level-sub" id="sidebarXpText">0 / 350 XP</div>
+</div>
+</div>
+<div class="xp-mini-track">
+<div class="xp-mini-fill" id="sidebarXpFill"></div>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<div class="main-area">
+<!-- TOPBAR -->
+<header class="topbar">
+<div class="topbar-left">
+<button aria-label="Menu" class="mobile-menu-btn" onclick="handleSidebarToggle()" title="Mostra/Nascondi Sidebar">
+<svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+<div class="welcome-block">
+<div class="welcome-kicker" data-i18n="welcome_back">BENTORNATO</div>
+<div class="welcome-user-line">
+<h1 class="welcome-name" id="topbarUsername">Guest</h1>
+<span class="rank-pill" id="topbarRankPill">[0x00] Ghost in Shell</span>
+</div>
+</div>
+</div>
+<div class="topbar-right">
+<div class="booster-chip" id="topbarBoosterChip">
+<span id="topbarBoosterText">⚡ 2x XP 10:00</span>
+</div>
+<div class="search-input-wrap">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input class="search-input" data-i18n-placeholder="search_placeholder" id="globalSearchInput" oninput="handleGlobalSearch(this.value)" placeholder="Cerca giochi, categorie..." type="text"/>
+</div>
+<button class="icon-circle-btn" onclick="switchView('games')" title="Vai ai Giochi Arcade">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"></path><rect height="12" rx="4" width="20" x="2" y="6"></rect></svg>
+</button>
+<button class="icon-circle-btn" onclick="openModal('wheelModal')" title="Ruota Fortuna 24H">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 3v7M12 14v7M3 12h7M14 12h7"></path></svg>
+<span class="notif-ping" id="wheelTopPingDot"></span>
+</button>
+<div style="position:relative;">
+<button class="icon-circle-btn" id="bellBtn" onclick="toggleNotifPopover(event)" title="Notifiche">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+<span class="notif-ping" id="wheelPingDot"></span>
+</button>
+<div class="notif-popover" id="notifPopover" onclick="event.stopPropagation()">
+<div data-i18n="notif_panel_title" style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#c084fc;">Notifiche</div>
+<div class="notif-item-row" id="notifBroadcastRow" style="display:none; border-color:rgba(255,59,92,0.5);">
+<div>
+<div style="font-size:0.78rem; font-weight:800; color:#fca5a5;">📢 Avviso Sistema</div>
+<div id="notifBroadcastText" style="font-size:0.74rem; color:#ffffff;"></div>
+</div>
+</div>
+<div class="notif-item-row">
+<div>
+<div data-i18n="wheel_ready_title" id="notifWheelTitle" style="font-size:0.82rem; font-weight:700; color:#ffffff;">Giro gratuito disponibile!</div>
+<div data-i18n="wheel_ready_sub" id="notifWheelSub" style="font-size:0.74rem; color:var(--text-secondary);">Gira ogni 24 ore per vincere XP o Booster.</div>
+</div>
+<button class="btn-card-play" data-i18n="spin_btn" onclick="closeNotifPopover(); openModal('wheelModal');" style="padding:6px 11px; font-size:0.72rem;" type="button">GIRA</button>
+</div>
+<div class="notif-item-row">
+<div>
+<div data-i18n="tourney_badge" style="font-size:0.82rem; font-weight:700; color:#ffffff;">⚔️ TORNEO SETTIMANALE</div>
+<div id="notifTourneySub" style="font-size:0.74rem; color:var(--text-secondary);">Free the Key</div>
+</div>
+<button class="btn-ghost" data-i18n="play_btn_card" onclick="closeNotifPopover(); launchHeroGame();" style="padding:6px 10px; font-size:0.72rem;" type="button">GIOCA</button>
+</div>
+</div>
+</div>
+<div class="avatar-status-anchor">
+<button class="topbar-avatar-btn" id="topbarAvatarBtn" onclick="handleTopProfileClick()" title="Profilo / Accedi">G</button>
+<span class="system-status-dot is-disconnected" id="topbarStatusDot" title="Disconnesso account"></span>
+</div>
+</div>
+</header>
+<!-- BROADCAST STRIP -->
+<div class="broadcast-strip" id="hubBroadcastStrip">
+<span id="hubBroadcastMsg">📢 Messaggio di sistema</span>
+<button class="btn-ghost" onclick="dismissBroadcastBanner()" style="padding:4px 10px; font-size:0.72rem;" type="button">✕</button>
+</div>
+<!-- VIEW 1: DASHBOARD -->
+<section class="view-section active" id="view-dashboard">
+<div class="dashboard-shell">
+<!-- TIER 1: BANNER TORNEO -->
+<article class="hero-banner" id="heroBanner">
+<img alt="Active Tournament" class="hero-bg-img" data-basename="non-fidarti" id="heroBgImg" onerror="smartImgFallback(this)" src="Image/non-fidarti.png"/>
+<div class="hero-vignette"></div>
+<div class="hero-left">
+<div class="hero-badges-row">
+<span class="tourney-badge" data-i18n="active_tourney">TORNEO ATTIVO</span>
+<span class="tourney-xp-chip">+20,000 XP</span>
+</div>
+<div class="hero-title-block">
+<h1 class="hero-title" id="heroTitle">NON FIDARTI</h1>
+<div class="hero-genre" id="heroGenre">Investigative Thriller</div>
+<p class="hero-desc" id="heroDesc">Indaga tra chat criptate, messaggi ambigui e scelte morali dove ogni decisione può smascherare l'inganno.</p>
+</div>
+<div class="hero-cta-row">
+<button class="launch-btn" id="launchGameBtn" onclick="launchHeroGame()" type="button">
+<svg fill="currentColor" height="13" viewbox="0 0 24 24" width="13"><polygon points="6,4 20,12 6,20"></polygon></svg>
+<span data-i18n="launch_game">AVVIA GIOCO</span>
+</button>
+</div>
+</div>
+<div class="mission-card">
+<div>
+<div class="mission-kicker" data-i18n="mission_progress">PROGRESSO MISSIONE</div>
+<div class="mission-chapter" id="missionChapter">NON FIDARTI
 TOURNAMENT</div>
-              </div>
-
-              <div class="mission-ring" id="missionRing" style="--pct: 0;">
-                <span id="missionPct">0%</span>
-              </div>
-              <div class="mission-ratio-label" id="missionObjRatio">0 / 500 Punti</div>
-
-              <div class="mission-meta-list">
-                <div class="mission-meta-item">
-                  <span class="mission-meta-label">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                    <span data-i18n="time_left">Timer</span>
-                  </span>
-                  <strong class="is-timer" id="tourneyTimer">00:00:00:00</strong>
-                </div>
-                <div class="mission-meta-item">
-                  <span class="mission-meta-label">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-                    <span data-i18n="best_score">Record</span>
-                  </span>
-                  <strong id="missionBestScore">0 pts</strong>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- TIER 2: GRIGLIA 50/50 -->
-          <section class="bottom-grid">
-            <!-- COLONNA SINISTRA: MISSIONI GIORNALIERE + INVITA AMICO -->
-            <div class="col-stack">
-              <div class="panel is-grow">
-                <div class="section-head">
-                  <h2 class="section-title" data-i18n="daily_missions">MISSIONI GIORNALIERE</h2>
-                  <span class="legend-pill" id="dailyResetTag">Reset 24H</span>
-                </div>
-                <p class="section-explain">Completa gli obiettivi del giorno per riscattare un bonus moderato (~1,6% degli XP con tetto bilanciato).</p>
-
-                <div class="activities-grid">
-                  <article class="activity-card" style="--act-color:#21d9f5; --act-glow:rgba(33,217,245,0.22); --act-border:rgba(33,217,245,0.34);">
-                    <div class="activity-icon-wrap">
-                      <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
-                    </div>
-                    <div class="activity-title">MARATONETA</div>
-                    <div class="activity-desc">Avvia 4 partite oggi</div>
-                    <div class="activity-ratio" id="m-prog-marathon">0 / 4</div>
-                    <div class="activity-track"><div class="activity-fill" id="m-bar-marathon" style="width: 0%;"></div></div>
-                    <button type="button" class="mission-claim-btn" id="m-btn-marathon" onclick="claimDashboardMission('marathon')">IN CORSO</button>
-                  </article>
-
-                  <article class="activity-card" style="--act-color:#ff8a2a; --act-glow:rgba(255,138,42,0.22); --act-border:rgba(255,138,42,0.34);">
-                    <div class="activity-icon-wrap">
-                      <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/></svg>
-                    </div>
-                    <div class="activity-title">DOMINATORE</div>
-                    <div class="activity-desc">Vinci 5 partite oggi</div>
-                    <div class="activity-ratio" id="m-prog-dominator">0 / 5</div>
-                    <div class="activity-track"><div class="activity-fill" id="m-bar-dominator" style="width: 0%;"></div></div>
-                    <button type="button" class="mission-claim-btn" id="m-btn-dominator" onclick="claimDashboardMission('dominator')">IN CORSO</button>
-                  </article>
-
-                  <article class="activity-card" style="--act-color:#20e69a; --act-glow:rgba(32,230,154,0.22); --act-border:rgba(32,230,154,0.34);">
-                    <div class="activity-icon-wrap">
-                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"/></svg>
-                    </div>
-                    <div class="activity-title">ESPLORATORE PRO</div>
-                    <div class="activity-desc">Prova 4 titoli diversi</div>
-                    <div class="activity-ratio" id="m-prog-explorer">0 / 4</div>
-                    <div class="activity-track"><div class="activity-fill" id="m-bar-explorer" style="width: 0%;"></div></div>
-                    <button type="button" class="mission-claim-btn" id="m-btn-explorer" onclick="claimDashboardMission('explorer')">IN CORSO</button>
-                  </article>
-
-                  <article class="activity-card" style="--act-color:#a335ff; --act-glow:rgba(163,53,255,0.24); --act-border:rgba(163,53,255,0.38);">
-                    <div class="activity-icon-wrap">
-                      <svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z"/></svg>
-                    </div>
-                    <div class="activity-title">CRITICO ESPERTO</div>
-                    <div class="activity-desc">Vota 3 giochi diversi</div>
-                    <div class="activity-ratio" id="m-prog-critic">0 / 3</div>
-                    <div class="activity-track"><div class="activity-fill" id="m-bar-critic" style="width: 0%;"></div></div>
-                    <button type="button" class="mission-claim-btn" id="m-btn-critic" onclick="claimDashboardMission('critic')">IN CORSO</button>
-                  </article>
-                </div>
-              </div>
-
-              <!-- INVITE A FRIEND PROGRAM -->
-              <div class="panel">
-                <div class="section-head">
-                  <h2 class="section-title" data-i18n="invite_title">PROGRAMMA INVITA UN AMICO</h2>
-                  <span class="tourney-xp-chip">+6.000 XP</span>
-                </div>
-
-                <div class="invite-box-panel">
-                  <div class="invite-icon-box">
-                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-                  </div>
-                  <div class="invite-info">
-                    <div class="invite-title">CONDIVIDI IL TUO CODICE ARENA</div>
-                    <div class="invite-sub">Il tuo amico riceve +1.500 XP alla registrazione e quando raggiunge 10.000 XP tu ottieni +6.000 XP.</div>
-                    <div class="invite-code-row">
-                      <span class="invite-code-pill" id="inviteCodeDisplay">MS-GUEST0</span>
-                      <span class="invite-count-tag" id="inviteCountLabel">0 amici qualificati</span>
-                    </div>
-                  </div>
-                  <button type="button" class="invite-action-btn" onclick="copyReferralCode()">COPIA</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- COLONNA DESTRA: PROFILO GIOCATORE + ACHIEVEMENTS DIFFICILI -->
-            <div class="col-stack">
-              <div class="panel">
-                <div class="section-head">
-                  <h2 class="section-title" data-i18n="player_profile">PROFILO GIOCATORE</h2>
-                  <button type="button" class="view-all-btn" onclick="switchView('profile')">ACCOUNT / LOGIN</button>
-                </div>
-
-                <div onclick="switchView('profile')" class="profile-main" style="cursor:pointer;">
-                  <div class="profile-avatar-ring" id="dashAvatarWrap"></div>
-
-                  <div class="profile-details">
-                    <div class="profile-name-row">
-                      <span class="profile-name" id="cardUsername">Guest</span>
-                      <span class="verify-badge" title="Verified Player">✓</span>
-                    </div>
-                    <div class="profile-rank" id="cardRank">[0x00] Ghost in Shell</div>
-
-                    <div class="profile-stats-grid">
-                      <div class="stat-box"><strong id="stXp">0</strong><span>XP Totali</span></div>
-                      <div class="stat-box"><strong id="stGames">0</strong><span>Partite</span></div>
-                      <div class="stat-box"><strong id="stWins">0</strong><span>Vittorie</span></div>
-                      <div class="stat-box"><strong id="stWinrate">0%</strong><span>Winrate</span></div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="top-played-bar">
-                  <div class="top-played-thumb">
-                    <img src="Image/non-fidarti.png" data-basename="non-fidarti" id="topPlayedImg" alt="Top Played" onerror="smartImgFallback(this)" />
-                  </div>
-                  <div class="top-played-meta">
-                    <small>GIOCO PREFERITO</small>
-                    <strong id="cardTopGame">Non Fidarti</strong>
-                  </div>
-                  <span class="top-played-time" id="cardTopPlays">0 partite</span>
-                  <button type="button" class="play-circle-btn" id="topPlayedBtn" title="Avvio rapido" onclick="launchFavGame()">▶</button>
-                </div>
-              </div>
-
-              <div class="panel is-grow">
-                <div class="section-head">
-                  <h2 class="section-title">ACHIEVEMENTS DIFFICILI</h2>
-                  <button type="button" class="view-all-btn" onclick="switchView('profile')">TUTTI I BADGE</button>
-                </div>
-                <p class="section-explain">Prove impegnative: sblocchi rari, vittorie importanti e maestria nell'Arcade.</p>
-
-                <div class="achievements-grid" id="homeAchRow">
-                  <div class="ach-card" id="ach-firstPlay" style="--ach-color:#21d9f5; --ach-glow:rgba(33,217,245,0.22); --ach-border:rgba(33,217,245,0.34);">
-                    <div class="ach-icon"><svg viewBox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg></div>
-                    <div class="ach-name">MARATONA 25</div>
-                    <div class="ach-tier">25+ partite giocate</div>
-                    <div class="ach-xp">+600 XP</div>
-                  </div>
-
-                  <div class="ach-card" id="ach-firstVote" style="--ach-color:#f5b82e; --ach-glow:rgba(245,184,46,0.22); --ach-border:rgba(245,184,46,0.34);">
-                    <div class="ach-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z"/></svg></div>
-                    <div class="ach-name">CRITICO 10</div>
-                    <div class="ach-tier">Vota 10 giochi</div>
-                    <div class="ach-xp">+500 XP</div>
-                  </div>
-
-                  <div class="ach-card" id="ach-tourneyAce" style="--ach-color:#20e69a; --ach-glow:rgba(32,230,154,0.22); --ach-border:rgba(32,230,154,0.34);">
-                    <div class="ach-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-                    <div class="ach-name">ARENA MASTER</div>
-                    <div class="ach-tier">10+ partite torneo</div>
-                    <div class="ach-xp">+800 XP</div>
-                  </div>
-
-                  <div class="ach-card" id="ach-customProfile" style="--ach-color:#a335ff; --ach-glow:rgba(163,53,255,0.24); --ach-border:rgba(163,53,255,0.38);">
-                    <div class="ach-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
-                    <div class="ach-name">COLLEZIONISTA</div>
-                    <div class="ach-tier">3+ sblocchi shop</div>
-                    <div class="ach-xp">+1.000 XP</div>
-                  </div>
-
-                  <div class="ach-card" id="ach-winStreak" style="--ach-color:#ff3b5c; --ach-glow:rgba(255,59,92,0.22); --ach-border:rgba(255,59,92,0.34);">
-                    <div class="ach-icon"><svg viewBox="0 0 24 24"><path d="M12 2c2.5 3.5 6 6.2 6 10.5a6 6 0 1 1-12 0c0-2.4 1.3-4.6 3-6.5.2 2 1.5 3 3 3-1-2.5-.5-4.8 0-7z"/></svg></div>
-                    <div class="ach-name">LEGGENDA 15</div>
-                    <div class="ach-tier">15+ vittorie totali</div>
-                    <div class="ach-xp">+1.500 XP</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </section>
-
-      <!-- VIEW 2: GIOCHI ARCADE (SENZA LAB) -->
-      <section class="view-section" id="view-games">
-        <div class="panel-card">
-          <div class="panel-header" style="margin-bottom:14px;">
-            <span class="panel-title" style="font-size:1.05rem;" data-i18n="all_games_title">TUTTI I GIOCHI</span>
-            <span style="font-size:0.82rem; color:#f5b82e; font-weight:700;" id="gamesTourneyHint"></span>
-          </div>
-
-          <div class="filter-pills-row" id="categoryFilterRow">
-            <button class="filter-pill-btn active" data-cat="all" onclick="setGameCategory('all', this)" data-i18n="cat_all">Tutti</button>
-            <button class="filter-pill-btn" data-cat="carte" onclick="setGameCategory('carte', this)" data-i18n="cat_cards">Carte</button>
-            <button class="filter-pill-btn" data-cat="puzzle" onclick="setGameCategory('puzzle', this)" data-i18n="cat_puzzle">Puzzle</button>
-            <button class="filter-pill-btn" data-cat="investigazione" onclick="setGameCategory('investigazione', this)" data-i18n="cat_investigation">Investigazione</button>
-            <button class="filter-pill-btn" data-cat="riflessi" onclick="setGameCategory('riflessi', this)" data-i18n="cat_reflex">Riflessi</button>
-            <button class="filter-pill-btn" data-cat="multiplayer" onclick="setGameCategory('multiplayer', this)">Multiplayer</button>
-            <button class="filter-pill-btn" data-cat="fuori classifica" onclick="setGameCategory('fuori classifica', this)">Fuori Classifica</button>
-          </div>
-        </div>
-
-        <div class="catalog-grid" id="gamesCatalogGrid"></div>
-      </section>
-
-      <!-- VIEW 3: CLASSIFICA CON FIREBASE REALTIME DATABASE -->
-      <section class="view-section" id="view-leaderboard">
-        <div class="panel-card">
-          <div class="panel-header">
-            <div>
-              <span class="panel-title" style="font-size:0.98rem; color:#ec4899;" data-i18n="nav_leaderboard">CLASSIFICA</span>
-              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">Classifica sincronizzata su Firebase Realtime Database (Generale e Per Gioco).</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto; justify-content:flex-end;">
-              <span class="rank-pill" id="lbActiveUserPill">Giocatore: Guest</span>
-              <button type="button" class="btn-ghost" style="margin-left:auto;" onclick="refreshLeaderboardData(true)" data-i18n="refresh_btn">Aggiorna</button>
-            </div>
-          </div>
-
-          <div class="champion-spotlight-box">
-            <div class="champion-label-top">👑 CAMPIONE ASSOLUTO</div>
-            <div class="champion-name-bold" id="fullLbChampion">-</div>
-            <div class="champion-xp-sub" id="fullLbChampionXp">0 XP Totali</div>
-          </div>
-
-          <!-- DUE BOTTONI AFFIANCATI IN ORIZZONTALE -->
-          <div class="lb-horizontal-switch-row">
-            <button type="button" class="lb-horizontal-btn active" id="btnLbModeGeneral" onclick="switchLeaderboardTab('general')">
-              <span>🌐 CLASSIFICA GENERALE</span>
-            </button>
-            <button type="button" class="lb-horizontal-btn" id="btnLbModePerGame" onclick="switchLeaderboardTab('per_game')">
-              <span>🕹️ CLASSIFICA PER GIOCO</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- TAB 1: CLASSIFICA GENERALE -->
-        <div class="panel-card" id="lbGeneralSection">
-          <div class="panel-header" style="margin-bottom:12px;">
-            <span class="panel-title" style="color:var(--cyan);">🌐 CLASSIFICA GENERALE (XP TOTALI)</span>
-            <span class="rank-pill" id="lbGeneralSourceBadge">Firebase Live</span>
-          </div>
-          <div id="globalLeaderboardList" style="display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
-
-        <!-- TAB 2: CLASSIFICA PER GIOCO -->
-        <div class="panel-card" id="lbPerGameSection" style="display:none;">
-          <div class="panel-header" style="margin-bottom:12px;">
-            <span class="panel-title" style="color:#f5b82e;">🕹️ CLASSIFICA PER GIOCO</span>
-            <span class="rank-pill" id="lbSelectedGameBadge">Tutti i giochi</span>
-          </div>
-
-          <div class="lb-game-selector-bar">
-            <div style="display:flex; gap:8px; flex-wrap:wrap; flex:1; min-width:240px;">
-              <select id="lbGameSelectDropdown" class="ui-select" style="flex:1; min-width:200px;" onchange="renderGameSpecificLeaderboard()">
-                <option value="__ALL__">Mostra tutti i giochi</option>
-              </select>
-              <input type="text" id="lbGameSearchInput" class="ui-input" style="flex:1; min-width:180px;" placeholder="Filtra per nome gioco..." oninput="renderGameSpecificLeaderboard()" />
-            </div>
-            <button type="button" class="btn-ghost" onclick="resetGameLeaderboardFilter()">Mostra Tutti</button>
-          </div>
-
-          <div id="gameSpecificLeaderboardList" class="lb-per-game-grid"></div>
-        </div>
-      </section>
-
-      <!-- VIEW 4: CYBER SHOP -->
-      <section class="view-section" id="view-shop">
-        <div class="cyber-shop-shell">
-          <div class="cyber-shop-header">
-            <div>
-              <h2 class="cyber-shop-title">CYBER SHOP · SBLOCCA CON I LIVELLI</h2>
-              <div class="cyber-shop-xp">
+</div>
+<div class="mission-ring" id="missionRing" style="--pct: 0;">
+<span id="missionPct">0%</span>
+</div>
+<div class="mission-ratio-label" id="missionObjRatio">0 / 500 Punti</div>
+<div class="mission-meta-list">
+<div class="mission-meta-item">
+<span class="mission-meta-label">
+<svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span data-i18n="time_left">Timer</span>
+</span>
+<strong class="is-timer" id="tourneyTimer">00:00:00:00</strong>
+</div>
+<div class="mission-meta-item">
+<span class="mission-meta-label">
+<svg viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+<span data-i18n="best_score">Record</span>
+</span>
+<strong id="missionBestScore">0 pts</strong>
+</div>
+</div>
+</div>
+</article>
+<!-- TIER 2: GRIGLIA 50/50 -->
+<section class="bottom-grid">
+<!-- COLONNA SINISTRA: MISSIONI GIORNALIERE + INVITA AMICO -->
+<div class="col-stack"><div class="panel is-grow">
+<div class="section-head">
+<h2 class="section-title" data-i18n="daily_missions">MISSIONI GIORNALIERE</h2>
+<span class="legend-pill" id="dailyResetTag">Reset 24H</span>
+</div>
+<p class="section-explain">Completa gli obiettivi del giorno per riscattare un bonus moderato (~1,6% degli XP con tetto bilanciato).</p>
+<div class="activities-grid">
+<article class="activity-card" style="--act-color:#21d9f5; --act-glow:rgba(33,217,245,0.22); --act-border:rgba(33,217,245,0.34);">
+<div class="activity-icon-wrap">
+<svg viewbox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>
+</div>
+<div class="activity-title">MARATONETA</div>
+<div class="activity-desc">Avvia 4 partite oggi</div>
+<div class="activity-ratio" id="m-prog-marathon">0 / 4</div>
+<div class="activity-track"><div class="activity-fill" id="m-bar-marathon" style="width: 0%;"></div></div>
+<button class="mission-claim-btn" id="m-btn-marathon" onclick="claimDashboardMission('marathon')" type="button">IN CORSO</button>
+</article>
+<article class="activity-card" style="--act-color:#ff8a2a; --act-glow:rgba(255,138,42,0.22); --act-border:rgba(255,138,42,0.34);">
+<div class="activity-icon-wrap">
+<svg viewbox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path></svg>
+</div>
+<div class="activity-title">DOMINATORE</div>
+<div class="activity-desc">Vinci 5 partite oggi</div>
+<div class="activity-ratio" id="m-prog-dominator">0 / 5</div>
+<div class="activity-track"><div class="activity-fill" id="m-bar-dominator" style="width: 0%;"></div></div>
+<button class="mission-claim-btn" id="m-btn-dominator" onclick="claimDashboardMission('dominator')" type="button">IN CORSO</button>
+</article>
+<article class="activity-card" style="--act-color:#20e69a; --act-glow:rgba(32,230,154,0.22); --act-border:rgba(32,230,154,0.34);">
+<div class="activity-icon-wrap">
+<svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"></polygon></svg>
+</div>
+<div class="activity-title">ESPLORATORE PRO</div>
+<div class="activity-desc">Prova 4 titoli diversi</div>
+<div class="activity-ratio" id="m-prog-explorer">0 / 4</div>
+<div class="activity-track"><div class="activity-fill" id="m-bar-explorer" style="width: 0%;"></div></div>
+<button class="mission-claim-btn" id="m-btn-explorer" onclick="claimDashboardMission('explorer')" type="button">IN CORSO</button>
+</article>
+<article class="activity-card" style="--act-color:#a335ff; --act-glow:rgba(163,53,255,0.24); --act-border:rgba(163,53,255,0.38);">
+<div class="activity-icon-wrap">
+<svg viewbox="0 0 24 24"><path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z"></path></svg>
+</div>
+<div class="activity-title">CRITICO ESPERTO</div>
+<div class="activity-desc">Vota 3 giochi diversi</div>
+<div class="activity-ratio" id="m-prog-critic">0 / 3</div>
+<div class="activity-track"><div class="activity-fill" id="m-bar-critic" style="width: 0%;"></div></div>
+<button class="mission-claim-btn" id="m-btn-critic" onclick="claimDashboardMission('critic')" type="button">IN CORSO</button>
+</article>
+</div>
+</div></div>
+<!-- COLONNA DESTRA: PROFILO GIOCATORE + ACHIEVEMENTS DIFFICILI -->
+<div class="col-stack"><div class="panel">
+<div class="section-head">
+<h2 class="section-title" data-i18n="player_profile">PROFILO GIOCATORE</h2>
+<button class="view-all-btn" onclick="switchView('profile')" type="button">ACCOUNT / LOGIN</button>
+</div>
+<div class="profile-main" onclick="switchView('profile')" style="cursor:pointer;">
+<div class="profile-avatar-ring" id="dashAvatarWrap"></div>
+<div class="profile-details">
+<div class="profile-name-row">
+<span class="profile-name" id="cardUsername">Guest</span>
+<span class="verify-badge" title="Verified Player">✓</span>
+</div>
+<div class="profile-rank" id="cardRank">[0x00] Ghost in Shell</div>
+<div class="profile-stats-grid">
+<div class="stat-box"><strong id="stXp">0</strong><span>XP Totali</span></div>
+<div class="stat-box"><strong id="stGames">0</strong><span>Partite</span></div>
+<div class="stat-box"><strong id="stWins">0</strong><span>Vittorie</span></div>
+<div class="stat-box"><strong id="stWinrate">0%</strong><span>Winrate</span></div>
+</div>
+</div>
+</div>
+<div class="top-played-bar">
+<div class="top-played-thumb">
+<img alt="Top Played" data-basename="non-fidarti" id="topPlayedImg" onerror="smartImgFallback(this)" src="Image/non-fidarti.png"/>
+</div>
+<div class="top-played-meta">
+<small>GIOCO PREFERITO</small>
+<strong id="cardTopGame">Non Fidarti</strong>
+</div>
+<span class="top-played-time" id="cardTopPlays">0 partite</span>
+<button class="play-circle-btn" id="topPlayedBtn" onclick="launchFavGame()" title="Avvio rapido" type="button">▶</button>
+</div>
+</div>
+<div class="panel">
+<div class="section-head">
+<h2 class="section-title" data-i18n="invite_title">PROGRAMMA INVITA UN AMICO</h2>
+<span class="tourney-xp-chip">+6.000 XP</span>
+</div>
+<div class="invite-box-panel">
+<div class="invite-icon-box">
+<svg viewbox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" x2="20" y1="8" y2="14"></line><line x1="23" x2="17" y1="11" y2="11"></line></svg>
+</div>
+<div class="invite-info">
+<div class="invite-title">CONDIVIDI IL TUO CODICE ARENA</div>
+<div class="invite-sub">Il tuo amico riceve +1.500 XP alla registrazione e quando raggiunge 10.000 XP tu ottieni +6.000 XP.</div>
+<div class="invite-code-row">
+<span class="invite-code-pill" id="inviteCodeDisplay">MS-GUEST0</span>
+<span class="invite-count-tag" id="inviteCountLabel">0 amici qualificati</span>
+</div>
+</div>
+<button class="invite-action-btn" onclick="copyReferralCode()" type="button">COPIA</button>
+</div>
+</div><div class="panel is-grow">
+<div class="section-head">
+<h2 class="section-title">ACHIEVEMENTS DIFFICILI</h2>
+<button class="view-all-btn" onclick="switchView('profile')" type="button">TUTTI I BADGE</button>
+</div>
+<p class="section-explain">Prove impegnative: sblocchi rari, vittorie importanti e maestria nell'Arcade.</p>
+<div class="achievements-grid" id="homeAchRow">
+<div class="ach-card" id="ach-firstPlay" style="--ach-color:#21d9f5; --ach-glow:rgba(33,217,245,0.22); --ach-border:rgba(33,217,245,0.34);">
+<div class="ach-icon"><svg viewbox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"></polygon></svg></div>
+<div class="ach-name">MARATONA 25</div>
+<div class="ach-tier">25+ partite giocate</div>
+<div class="ach-xp">+600 XP</div>
+</div>
+<div class="ach-card" id="ach-firstVote" style="--ach-color:#f5b82e; --ach-glow:rgba(245,184,46,0.22); --ach-border:rgba(245,184,46,0.34);">
+<div class="ach-icon"><svg viewbox="0 0 24 24"><path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z"></path></svg></div>
+<div class="ach-name">CRITICO 10</div>
+<div class="ach-tier">Vota 10 giochi</div>
+<div class="ach-xp">+500 XP</div>
+</div>
+<div class="ach-card" id="ach-tourneyAce" style="--ach-color:#20e69a; --ach-glow:rgba(32,230,154,0.22); --ach-border:rgba(32,230,154,0.34);">
+<div class="ach-icon"><svg viewbox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+<div class="ach-name">ARENA MASTER</div>
+<div class="ach-tier">10+ partite torneo</div>
+<div class="ach-xp">+800 XP</div>
+</div>
+<div class="ach-card" id="ach-customProfile" style="--ach-color:#a335ff; --ach-glow:rgba(163,53,255,0.24); --ach-border:rgba(163,53,255,0.38);">
+<div class="ach-icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"></path></svg></div>
+<div class="ach-name">COLLEZIONISTA</div>
+<div class="ach-tier">3+ sblocchi shop</div>
+<div class="ach-xp">+1.000 XP</div>
+</div>
+<div class="ach-card" id="ach-winStreak" style="--ach-color:#ff3b5c; --ach-glow:rgba(255,59,92,0.22); --ach-border:rgba(255,59,92,0.34);">
+<div class="ach-icon"><svg viewbox="0 0 24 24"><path d="M12 2c2.5 3.5 6 6.2 6 10.5a6 6 0 1 1-12 0c0-2.4 1.3-4.6 3-6.5.2 2 1.5 3 3 3-1-2.5-.5-4.8 0-7z"></path></svg></div>
+<div class="ach-name">LEGGENDA 15</div>
+<div class="ach-tier">15+ vittorie totali</div>
+<div class="ach-xp">+1.500 XP</div>
+</div>
+</div>
+</div></div></div>
+</section>
+</section>
+<!-- VIEW 2: GIOCHI ARCADE (SENZA LAB) -->
+<section class="view-section" id="view-games">
+<div class="panel-card">
+<div class="panel-header" style="margin-bottom:14px;">
+<span class="panel-title" data-i18n="all_games_title" style="font-size:1.05rem;">TUTTI I GIOCHI</span>
+<span id="gamesTourneyHint" style="font-size:0.82rem; color:#f5b82e; font-weight:700;"></span>
+</div>
+<div class="filter-pills-row" id="categoryFilterRow">
+<button class="filter-pill-btn active" data-cat="all" data-i18n="cat_all" onclick="setGameCategory('all', this)">Tutti</button>
+<button class="filter-pill-btn" data-cat="carte" data-i18n="cat_cards" onclick="setGameCategory('carte', this)">Carte</button>
+<button class="filter-pill-btn" data-cat="puzzle" data-i18n="cat_puzzle" onclick="setGameCategory('puzzle', this)">Puzzle</button>
+<button class="filter-pill-btn" data-cat="investigazione" data-i18n="cat_investigation" onclick="setGameCategory('investigazione', this)">Investigazione</button>
+<button class="filter-pill-btn" data-cat="riflessi" data-i18n="cat_reflex" onclick="setGameCategory('riflessi', this)">Riflessi</button>
+<button class="filter-pill-btn" data-cat="multiplayer" onclick="setGameCategory('multiplayer', this)">Multiplayer</button>
+<button class="filter-pill-btn" data-cat="fuori classifica" onclick="setGameCategory('fuori classifica', this)">Fuori Classifica</button>
+</div>
+</div>
+<div class="catalog-grid" id="gamesCatalogGrid"></div>
+</section>
+<!-- VIEW 3: CLASSIFICA CON FIREBASE REALTIME DATABASE -->
+<section class="view-section" id="view-leaderboard">
+<div class="panel-card">
+<div class="panel-header">
+<div>
+<span class="panel-title" data-i18n="nav_leaderboard" style="font-size:0.98rem; color:#ec4899;">CLASSIFICA</span>
+<div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">Classifica sincronizzata su Firebase Realtime Database (Generale e Per Gioco).</div>
+</div>
+<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto; justify-content:flex-end;">
+<span class="rank-pill" id="lbActiveUserPill">Giocatore: Guest</span>
+<button class="btn-ghost" data-i18n="refresh_btn" onclick="refreshLeaderboardData(true)" style="margin-left:auto;" type="button">Aggiorna</button>
+</div>
+</div>
+<div class="champion-spotlight-box">
+<div class="champion-label-top">👑 CAMPIONE ASSOLUTO</div>
+<div class="champion-name-bold" id="fullLbChampion">-</div>
+<div class="champion-xp-sub" id="fullLbChampionXp">0 XP Totali</div>
+</div>
+<!-- DUE BOTTONI AFFIANCATI IN ORIZZONTALE -->
+<div class="lb-horizontal-switch-row">
+<button class="lb-horizontal-btn active" id="btnLbModeGeneral" onclick="switchLeaderboardTab('general')" type="button">
+<span>🌐 CLASSIFICA GENERALE</span>
+</button>
+<button class="lb-horizontal-btn" id="btnLbModePerGame" onclick="switchLeaderboardTab('per_game')" type="button">
+<span>🕹️ CLASSIFICA PER GIOCO</span>
+</button>
+</div>
+</div>
+<!-- TAB 1: CLASSIFICA GENERALE -->
+<div class="panel-card" id="lbGeneralSection">
+<div class="panel-header" style="margin-bottom:12px;">
+<span class="panel-title" style="color:var(--cyan);">🌐 CLASSIFICA GENERALE (XP TOTALI)</span>
+<span class="rank-pill" id="lbGeneralSourceBadge">Firebase Live</span>
+</div>
+<div id="globalLeaderboardList" style="display:flex; flex-direction:column; gap:8px;"></div>
+</div>
+<!-- TAB 2: CLASSIFICA PER GIOCO -->
+<div class="panel-card" id="lbPerGameSection" style="display:none;">
+<div class="panel-header" style="margin-bottom:12px;">
+<span class="panel-title" style="color:#f5b82e;">🕹️ CLASSIFICA PER GIOCO</span>
+<span class="rank-pill" id="lbSelectedGameBadge">Tutti i giochi</span>
+</div>
+<div class="lb-game-selector-bar">
+<div style="display:flex; gap:8px; flex-wrap:wrap; flex:1; min-width:240px;">
+<select class="ui-select" id="lbGameSelectDropdown" onchange="renderGameSpecificLeaderboard()" style="flex:1; min-width:200px;">
+<option value="__ALL__">Mostra tutti i giochi</option>
+</select>
+<input class="ui-input" id="lbGameSearchInput" oninput="renderGameSpecificLeaderboard()" placeholder="Filtra per nome gioco..." style="flex:1; min-width:180px;" type="text"/>
+</div>
+<button class="btn-ghost" onclick="resetGameLeaderboardFilter()" type="button">Mostra Tutti</button>
+</div>
+<div class="lb-per-game-grid" id="gameSpecificLeaderboardList"></div>
+</div>
+</section>
+<!-- VIEW 4: CYBER SHOP -->
+<section class="view-section" id="view-shop">
+<div class="cyber-shop-shell">
+<div class="cyber-shop-header">
+<div>
+<h2 class="cyber-shop-title">CYBER SHOP · SBLOCCA CON I LIVELLI</h2>
+<div class="cyber-shop-xp">
                 XP Disponibili: <strong id="shopAvailableXp">0 XP</strong> · Livello Attuale: <strong id="shopCurrentLevelBadge">Lv. 1</strong>
-              </div>
-            </div>
-            <div class="cyber-promo-box">
-              <input type="text" id="promoInput" class="ui-input" style="width:205px;" placeholder="Codice Promo" />
-              <button type="button" class="btn-card-play" onclick="redeemPromoCode()" data-i18n="redeem_btn">RISCATTA</button>
-            </div>
-          </div>
-
-          <div class="cyber-shop-grid" id="cyberShopGridContainer"></div>
-        </div>
-      </section>
-
-      <!-- VIEW 5: PROFILO -->
-      <section class="view-section" id="view-profile">
-        <div class="profile-centered-shell">
-          <div id="profileGuestScreen" style="display:flex; flex-direction:column; gap:18px;">
-            <div class="panel-card" style="border-color: var(--border-accent);">
-              <span class="rank-pill">ACCESSO ACCOUNT</span>
-              <h2 style="font-size:1.35rem; font-weight:900; margin-top:8px;">Accedi o Crea il tuo Account</h2>
-              <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Effettua l'accesso per sincronizzare profilo, grafici statistici e classifica su Firebase Realtime Database.</p>
-            </div>
-
-            <div class="panel-card">
-              <div class="profile-guest-box">
-                <div class="profile-guest-card">
-                  <div class="panel-header">
-                    <span class="panel-title" id="guestAuthHeading" style="color:var(--cyan);">🔐 ACCEDI AL TUO ACCOUNT</span>
-                    <button type="button" class="btn-ghost" id="guestSwitchModeBtn" onclick="toggleGuestProfileMode()">Crea Account</button>
-                  </div>
-
-                  <input type="text" id="guestRegUsername" class="ui-input" placeholder="Nome Giocatore (GamerTag)" style="display:none;" />
-                  <input type="email" id="guestRegEmail" class="ui-input" placeholder="Indirizzo Email" />
-                  <input type="password" id="guestRegPassword" class="ui-input" placeholder="Password" />
-                  <button type="button" class="panel-link" style="align-self:flex-start;" id="guestForgotPasswordBtn" onclick="sendPasswordReset('guestRegEmail','guestAuthError')">Password dimenticata?</button>
-                  <input type="text" id="guestReferralCodeInput" class="ui-input" placeholder="Codice Invito Amico (Opzionale)" style="display:none;" />
-
-                  <label id="guestPrivacyLabel" style="display:none; align-items:flex-start; gap:8px; font-size:0.76rem; color:var(--text-primary); background:rgba(168,85,247,0.12); padding:10px 12px; border-radius:9px; border:1px solid rgba(168,85,247,0.35); cursor:pointer;">
-                    <input type="checkbox" id="guestPrivacyCheckbox" style="margin-top:2px; accent-color:var(--accent-primary);" />
-                    <span>Dichiaro di aver letto e accettato l'<a href="#" onclick="event.preventDefault(); switchView('privacy');" style="color:var(--cyan); text-decoration:underline;">Informativa sulla Privacy (GDPR)</a>.</span>
-                  </label>
-
-                  <div id="guestAuthError" style="font-size:0.76rem; color:var(--red-neon); font-weight:700; min-height:16px;"></div>
-
-                  <button type="button" class="btn-launch-primary" style="width:100%;" id="guestPrimarySubmitBtn" onclick="handleGuestProfileSubmit()">Accedi</button>
-                </div>
-
-                <div class="profile-guest-card">
-                  <span class="panel-title" style="color:#f5b82e;">✨ VANTAGGI ACCOUNT &amp; REFERRAL</span>
-                  <div class="ms-item-row">
-                    <div>
-                      <h4 style="font-size:0.86rem;">🤝 Bonus Invita un Amico (+6.000 XP)</h4>
-                      <p style="font-size:0.76rem; color:var(--text-secondary);">Se ti registri con un codice invito ricevi +1.500 XP, e quando arrivi a 10.000 XP il tuo amico ottiene +6.000 XP.</p>
-                    </div>
-                  </div>
-                  <div class="ms-item-row">
-                    <div>
-                      <h4 style="font-size:0.86rem;">📊 Grafici &amp; Statistiche Avanzate</h4>
-                      <p style="font-size:0.76rem; color:var(--text-secondary);">Analizza vittorie, progressione livelli e tempo di gioco.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="profileAuthenticatedScreen" style="display:none; flex-direction:column; gap:20px;">
-            <div class="profile-top-identity-card">
-              <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarFileUpload(event)" />
-
-              <div class="profile-identity-main">
-                <div class="profile-identity-left">
-                  <div class="avatar-status-anchor">
-                    <div class="profile-big-avatar-wrap" id="fullProfileAvatarFrame" onclick="document.getElementById('avatarFileInput').click()" title="Clicca per cambiare immagine">
-                      <div class="profile-big-avatar-inner" id="fullProfileAvatarBox">⚡</div>
-                    </div>
-                    <span class="system-status-dot large is-disconnected" id="profileStatusDot" title="Disconnesso account"></span>
-                  </div>
-
-                  <div>
-                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                      <h2 style="font-size:1.5rem; font-weight:900; color:#ffffff;" id="fullProfileNameDisplay">Player</h2>
-                      <span class="rank-pill" id="fullProfileRank">[0x00] Ghost in Shell</span>
-                    </div>
-                    <div style="font-size:0.82rem; font-weight:700; color:var(--red-neon); margin-top:4px;" id="profileSessionStatusText">🔴 Disconnesso account</div>
-                    <div style="margin-top:10px; max-width:340px;">
-                      <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary); margin-bottom:5px;">
-                        <span>Livello <strong id="fullProfileLevel" style="color:#ffffff;">1</strong></span>
-                        <span id="fullProfileXpProgress">0 / 350 XP</span>
-                      </div>
-                      <div class="xp-mini-track" style="height:7px;">
-                        <div class="xp-mini-fill" id="fullProfileXpBar"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                  <button type="button" class="btn-ghost" onclick="document.getElementById('avatarFileInput').click()">📷 Carica Foto</button>
-                  <button type="button" class="btn-ghost" onclick="setDefaultImageAvatar('Image/Profilo1.jpg')">🖼️ Default</button>
-                  <button type="button" class="btn-ghost" onclick="setDefaultEmojiAvatar('⚡')">⚡</button>
-                  <button type="button" class="btn-ghost" onclick="setDefaultEmojiAvatar('👾')">👾</button>
-                  <button type="button" class="btn-ghost" onclick="setDefaultEmojiAvatar('🔥')">🔥</button>
-                  <button type="button" class="btn-ghost" onclick="setDefaultEmojiAvatar('👑')">👑</button>
-                </div>
-              </div>
-
-              <div class="profile-identity-controls">
-                <div style="display:flex; gap:8px; flex:1; min-width:240px; max-width:440px;">
-                  <input type="text" id="profileUsernameInput" class="ui-input" style="flex:1;" placeholder="Nuovo Nome Giocatore" />
-                  <button class="btn-launch-primary" style="padding:9px 16px; font-size:0.78rem;" onclick="saveProfileUsername()">Salva Nome</button>
-                </div>
-                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <span class="invite-code-pill" id="profileReferralCode">MS-GUEST</span>
-                  <button type="button" class="btn-ghost" onclick="copyReferralCode()">Copia Invito</button>
-                  <button type="button" class="btn-danger-soft" onclick="handleLogout()">Disconnetti</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="charts-stack">
-              <div class="chart-card-modern">
-                <div class="chart-card-head">
-                  <span class="chart-card-title">Vittorie / Altre Partite</span>
-                  <span class="chart-card-badge" id="chartWinrateBadge">Winrate 0%</span>
-                </div>
-                <div class="chart-canvas-wrap">
-                  <canvas id="chartWinsDonut"></canvas>
-                </div>
-              </div>
-
-              <div class="chart-card-modern">
-                <div class="chart-card-head">
-                  <span class="chart-card-title">Progressione Livelli</span>
-                  <span class="chart-card-badge" id="chartLevelBadge">Livello 1</span>
-                </div>
-                <div class="chart-canvas-wrap">
-                  <canvas id="chartLevelLine"></canvas>
-                </div>
-              </div>
-
-              <div class="chart-card-modern">
-                <div class="chart-card-head">
-                  <span class="chart-card-title">Distribuzione Tempo nei Giochi (Minuti)</span>
-                  <span class="chart-card-badge">Attività Arcade</span>
-                </div>
-                <div class="chart-canvas-wrap">
-                  <canvas id="chartGameTimeBar"></canvas>
-                </div>
-              </div>
-            </div>
-
-            <div class="panel-card">
-              <div class="panel-header"><span class="panel-title">STATISTICHE CHIAVE</span></div>
-              <div class="kpi-strip">
-                <div class="kpi-card"><span>XP Totali</span><strong id="fullStatTotalXp">0</strong></div>
-                <div class="kpi-card"><span>Livello</span><strong id="fullProfileLevelStat">1</strong></div>
-                <div class="kpi-card"><span>Partite</span><strong id="fullStatGames">0</strong></div>
-                <div class="kpi-card"><span>Vittorie</span><strong id="fullStatWins">0</strong></div>
-                <div class="kpi-card"><span>Winrate</span><strong id="fullStatWinrate">0%</strong></div>
-                <div class="kpi-card"><span>Amici Invitati</span><strong id="profKpiReferrals">0</strong></div>
-              </div>
-            </div>
-
-            <div class="panel-card">
-              <div class="panel-header" style="margin-bottom:12px;">
-                <span class="panel-title">ACHIEVEMENTS E TRAGUARDI</span>
-                <span class="rank-pill" id="profileAchCounterPill">0 / 5 Sbloccati</span>
-              </div>
-              <div class="achievements-strip" id="fullProfileAchievementsGrid"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 6: PRIVACY (REGOLAMENTO COMPLETO IN 5 ARTICOLI) -->
-      <section class="view-section" id="view-privacy">
-        <div class="panel-card" style="border-color: var(--border-accent); max-width:920px; margin:0 auto; width:100%;">
-          <div class="panel-header">
-            <div>
-              <span class="panel-title" style="font-size:0.98rem;">REGOLAMENTO E INFORMATIVA SULLA PRIVACY</span>
-              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">Disciplina sul trattamento dei dati personali e sull'utilizzo della piattaforma MasterSabba Arcade (Regolamento UE 2016/679 - GDPR e D.Lgs. 196/2003).</div>
-            </div>
-            <span class="rank-pill">REGOLAMENTO ATTIVO · GDPR</span>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
-            <div class="privacy-article-card">
-              <h4>Art. 1 – Titolare del Trattamento e Finalità del Servizio</h4>
-              <p>Il Titolare del trattamento per la piattaforma <strong>MasterSabba Arcade</strong> gestisce l'erogazione dei giochi, il calcolo dei punti esperienza (XP), i livelli, i tornei settimanali e le classifiche generali e per gioco. Il trattamento avviene in conformità ai principi di liceità, correttezza, trasparenza e minimizzazione dei dati previsti dall'Art. 5 del GDPR.</p>
-            </div>
-
-            <div class="privacy-article-card">
-              <h4>Art. 2 – Categorie di Dati Trattati e Modalità di Conservazione</h4>
-              <ul class="privacy-list">
-                <li><strong>Dati di Profilo e Account:</strong> nome giocatore (GamerTag), immagine o avatar scelto, codice invito personale ed eventuali credenziali di accesso.</li>
-                <li><strong>Dati di Gioco e Progressione:</strong> XP accumulati, livello raggiunto, numero di partite, vittorie, record per singolo gioco, valutazioni espresse sui titoli e oggetti acquistati nello Shop.</li>
-                <li><strong>Conservazione Locale e Sincronizzazione:</strong> i progressi vengono salvati localmente nel browser tramite <code>localStorage</code> per garantire continuità immediata e sincronizzati con il database di classifica per aggiornare le graduatorie.</li>
-              </ul>
-            </div>
-
-            <div class="privacy-article-card">
-              <h4>Art. 3 – Classifiche, Fair Play e Condotta dell'Utente</h4>
-              <p>L'iscrizione alle classifiche generali e per singolo gioco comporta la visibilità pubblica del GamerTag, del punteggio e del livello agli altri utenti della piattaforma. È vietato alterare punteggi, utilizzare automatismi illeciti o inserire nomi offensivi o lesivi dell'altrui reputazione; in caso di violazione l'account o il punteggio potranno essere limitati o azzerati.</p>
-            </div>
-
-            <div class="privacy-article-card">
-              <h4>Art. 4 – Sicurezza, Backup e Cancellazione dei Dati</h4>
-              <p>La piattaforma adotta misure tecniche adeguate a proteggere i dati da accessi non autorizzati. L'utente può esportare in qualsiasi momento una copia dei propri progressi in formato JSON dalla sezione <strong>Impostazioni</strong> oppure richiedere l'azzeramento dei dati locali o la rimozione dei dati di classifica tramite l'assistenza.</p>
-            </div>
-
-            <div class="privacy-article-card">
-              <h4>Art. 5 – Diritti dell'Interessato (Artt. 15–22 GDPR)</h4>
-              <p>In qualità di interessato, hai il diritto di ottenere la conferma dell'esistenza dei tuoi dati, accedervi, chiederne la rettifica o la cancellazione ("diritto all'oblio"), limitarne il trattamento o opporti allo stesso, nonché proporre reclamo all'Autorità Garante per la protezione dei dati personali qualora ritenga che il trattamento violi la normativa applicabile.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 7: IMPOSTAZIONI -->
-      <section class="view-section" id="view-settings">
-        <div class="panel-card" style="max-width:920px; margin:0 auto; width:100%; border-color: var(--border-accent);">
-          <div class="panel-header">
-            <div>
-              <span class="panel-title" style="font-size:1rem;" data-i18n="nav_settings">IMPOSTAZIONI</span>
-              <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">Ottimizzato per iPad, Telefono e PC · Temi, effetti grafici, audio e backup.</div>
-            </div>
-            <span class="rank-pill" id="settingsConnPill">🔴 Disconnesso account</span>
-          </div>
-
-          <div class="settings-clean-grid">
-            <div class="setting-tile">
-              <div class="setting-tile-info">
-                <h4>🌐 Lingua Interfaccia</h4>
-                <p>Scegli la lingua dei menu e delle descrizioni.</p>
-              </div>
-              <select id="languageSelect" class="ui-select" onchange="changeLanguage(this.value)">
-                <option value="it">Italiano</option>
-                <option value="en">English</option>
-              </select>
-            </div>
-
-            <div class="setting-tile">
-              <div class="setting-tile-info">
-                <h4>🎨 Tema Visivo (Sbloccabile)</h4>
-                <p>Seleziona i temi sbloccati nel Cyber Shop.</p>
-              </div>
-              <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
-                <select id="themeSelect" class="ui-select" onchange="changeThemeFromSettings(this.value)">
-                  <option value="default">Arcade Viola (Base)</option>
-                  <option value="matrix" id="optThemeMatrix">🔒 Matrix Emerald (Shop)</option>
-                  <option value="synthwave" id="optThemeSynthwave">🔒 Synthwave Sunset (Shop)</option>
-                  <option value="gold" id="optThemeGold">🔒 Solar Gold (Shop)</option>
-                </select>
-                <button type="button" class="panel-link" onclick="switchView('shop')">Sblocca temi nello Shop →</button>
-              </div>
-            </div>
-
-            <div class="setting-tile">
-              <div class="setting-tile-info">
-                <h4>✨ Effetti LED &amp; Bagliore Neon</h4>
-                <p>Attiva o disattiva i bagliori luminosi su card e pulsanti.</p>
-              </div>
-              <label class="switch-pill">
-                <input type="checkbox" id="ledGlowCheckbox" checked onchange="toggleLedGlow(this.checked)" />
-                <span class="switch-slider"></span>
-              </label>
-            </div>
-
-            <div class="setting-tile">
-              <div class="setting-tile-info">
-                <h4>🔊 Effetti Sonori Interfaccia</h4>
-                <p>Riproduci feedback sonoro al clic, riscatto XP e ruota.</p>
-              </div>
-              <label class="switch-pill">
-                <input type="checkbox" id="sfxEnabledCheckbox" checked onchange="toggleSfxEnabled(this.checked)" />
-                <span class="switch-slider"></span>
-              </label>
-            </div>
-
-            <div class="setting-tile">
-              <div class="setting-tile-info">
-                <h4>⚡ Riduci Animazioni</h4>
-                <p>Modalità performance per dispositivi meno potenti.</p>
-              </div>
-              <label class="switch-pill">
-                <input type="checkbox" id="reduceMotionCheckbox" onchange="toggleReduceMotion(this.checked)" />
-                <span class="switch-slider"></span>
-              </label>
-            </div>
-
-            <div class="setting-tile">
-              <div class="setting-tile-info">
-                <h4>🧩 Griglia Giochi Compatta</h4>
-                <p>Visualizza più card per riga nella sezione Giochi.</p>
-              </div>
-              <label class="switch-pill">
-                <input type="checkbox" id="compactCardsCheckbox" onchange="toggleCompactCards(this.checked)" />
-                <span class="switch-slider"></span>
-              </label>
-            </div>
-
-            <div class="setting-tile">
-              <div class="setting-tile-info">
-                <h4>🔔 Notifiche Avvio Gioco</h4>
-                <p>Mostra conferma XP quando avvii una partita.</p>
-              </div>
-              <label class="switch-pill">
-                <input type="checkbox" id="toastConfirmCheckbox" checked onchange="toggleToastConfirm(this.checked)" />
-                <span class="switch-slider"></span>
-              </label>
-            </div>
-
-            <div class="setting-tile">
-              <div class="setting-tile-info">
-                <h4>💾 Backup Progressi</h4>
-                <p>Scarica o ripristina un file JSON dei tuoi dati.</p>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn-ghost" onclick="exportBackupJson()">Esporta</button>
-                <label class="btn-ghost" style="cursor:pointer;">
+</div>
+</div>
+<div class="cyber-promo-box">
+<input class="ui-input" id="promoInput" placeholder="Codice Promo" style="width:205px;" type="text"/>
+<button class="btn-card-play" data-i18n="redeem_btn" onclick="redeemPromoCode()" type="button">RISCATTA</button>
+</div>
+</div>
+<div class="cyber-shop-grid" id="cyberShopGridContainer"></div>
+</div>
+</section>
+<!-- VIEW 5: PROFILO -->
+<section class="view-section" id="view-profile">
+<div class="profile-centered-shell">
+<div id="profileGuestScreen" style="display:flex; flex-direction:column; gap:18px;">
+<div class="panel-card" style="border-color: var(--border-accent);">
+<span class="rank-pill">ACCESSO ACCOUNT</span>
+<h2 style="font-size:1.35rem; font-weight:900; margin-top:8px;">Accedi o Crea il tuo Account</h2>
+<p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Effettua l'accesso per sincronizzare profilo, grafici statistici e classifica su Firebase Realtime Database.</p>
+</div>
+<div class="panel-card">
+<div class="profile-guest-box">
+<div class="profile-guest-card">
+<div class="panel-header">
+<span class="panel-title" id="guestAuthHeading" style="color:var(--cyan);">🔐 ACCEDI AL TUO ACCOUNT</span>
+<button class="btn-ghost" id="guestSwitchModeBtn" onclick="toggleGuestProfileMode()" type="button">Crea Account</button>
+</div>
+<input class="ui-input" id="guestRegUsername" placeholder="Nome Giocatore (GamerTag)" style="display:none;" type="text"/>
+<input class="ui-input" id="guestRegEmail" placeholder="Indirizzo Email" type="email"/>
+<input class="ui-input" id="guestRegPassword" placeholder="Password" type="password"/>
+<button class="panel-link" id="guestForgotPasswordBtn" onclick="sendPasswordReset('guestRegEmail','guestAuthError')" style="align-self:flex-start;" type="button">Password dimenticata?</button>
+<input class="ui-input" id="guestReferralCodeInput" placeholder="Codice Invito Amico (Opzionale)" style="display:none;" type="text"/>
+<label id="guestPrivacyLabel" style="display:none; align-items:flex-start; gap:8px; font-size:0.76rem; color:var(--text-primary); background:rgba(168,85,247,0.12); padding:10px 12px; border-radius:9px; border:1px solid rgba(168,85,247,0.35); cursor:pointer;">
+<input id="guestPrivacyCheckbox" style="margin-top:2px; accent-color:var(--accent-primary);" type="checkbox"/>
+<span>Dichiaro di aver letto e accettato l'<a href="#" onclick="event.preventDefault(); switchView('privacy');" style="color:var(--cyan); text-decoration:underline;">Informativa sulla Privacy (GDPR)</a>.</span>
+</label>
+<div id="guestAuthError" style="font-size:0.76rem; color:var(--red-neon); font-weight:700; min-height:16px;"></div>
+<button class="btn-launch-primary" id="guestPrimarySubmitBtn" onclick="handleGuestProfileSubmit()" style="width:100%;" type="button">Accedi</button>
+</div>
+<div class="profile-guest-card">
+<span class="panel-title" style="color:#f5b82e;">✨ VANTAGGI ACCOUNT &amp; REFERRAL</span>
+<div class="ms-item-row">
+<div>
+<h4 style="font-size:0.86rem;">🤝 Bonus Invita un Amico (+6.000 XP)</h4>
+<p style="font-size:0.76rem; color:var(--text-secondary);">Se ti registri con un codice invito ricevi +1.500 XP, e quando arrivi a 10.000 XP il tuo amico ottiene +6.000 XP.</p>
+</div>
+</div>
+<div class="ms-item-row">
+<div>
+<h4 style="font-size:0.86rem;">📊 Grafici &amp; Statistiche Avanzate</h4>
+<p style="font-size:0.76rem; color:var(--text-secondary);">Analizza vittorie, progressione livelli e tempo di gioco.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="profileAuthenticatedScreen" style="display:none; flex-direction:column; gap:20px;">
+<div class="profile-top-identity-card">
+<input accept="image/*" id="avatarFileInput" onchange="handleAvatarFileUpload(event)" style="display:none;" type="file"/>
+<div class="profile-identity-main">
+<div class="profile-identity-left">
+<div class="avatar-status-anchor">
+<div class="profile-big-avatar-wrap" id="fullProfileAvatarFrame" onclick="document.getElementById('avatarFileInput').click()" title="Clicca per cambiare immagine">
+<div class="profile-big-avatar-inner" id="fullProfileAvatarBox">⚡</div>
+</div>
+<span class="system-status-dot large is-disconnected" id="profileStatusDot" title="Disconnesso account"></span>
+</div>
+<div>
+<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+<h2 id="fullProfileNameDisplay" style="font-size:1.5rem; font-weight:900; color:#ffffff;">Player</h2>
+<span class="rank-pill" id="fullProfileRank">[0x00] Ghost in Shell</span>
+</div>
+<div id="profileSessionStatusText" style="font-size:0.82rem; font-weight:700; color:var(--red-neon); margin-top:4px;">🔴 Disconnesso account</div>
+<div style="margin-top:10px; max-width:340px;">
+<div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary); margin-bottom:5px;">
+<span>Livello <strong id="fullProfileLevel" style="color:#ffffff;">1</strong></span>
+<span id="fullProfileXpProgress">0 / 350 XP</span>
+</div>
+<div class="xp-mini-track" style="height:7px;">
+<div class="xp-mini-fill" id="fullProfileXpBar"></div>
+</div>
+</div>
+</div>
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+<button class="btn-ghost" onclick="document.getElementById('avatarFileInput').click()" type="button">📷 Carica Foto</button>
+<button class="btn-ghost" onclick="setDefaultImageAvatar('Image/Profilo1.jpg')" type="button">🖼️ Default</button>
+<button class="btn-ghost" onclick="setDefaultEmojiAvatar('⚡')" type="button">⚡</button>
+<button class="btn-ghost" onclick="setDefaultEmojiAvatar('👾')" type="button">👾</button>
+<button class="btn-ghost" onclick="setDefaultEmojiAvatar('🔥')" type="button">🔥</button>
+<button class="btn-ghost" onclick="setDefaultEmojiAvatar('👑')" type="button">👑</button>
+</div>
+</div>
+<div class="profile-identity-controls">
+<div style="display:flex; gap:8px; flex:1; min-width:240px; max-width:440px;">
+<input class="ui-input" id="profileUsernameInput" placeholder="Nuovo Nome Giocatore" style="flex:1;" type="text"/>
+<button class="btn-launch-primary" onclick="saveProfileUsername()" style="padding:9px 16px; font-size:0.78rem;">Salva Nome</button>
+</div>
+<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+<span class="invite-code-pill" id="profileReferralCode">MS-GUEST</span>
+<button class="btn-ghost" onclick="copyReferralCode()" type="button">Copia Invito</button>
+<button class="btn-danger-soft" onclick="handleLogout()" type="button">Disconnetti</button>
+</div>
+</div>
+</div>
+<div class="charts-stack">
+<div class="chart-card-modern">
+<div class="chart-card-head">
+<span class="chart-card-title">Vittorie / Altre Partite</span>
+<span class="chart-card-badge" id="chartWinrateBadge">Winrate 0%</span>
+</div>
+<div class="chart-canvas-wrap">
+<canvas id="chartWinsDonut"></canvas>
+</div>
+</div>
+<div class="chart-card-modern">
+<div class="chart-card-head">
+<span class="chart-card-title">Progressione Livelli</span>
+<span class="chart-card-badge" id="chartLevelBadge">Livello 1</span>
+</div>
+<div class="chart-canvas-wrap">
+<canvas id="chartLevelLine"></canvas>
+</div>
+</div>
+<div class="chart-card-modern">
+<div class="chart-card-head">
+<span class="chart-card-title">Distribuzione Tempo nei Giochi (Minuti)</span>
+<span class="chart-card-badge">Attività Arcade</span>
+</div>
+<div class="chart-canvas-wrap">
+<canvas id="chartGameTimeBar"></canvas>
+</div>
+</div>
+</div>
+<div class="panel-card">
+<div class="panel-header"><span class="panel-title">STATISTICHE CHIAVE</span></div>
+<div class="kpi-strip">
+<div class="kpi-card"><span>XP Totali</span><strong id="fullStatTotalXp">0</strong></div>
+<div class="kpi-card"><span>Livello</span><strong id="fullProfileLevelStat">1</strong></div>
+<div class="kpi-card"><span>Partite</span><strong id="fullStatGames">0</strong></div>
+<div class="kpi-card"><span>Vittorie</span><strong id="fullStatWins">0</strong></div>
+<div class="kpi-card"><span>Winrate</span><strong id="fullStatWinrate">0%</strong></div>
+<div class="kpi-card"><span>Amici Invitati</span><strong id="profKpiReferrals">0</strong></div>
+</div>
+</div>
+<div class="panel-card">
+<div class="panel-header" style="margin-bottom:12px;">
+<span class="panel-title">ACHIEVEMENTS E TRAGUARDI</span>
+<span class="rank-pill" id="profileAchCounterPill">0 / 5 Sbloccati</span>
+</div>
+<div class="achievements-strip" id="fullProfileAchievementsGrid"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- VIEW 6: PRIVACY (REGOLAMENTO COMPLETO IN 5 ARTICOLI) -->
+<section class="view-section" id="view-privacy">
+<div class="panel-card" style="border-color: var(--border-accent); max-width:920px; margin:0 auto; width:100%;">
+<div class="panel-header">
+<div>
+<span class="panel-title" style="font-size:0.98rem;">REGOLAMENTO E INFORMATIVA SULLA PRIVACY</span>
+<div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">Disciplina sul trattamento dei dati personali e sull'utilizzo della piattaforma MasterSabba Arcade (Regolamento UE 2016/679 - GDPR e D.Lgs. 196/2003).</div>
+</div>
+<span class="rank-pill">REGOLAMENTO ATTIVO · GDPR</span>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+<div class="privacy-article-card">
+<h4>Art. 1 – Titolare del Trattamento e Finalità del Servizio</h4>
+<p>Il Titolare del trattamento per la piattaforma <strong>MasterSabba Arcade</strong> gestisce l'erogazione dei giochi, il calcolo dei punti esperienza (XP), i livelli, i tornei settimanali e le classifiche generali e per gioco. Il trattamento avviene in conformità ai principi di liceità, correttezza, trasparenza e minimizzazione dei dati previsti dall'Art. 5 del GDPR.</p>
+</div>
+<div class="privacy-article-card">
+<h4>Art. 2 – Categorie di Dati Trattati e Modalità di Conservazione</h4>
+<ul class="privacy-list">
+<li><strong>Dati di Profilo e Account:</strong> nome giocatore (GamerTag), immagine o avatar scelto, codice invito personale ed eventuali credenziali di accesso.</li>
+<li><strong>Dati di Gioco e Progressione:</strong> XP accumulati, livello raggiunto, numero di partite, vittorie, record per singolo gioco, valutazioni espresse sui titoli e oggetti acquistati nello Shop.</li>
+<li><strong>Conservazione Locale e Sincronizzazione:</strong> i progressi vengono salvati localmente nel browser tramite <code>localStorage</code> per garantire continuità immediata e sincronizzati con il database di classifica per aggiornare le graduatorie.</li>
+</ul>
+</div>
+<div class="privacy-article-card">
+<h4>Art. 3 – Classifiche, Fair Play e Condotta dell'Utente</h4>
+<p>L'iscrizione alle classifiche generali e per singolo gioco comporta la visibilità pubblica del GamerTag, del punteggio e del livello agli altri utenti della piattaforma. È vietato alterare punteggi, utilizzare automatismi illeciti o inserire nomi offensivi o lesivi dell'altrui reputazione; in caso di violazione l'account o il punteggio potranno essere limitati o azzerati.</p>
+</div>
+<div class="privacy-article-card">
+<h4>Art. 4 – Sicurezza, Backup e Cancellazione dei Dati</h4>
+<p>La piattaforma adotta misure tecniche adeguate a proteggere i dati da accessi non autorizzati. L'utente può esportare in qualsiasi momento una copia dei propri progressi in formato JSON dalla sezione <strong>Impostazioni</strong> oppure richiedere l'azzeramento dei dati locali o la rimozione dei dati di classifica tramite l'assistenza.</p>
+</div>
+<div class="privacy-article-card">
+<h4>Art. 5 – Diritti dell'Interessato (Artt. 15–22 GDPR)</h4>
+<p>In qualità di interessato, hai il diritto di ottenere la conferma dell'esistenza dei tuoi dati, accedervi, chiederne la rettifica o la cancellazione ("diritto all'oblio"), limitarne il trattamento o opporti allo stesso, nonché proporre reclamo all'Autorità Garante per la protezione dei dati personali qualora ritenga che il trattamento violi la normativa applicabile.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- VIEW 7: IMPOSTAZIONI -->
+<section class="view-section" id="view-settings">
+<div class="panel-card" style="max-width:920px; margin:0 auto; width:100%; border-color: var(--border-accent);">
+<div class="panel-header">
+<div>
+<span class="panel-title" data-i18n="nav_settings" style="font-size:1rem;">IMPOSTAZIONI</span>
+<div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">Ottimizzato per iPad, Telefono e PC · Temi, effetti grafici, audio e backup.</div>
+</div>
+<span class="rank-pill" id="settingsConnPill">🔴 Disconnesso account</span>
+</div>
+<div class="settings-clean-grid">
+<div class="setting-tile">
+<div class="setting-tile-info">
+<h4>🌐 Lingua Interfaccia</h4>
+<p>Scegli la lingua dei menu e delle descrizioni.</p>
+</div>
+<select class="ui-select" id="languageSelect" onchange="changeLanguage(this.value)">
+<option value="it">Italiano</option>
+<option value="en">English</option>
+</select>
+</div>
+<div class="setting-tile">
+<div class="setting-tile-info">
+<h4>🎨 Tema Visivo (Sbloccabile)</h4>
+<p>Seleziona i temi sbloccati nel Cyber Shop.</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+<select class="ui-select" id="themeSelect" onchange="changeThemeFromSettings(this.value)">
+<option value="default">Arcade Viola (Base)</option>
+<option id="optThemeMatrix" value="matrix">🔒 Matrix Emerald (Shop)</option>
+<option id="optThemeSynthwave" value="synthwave">🔒 Synthwave Sunset (Shop)</option>
+<option id="optThemeGold" value="gold">🔒 Solar Gold (Shop)</option>
+</select>
+<button class="panel-link" onclick="switchView('shop')" type="button">Sblocca temi nello Shop →</button>
+</div>
+</div>
+<div class="setting-tile">
+<div class="setting-tile-info">
+<h4>✨ Effetti LED &amp; Bagliore Neon</h4>
+<p>Attiva o disattiva i bagliori luminosi su card e pulsanti.</p>
+</div>
+<label class="switch-pill">
+<input checked="" id="ledGlowCheckbox" onchange="toggleLedGlow(this.checked)" type="checkbox"/>
+<span class="switch-slider"></span>
+</label>
+</div>
+<div class="setting-tile">
+<div class="setting-tile-info">
+<h4>🔊 Effetti Sonori Interfaccia</h4>
+<p>Riproduci feedback sonoro al clic, riscatto XP e ruota.</p>
+</div>
+<label class="switch-pill">
+<input checked="" id="sfxEnabledCheckbox" onchange="toggleSfxEnabled(this.checked)" type="checkbox"/>
+<span class="switch-slider"></span>
+</label>
+</div>
+<div class="setting-tile">
+<div class="setting-tile-info">
+<h4>⚡ Riduci Animazioni</h4>
+<p>Modalità performance per dispositivi meno potenti.</p>
+</div>
+<label class="switch-pill">
+<input id="reduceMotionCheckbox" onchange="toggleReduceMotion(this.checked)" type="checkbox"/>
+<span class="switch-slider"></span>
+</label>
+</div>
+<div class="setting-tile">
+<div class="setting-tile-info">
+<h4>🧩 Griglia Giochi Compatta</h4>
+<p>Visualizza più card per riga nella sezione Giochi.</p>
+</div>
+<label class="switch-pill">
+<input id="compactCardsCheckbox" onchange="toggleCompactCards(this.checked)" type="checkbox"/>
+<span class="switch-slider"></span>
+</label>
+</div>
+<div class="setting-tile">
+<div class="setting-tile-info">
+<h4>🔔 Notifiche Avvio Gioco</h4>
+<p>Mostra conferma XP quando avvii una partita.</p>
+</div>
+<label class="switch-pill">
+<input checked="" id="toastConfirmCheckbox" onchange="toggleToastConfirm(this.checked)" type="checkbox"/>
+<span class="switch-slider"></span>
+</label>
+</div>
+<div class="setting-tile">
+<div class="setting-tile-info">
+<h4>💾 Backup Progressi</h4>
+<p>Scarica o ripristina un file JSON dei tuoi dati.</p>
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<button class="btn-ghost" onclick="exportBackupJson()" type="button">Esporta</button>
+<label class="btn-ghost" style="cursor:pointer;">
                   Importa
-                  <input type="file" accept=".json" style="display:none;" onchange="importBackupJson(event)" />
-                </label>
-              </div>
-            </div>
-
-            <div class="setting-tile" style="grid-column: 1 / -1;">
-              <div class="setting-tile-info">
-                <h4 style="color:#fca5a5;">⚠️ Reset Locale</h4>
-                <p>Azzera i dati salvati localmente nel browser e ricomincia da capo.</p>
-              </div>
-              <button type="button" class="btn-danger-soft" onclick="resetLocalProgress()">Azzera Tutto</button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <!-- CERCHIO DI CARICAMENTO 0 -> 100% (AVVIO PAGINA E AVVIO GIOCHI) -->
-  <div class="loading-circle-overlay" id="circleLoadingOverlay" aria-live="polite">
-    <div class="loading-circle-card">
-      <div class="loader-ring-box">
-        <svg viewBox="0 0 112 112">
-          <defs>
-            <linearGradient id="loaderCircleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#21d9f5" />
-              <stop offset="50%" stop-color="#a855f7" />
-              <stop offset="100%" stop-color="#ec4899" />
-            </linearGradient>
-          </defs>
-          <circle class="loader-ring-track" cx="56" cy="56" r="46" />
-          <circle class="loader-ring-progress" id="loaderCircleStroke" cx="56" cy="56" r="46" />
-        </svg>
-        <div class="loader-pct-readout" id="loaderCirclePct">0%</div>
-      </div>
-      <div style="font-size:0.95rem; font-weight:800; color:#ffffff;" id="loaderCircleTitle">Caricamento in corso...</div>
-      <div style="font-size:0.78rem; color:var(--text-secondary);" id="loaderCircleSub">Preparazione MasterSabba Arcade</div>
-    </div>
-  </div>
-
-  <!-- BOT FLOATING CHAT -->
-  <button type="button" class="chat-fab" onclick="toggleBotChat()" title="Apri MasterBot" aria-label="Apri chat MasterBot">
-    <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1-4a7.5 7.5 0 1 1 16-3.5z"/><path d="M8 11h8M8 14h5"/></svg>
-  </button>
-
-  <div class="bot-chat-window" id="botChatWindow" role="dialog" aria-label="Chat MasterBot">
-    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
-      <div>
-        <div style="font-size:0.95rem; font-weight:900; color:#ffffff;">🤖 MasterBot AI</div>
-        <div style="font-size:0.72rem; color:var(--text-secondary);">Assistenza Arcade, Livelli, Shop &amp; Segnalazioni</div>
-      </div>
-      <button type="button" class="btn-ghost" style="padding:5px 10px;" onclick="toggleBotChat(false)">✕</button>
-    </div>
-
-    <div class="chat-log" id="fullChatMessages">
-      <div class="chat-msg bot">Ciao! Sono MasterBot. Chiedimi come funzionano livelli e XP, sblocchi nello Shop, tornei, classifiche o inviti amici. Se non so rispondere ti indicherò il tasto <strong>Segnala</strong>!</div>
-    </div>
-
-    <div style="display:flex; gap:6px; flex-wrap:wrap;">
-      <button type="button" class="filter-pill-btn" style="padding:5px 10px; font-size:0.7rem;" onclick="sendFullQuickMsg('Come funzionano livelli e XP?')">⭐ Livelli &amp; XP</button>
-      <button type="button" class="filter-pill-btn" style="padding:5px 10px; font-size:0.7rem;" onclick="sendFullQuickMsg('Come sblocco oggetti nello shop?')">🛍️ Shop &amp; Livelli</button>
-      <button type="button" class="filter-pill-btn" id="botSegnalaBtn" style="padding:5px 10px; font-size:0.7rem; border-color:rgba(255,59,92,0.5); color:#fda4af;" onclick="toggleFullBugForm()">⚠️ Segnala</button>
-    </div>
-
-    <form id="fullBugReportForm" style="display:none; flex-direction:column; gap:8px;" onsubmit="sendFullBugReport(event)">
-      <select id="fullBugCategory" name="category" class="ui-select">
-        <option value="Game Bug">Bug Gioco</option>
-        <option value="XP / Leaderboard">XP / Classifica</option>
-        <option value="Account">Account / Accesso</option>
-        <option value="Support Request">Richiesta Assistenza</option>
-      </select>
-      <input type="email" id="fullBugEmail" name="email" class="ui-input" required placeholder="La tua email per risposta..." />
-      <textarea id="fullBugMessage" name="message" class="ui-input" rows="3" required placeholder="Descrivi la domanda o il problema..."></textarea>
-      <button type="submit" id="fullBugSubmitBtn" class="btn-card-play">Invia Segnalazione</button>
-    </form>
-
-    <div id="fullChatInputGroup" style="display:flex; gap:8px;">
-      <input type="text" id="fullChatInput" class="ui-input" style="flex:1;" placeholder="Scrivi a MasterBot..." onkeypress="if(event.key==='Enter') sendFullChatMessage()" />
-      <button type="button" class="btn-card-play" onclick="sendFullChatMessage()">Invia</button>
-    </div>
-  </div>
-
-  <!-- MODALE RAPIDA REGISTRAZIONE / LOGIN -->
-  <div class="modal-backdrop" id="authQuickModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="modalAuthTitle">CREA ACCOUNT O ACCEDI</h3>
-        <button type="button" class="modal-close-btn" onclick="closeModal('authQuickModal')">✕</button>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:11px;">
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="filter-pill-btn active" id="modalTabRegister" style="flex:1;" onclick="setQuickAuthMode(true)">Registrati</button>
-          <button type="button" class="filter-pill-btn" id="modalTabLogin" style="flex:1;" onclick="setQuickAuthMode(false)">Accedi</button>
-        </div>
-
-        <input type="text" id="modalRegUsername" class="ui-input" placeholder="Nome Giocatore (GamerTag)" />
-        <input type="email" id="modalRegEmail" class="ui-input" placeholder="Indirizzo Email" />
-        <input type="password" id="modalRegPassword" class="ui-input" placeholder="Password" />
-        <button type="button" class="panel-link" id="modalForgotPasswordBtn" style="align-self:flex-start; display:none;" onclick="sendPasswordReset('modalRegEmail','modalAuthError')">Password dimenticata?</button>
-        <input type="text" id="modalReferralCodeInput" class="ui-input" placeholder="Codice Invito Amico (Opzionale, +1.500 XP)" />
-
-        <label id="modalPrivacyLabel" style="display:flex; align-items:flex-start; gap:8px; font-size:0.76rem; color:var(--text-primary); background:rgba(168,85,247,0.12); padding:10px 12px; border-radius:9px; border:1px solid rgba(168,85,247,0.35); cursor:pointer;">
-          <input type="checkbox" id="modalPrivacyCheckbox" style="margin-top:2px; accent-color:var(--accent-primary);" />
-          <span>Accetto l'<a href="#" onclick="event.preventDefault(); closeModal('authQuickModal'); switchView('privacy');" style="color:var(--cyan); text-decoration:underline;">Informativa sulla Privacy (GDPR)</a>.</span>
-        </label>
-
-        <div id="modalAuthError" style="font-size:0.76rem; color:var(--red-neon); font-weight:700; min-height:14px;"></div>
-
-        <button type="button" class="btn-launch-primary" style="width:100%;" id="modalAuthSubmitBtn" onclick="handleQuickModalAuthSubmit()">Completa Registrazione</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- WHEEL 24H MODAL CON ETICHETTE PREMI VISIBILI -->
-  <div class="modal-backdrop" id="wheelModal">
-    <div class="modal-box" style="text-align:center;">
-      <div class="modal-head">
-        <h3>RUOTA FORTUNA 24H</h3>
-        <button type="button" class="modal-close-btn" onclick="closeModal('wheelModal')">✕</button>
-      </div>
-      <p style="font-size:0.84rem; color:var(--text-secondary);">Ogni spicchio mostra chiaramente la ricompensa in palio.</p>
-
-      <div class="wheel-stage">
-        <div class="wheel-pointer"></div>
-        <div class="wheel-disc" id="wheelDisc">
-          <span class="wheel-slice-label" style="transform: rotate(-60deg) translate(62px, -6px);">+500 XP</span>
-          <span class="wheel-slice-label" style="transform: rotate(0deg) translate(62px, -6px);">+1.200 XP</span>
-          <span class="wheel-slice-label" style="transform: rotate(60deg) translate(56px, -6px);">2x XP (10m)</span>
-          <span class="wheel-slice-label" style="transform: rotate(120deg) translate(56px, -6px);">+2.500 XP</span>
-          <span class="wheel-slice-label" style="transform: rotate(180deg) translate(56px, -6px);">3x XP (10m)</span>
-          <span class="wheel-slice-label" style="transform: rotate(240deg) translate(56px, -6px);">+4.000 XP</span>
-          <div class="wheel-cap">24H</div>
-        </div>
-      </div>
-
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:14px; font-size:0.72rem; font-weight:800;">
-        <div class="ms-item-row" style="justify-content:center; padding:6px;">🎁 +500 XP</div>
-        <div class="ms-item-row" style="justify-content:center; padding:6px;">💎 +1.200 XP</div>
-        <div class="ms-item-row" style="justify-content:center; padding:6px;">⚡ 2x XP (10m)</div>
-        <div class="ms-item-row" style="justify-content:center; padding:6px;">🔥 +2.500 XP</div>
-        <div class="ms-item-row" style="justify-content:center; padding:6px;">🚀 3x XP (10m)</div>
-        <div class="ms-item-row" style="justify-content:center; padding:6px;">👑 +4.000 XP</div>
-      </div>
-
-      <button type="button" class="btn-launch-primary" style="width:100%;" id="spinWheelActionBtn" onclick="spinDailyWheel()">GIRA LA RUOTA</button>
-    </div>
-  </div>
-
-  <!-- ADMIN MODAL -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal-box admin-wide">
-      <div class="modal-head">
-        <h3 style="color:var(--red-neon);">🛡️ COMMAND CENTER // ADMIN</h3>
-        <button type="button" class="modal-close-btn" onclick="closeModal('adminModal')">✕</button>
-      </div>
-
-      <div id="adminStep1" style="display:flex; flex-direction:column; gap:10px;">
-        <p style="font-size:0.8rem; color:var(--text-secondary);">Verifica di sicurezza Step 1/2 — Inserisci Password Admin e PIN di sicurezza.</p>
-        <input type="password" id="adminPassInput" class="ui-input" placeholder="Password Admin" />
-        <input type="password" id="adminPinInput" class="ui-input" placeholder="PIN Sicurezza (4 cifre)" />
-        <div id="adminStep1Error" style="font-size:0.78rem; color:var(--red-neon); font-weight:700;"></div>
-        <button type="button" class="btn-launch-primary" style="width:100%;" onclick="verifyAdminStep1()">Procedi allo Step 2</button>
-      </div>
-
-      <div id="adminStep2" style="display:none; flex-direction:column; gap:10px;">
-        <p style="font-size:0.8rem; color:#fca5a5;">⚠️ Verifica finale Step 2/2 — Al 3° tentativo errato l'accesso viene bloccato permanentemente.</p>
-        <input type="password" id="adminFinalPinInput" class="ui-input" placeholder="PIN Definitivo (15 cifre)" />
-        <div id="adminStep2Error" style="font-size:0.78rem; color:var(--red-neon); font-weight:700;"></div>
-        <button type="button" class="btn-launch-primary" style="width:100%;" onclick="verifyAdminStep2()">Sblocca Command Center</button>
-      </div>
-
-      <div id="adminControlsStep" style="display:none; flex-direction:column; gap:14px;">
-        <div class="admin-section-box">
-          <span class="admin-section-label">⚡ Iniezione XP Rapida (Account Corrente)</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-ghost" style="flex:1;" onclick="adminGrantXp(5000)">+5.000 XP</button>
-            <button type="button" class="btn-ghost" style="flex:1;" onclick="adminGrantXp(25000)">+25.000 XP</button>
-            <button type="button" class="btn-ghost" style="flex:1;" onclick="adminGrantXp(100000)">+100.000 XP</button>
-          </div>
-        </div>
-
-        <div class="admin-section-box">
-          <span class="admin-section-label">📢 Sistema Broadcast Globale</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="adminBroadcastInput" class="ui-input" style="flex:1;" placeholder="Testo annuncio globale..." />
-            <select id="adminBroadcastMode" class="ui-select">
-              <option value="both">Hub + Notifica</option>
-              <option value="hub">Solo Hub</option>
-              <option value="clear">Rimuovi Annuncio</option>
-            </select>
-            <button type="button" class="btn-card-play" onclick="adminSendBroadcast()">Invia</button>
-          </div>
-        </div>
-
-        <div class="admin-section-box">
-          <span class="admin-section-label">🎟️ Generatore Codici Promo</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="adminPromoCodeName" class="ui-input" style="flex:1;" placeholder="Codice (es. SABBA2026)" />
-            <input type="number" id="adminPromoCodeXp" class="ui-input" style="width:120px;" placeholder="XP (es. 5000)" />
-            <button type="button" class="btn-card-play" onclick="adminCreatePromoCode()">Crea Codice</button>
-          </div>
-        </div>
-
-        <div class="admin-section-box">
-          <span class="admin-section-label">🏆 Torneo Settimanale &amp; Manutenzione</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <select id="adminTournamentSelect" class="ui-select" style="flex:1;"></select>
-            <button type="button" class="btn-card-play" onclick="adminForceTournament()">Forza Torneo</button>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-danger-soft" style="flex:1;" onclick="adminResetLeaderboards()">🗑️ Reset Classifiche</button>
-            <button type="button" class="btn-ghost" style="flex:1;" onclick="adminClearLocalCache()">🧹 Svuota Cache Locale</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast-banner" id="toastBanner"></div>
-
-  <!-- Firebase compat: inizializzazione e connessione riprese dall'Arcade precedente. -->
-  <script>
+                  <input accept=".json" onchange="importBackupJson(event)" style="display:none;" type="file"/>
+</label>
+</div>
+</div>
+<div class="setting-tile" style="grid-column: 1 / -1;">
+<div class="setting-tile-info">
+<h4 style="color:#fca5a5;">⚠️ Reset Locale</h4>
+<p>Azzera i dati salvati localmente nel browser e ricomincia da capo.</p>
+</div>
+<button class="btn-danger-soft" onclick="resetLocalProgress()" type="button">Azzera Tutto</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- CERCHIO DI CARICAMENTO 0 -> 100% (AVVIO PAGINA E AVVIO GIOCHI) -->
+<div aria-live="polite" class="loading-circle-overlay" id="circleLoadingOverlay">
+<div class="loading-circle-card">
+<div class="loader-ring-box">
+<svg viewbox="0 0 112 112">
+<defs>
+<lineargradient id="loaderCircleGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#21d9f5"></stop>
+<stop offset="50%" stop-color="#a855f7"></stop>
+<stop offset="100%" stop-color="#ec4899"></stop>
+</lineargradient>
+</defs>
+<circle class="loader-ring-track" cx="56" cy="56" r="46"></circle>
+<circle class="loader-ring-progress" cx="56" cy="56" id="loaderCircleStroke" r="46"></circle>
+</svg>
+<div class="loader-pct-readout" id="loaderCirclePct">0%</div>
+</div>
+<div id="loaderCircleTitle" style="font-size:0.95rem; font-weight:800; color:#ffffff;">Caricamento in corso...</div>
+<div id="loaderCircleSub" style="font-size:0.78rem; color:var(--text-secondary);">Preparazione MasterSabba Arcade</div>
+</div>
+</div>
+<!-- BOT FLOATING CHAT -->
+<button aria-label="Apri chat MasterBot" class="chat-fab" onclick="toggleBotChat()" title="Apri MasterBot" type="button">
+<svg viewbox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1-4a7.5 7.5 0 1 1 16-3.5z"></path><path d="M8 11h8M8 14h5"></path></svg>
+</button>
+<div aria-label="Chat MasterBot" class="bot-chat-window" id="botChatWindow" role="dialog">
+<div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+<div>
+<div style="font-size:0.95rem; font-weight:900; color:#ffffff;">🤖 MasterBot AI</div>
+<div style="font-size:0.72rem; color:var(--text-secondary);">Assistenza Arcade, Livelli, Shop &amp; Segnalazioni</div>
+</div>
+<button class="btn-ghost" onclick="toggleBotChat(false)" style="padding:5px 10px;" type="button">✕</button>
+</div>
+<div class="chat-log" id="fullChatMessages">
+<div class="chat-msg bot">Ciao! Sono MasterBot. Chiedimi come funzionano livelli e XP, sblocchi nello Shop, tornei, classifiche o inviti amici. Se non so rispondere ti indicherò il tasto <strong>Segnala</strong>!</div>
+</div>
+<div style="display:flex; gap:6px; flex-wrap:wrap;">
+<button class="filter-pill-btn" onclick="sendFullQuickMsg('Come funzionano livelli e XP?')" style="padding:5px 10px; font-size:0.7rem;" type="button">⭐ Livelli &amp; XP</button>
+<button class="filter-pill-btn" onclick="sendFullQuickMsg('Come sblocco oggetti nello shop?')" style="padding:5px 10px; font-size:0.7rem;" type="button">🛍️ Shop &amp; Livelli</button>
+<button class="filter-pill-btn" id="botSegnalaBtn" onclick="toggleFullBugForm()" style="padding:5px 10px; font-size:0.7rem; border-color:rgba(255,59,92,0.5); color:#fda4af;" type="button">⚠️ Segnala</button>
+</div>
+<form id="fullBugReportForm" onsubmit="sendFullBugReport(event)" style="display:none; flex-direction:column; gap:8px;">
+<select class="ui-select" id="fullBugCategory" name="category">
+<option value="Game Bug">Bug Gioco</option>
+<option value="XP / Leaderboard">XP / Classifica</option>
+<option value="Account">Account / Accesso</option>
+<option value="Support Request">Richiesta Assistenza</option>
+</select>
+<input class="ui-input" id="fullBugEmail" name="email" placeholder="La tua email per risposta..." required="" type="email"/>
+<textarea class="ui-input" id="fullBugMessage" name="message" placeholder="Descrivi la domanda o il problema..." required="" rows="3"></textarea>
+<button class="btn-card-play" id="fullBugSubmitBtn" type="submit">Invia Segnalazione</button>
+</form>
+<div id="fullChatInputGroup" style="display:flex; gap:8px;">
+<input class="ui-input" id="fullChatInput" onkeypress="if(event.key==='Enter') sendFullChatMessage()" placeholder="Scrivi a MasterBot..." style="flex:1;" type="text"/>
+<button class="btn-card-play" onclick="sendFullChatMessage()" type="button">Invia</button>
+</div>
+</div>
+<!-- MODALE RAPIDA REGISTRAZIONE / LOGIN -->
+<div class="modal-backdrop" id="authQuickModal">
+<div class="modal-box">
+<div class="modal-head">
+<h3 id="modalAuthTitle">CREA ACCOUNT O ACCEDI</h3>
+<button class="modal-close-btn" onclick="closeModal('authQuickModal')" type="button">✕</button>
+</div>
+<div style="display:flex; flex-direction:column; gap:11px;">
+<div style="display:flex; gap:8px;">
+<button class="filter-pill-btn active" id="modalTabRegister" onclick="setQuickAuthMode(true)" style="flex:1;" type="button">Registrati</button>
+<button class="filter-pill-btn" id="modalTabLogin" onclick="setQuickAuthMode(false)" style="flex:1;" type="button">Accedi</button>
+</div>
+<input class="ui-input" id="modalRegUsername" placeholder="Nome Giocatore (GamerTag)" type="text"/>
+<input class="ui-input" id="modalRegEmail" placeholder="Indirizzo Email" type="email"/>
+<input class="ui-input" id="modalRegPassword" placeholder="Password" type="password"/>
+<button class="panel-link" id="modalForgotPasswordBtn" onclick="sendPasswordReset('modalRegEmail','modalAuthError')" style="align-self:flex-start; display:none;" type="button">Password dimenticata?</button>
+<input class="ui-input" id="modalReferralCodeInput" placeholder="Codice Invito Amico (Opzionale, +1.500 XP)" type="text"/>
+<label id="modalPrivacyLabel" style="display:flex; align-items:flex-start; gap:8px; font-size:0.76rem; color:var(--text-primary); background:rgba(168,85,247,0.12); padding:10px 12px; border-radius:9px; border:1px solid rgba(168,85,247,0.35); cursor:pointer;">
+<input id="modalPrivacyCheckbox" style="margin-top:2px; accent-color:var(--accent-primary);" type="checkbox"/>
+<span>Accetto l'<a href="#" onclick="event.preventDefault(); closeModal('authQuickModal'); switchView('privacy');" style="color:var(--cyan); text-decoration:underline;">Informativa sulla Privacy (GDPR)</a>.</span>
+</label>
+<div id="modalAuthError" style="font-size:0.76rem; color:var(--red-neon); font-weight:700; min-height:14px;"></div>
+<button class="btn-launch-primary" id="modalAuthSubmitBtn" onclick="handleQuickModalAuthSubmit()" style="width:100%;" type="button">Completa Registrazione</button>
+</div>
+</div>
+</div>
+<!-- WHEEL 24H MODAL CON ETICHETTE PREMI VISIBILI -->
+<div class="modal-backdrop" id="wheelModal">
+<div class="modal-box" style="text-align:center;">
+<div class="modal-head">
+<h3>RUOTA FORTUNA 24H</h3>
+<button class="modal-close-btn" onclick="closeModal('wheelModal')" type="button">✕</button>
+</div>
+<p style="font-size:0.84rem; color:var(--text-secondary);">Ogni spicchio mostra chiaramente la ricompensa in palio.</p>
+<div class="wheel-stage">
+<div class="wheel-pointer"></div>
+<div class="wheel-disc" id="wheelDisc">
+<span class="wheel-slice-label" style="transform: rotate(-60deg) translate(62px, -6px);">+500 XP</span>
+<span class="wheel-slice-label" style="transform: rotate(0deg) translate(62px, -6px);">+1.200 XP</span>
+<span class="wheel-slice-label" style="transform: rotate(60deg) translate(56px, -6px);">2x XP (10m)</span>
+<span class="wheel-slice-label" style="transform: rotate(120deg) translate(56px, -6px);">+2.500 XP</span>
+<span class="wheel-slice-label" style="transform: rotate(180deg) translate(56px, -6px);">3x XP (10m)</span>
+<span class="wheel-slice-label" style="transform: rotate(240deg) translate(56px, -6px);">+4.000 XP</span>
+<div class="wheel-cap">24H</div>
+</div>
+</div>
+<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:14px; font-size:0.72rem; font-weight:800;">
+<div class="ms-item-row" style="justify-content:center; padding:6px;">🎁 +500 XP</div>
+<div class="ms-item-row" style="justify-content:center; padding:6px;">💎 +1.200 XP</div>
+<div class="ms-item-row" style="justify-content:center; padding:6px;">⚡ 2x XP (10m)</div>
+<div class="ms-item-row" style="justify-content:center; padding:6px;">🔥 +2.500 XP</div>
+<div class="ms-item-row" style="justify-content:center; padding:6px;">🚀 3x XP (10m)</div>
+<div class="ms-item-row" style="justify-content:center; padding:6px;">👑 +4.000 XP</div>
+</div>
+<button class="btn-launch-primary" id="spinWheelActionBtn" onclick="spinDailyWheel()" style="width:100%;" type="button">GIRA LA RUOTA</button>
+</div>
+</div>
+<!-- ADMIN MODAL -->
+<div class="modal-backdrop" id="adminModal">
+<div class="modal-box admin-wide">
+<div class="modal-head">
+<h3 style="color:var(--red-neon);">🛡️ COMMAND CENTER // ADMIN</h3>
+<button class="modal-close-btn" onclick="closeModal('adminModal')" type="button">✕</button>
+</div>
+<div id="adminStep1" style="display:flex; flex-direction:column; gap:10px;">
+<p style="font-size:0.8rem; color:var(--text-secondary);">Verifica di sicurezza Step 1/2 — Inserisci Password Admin e PIN di sicurezza.</p>
+<input class="ui-input" id="adminPassInput" placeholder="Password Admin" type="password"/>
+<input class="ui-input" id="adminPinInput" placeholder="PIN Sicurezza (4 cifre)" type="password"/>
+<div id="adminStep1Error" style="font-size:0.78rem; color:var(--red-neon); font-weight:700;"></div>
+<button class="btn-launch-primary" onclick="verifyAdminStep1()" style="width:100%;" type="button">Procedi allo Step 2</button>
+</div>
+<div id="adminStep2" style="display:none; flex-direction:column; gap:10px;">
+<p style="font-size:0.8rem; color:#fca5a5;">⚠️ Verifica finale Step 2/2 — Al 3° tentativo errato l'accesso viene bloccato permanentemente.</p>
+<input class="ui-input" id="adminFinalPinInput" placeholder="PIN Definitivo (15 cifre)" type="password"/>
+<div id="adminStep2Error" style="font-size:0.78rem; color:var(--red-neon); font-weight:700;"></div>
+<button class="btn-launch-primary" onclick="verifyAdminStep2()" style="width:100%;" type="button">Sblocca Command Center</button>
+</div>
+<div id="adminControlsStep" style="display:none; flex-direction:column; gap:14px;">
+<div class="admin-section-box">
+<span class="admin-section-label">⚡ Iniezione XP Rapida (Account Corrente)</span>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<button class="btn-ghost" onclick="adminGrantXp(5000)" style="flex:1;" type="button">+5.000 XP</button>
+<button class="btn-ghost" onclick="adminGrantXp(25000)" style="flex:1;" type="button">+25.000 XP</button>
+<button class="btn-ghost" onclick="adminGrantXp(100000)" style="flex:1;" type="button">+100.000 XP</button>
+</div>
+</div>
+<div class="admin-section-box">
+<span class="admin-section-label">📢 Sistema Broadcast Globale</span>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<input class="ui-input" id="adminBroadcastInput" placeholder="Testo annuncio globale..." style="flex:1;" type="text"/>
+<select class="ui-select" id="adminBroadcastMode">
+<option value="both">Hub + Notifica</option>
+<option value="hub">Solo Hub</option>
+<option value="clear">Rimuovi Annuncio</option>
+</select>
+<button class="btn-card-play" onclick="adminSendBroadcast()" type="button">Invia</button>
+</div>
+</div>
+<div class="admin-section-box">
+<span class="admin-section-label">🎟️ Generatore Codici Promo</span>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<input class="ui-input" id="adminPromoCodeName" placeholder="Codice (es. SABBA2026)" style="flex:1;" type="text"/>
+<input class="ui-input" id="adminPromoCodeXp" placeholder="XP (es. 5000)" style="width:120px;" type="number"/>
+<button class="btn-card-play" onclick="adminCreatePromoCode()" type="button">Crea Codice</button>
+</div>
+</div>
+<div class="admin-section-box">
+<span class="admin-section-label">🏆 Torneo Settimanale &amp; Manutenzione</span>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<select class="ui-select" id="adminTournamentSelect" style="flex:1;"></select>
+<button class="btn-card-play" onclick="adminForceTournament()" type="button">Forza Torneo</button>
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<button class="btn-danger-soft" onclick="adminResetLeaderboards()" style="flex:1;" type="button">🗑️ Reset Classifiche</button>
+<button class="btn-ghost" onclick="adminClearLocalCache()" style="flex:1;" type="button">🧹 Svuota Cache Locale</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="toast-banner" id="toastBanner"></div>
+<!-- Firebase compat: inizializzazione e connessione riprese dall'Arcade precedente. -->
+<script>
     const initializeApp = (config) => firebase.apps.length ? firebase.app() : firebase.initializeApp(config);
     const getAnalytics = () => null;
     const getDatabase = () => firebase.database();
@@ -2483,6 +2372,8 @@ TOURNAMENT</div>
     const db = getDatabase(app);
     const auth = firebase.auth();
     let currentFirebaseUser = null;
+    let resolveFirebaseAuthReady;
+    window.firebaseAuthReady = new Promise((resolve) => { resolveFirebaseAuthReady = resolve; });
     let rtdbVerified = false;
     let rtdbError = false;
 
@@ -2504,18 +2395,33 @@ TOURNAMENT</div>
     window.MasterSabbaRTDB = {
       getState: () => ({ verified: rtdbVerified, error: rtdbError }),
       async verifyConnection() {
-        try {
-          const connectionSnapshot = await get(ref(db, ".info/connected"));
-          rtdbVerified = Boolean(connectionSnapshot.val());
-          rtdbError = !rtdbVerified;
-          emitConnectionState();
-          return rtdbVerified;
-        } catch (err) {
-          rtdbVerified = false;
-          rtdbError = true;
-          emitConnectionState();
-          return false;
-        }
+        return new Promise((resolve) => {
+          let settled = false;
+          const connectionRef = ref(db, ".info/connected");
+          const finish = (connected) => {
+            if (settled) return;
+            settled = true;
+            rtdbVerified = Boolean(connected);
+            rtdbError = !rtdbVerified;
+            emitConnectionState();
+            resolve(rtdbVerified);
+          };
+          const handleConnected = (snap) => {
+            if (snap.val() === true) {
+              connectionRef.off("value", handleConnected);
+              finish(true);
+            }
+          };
+          const handleConnectionError = () => {
+            connectionRef.off("value", handleConnected);
+            finish(false);
+          };
+          connectionRef.on("value", handleConnected, handleConnectionError);
+          window.setTimeout(() => {
+            connectionRef.off("value", handleConnected);
+            if (!settled) finish(false);
+          }, 10000);
+        });
       },
       async syncGeneralPlayer(playerName, xp, level) {
         if (!playerName) return false;
@@ -2527,13 +2433,12 @@ TOURNAMENT</div>
             level: Number(level) || 1,
             updatedAt: Date.now()
           });
-          rtdbVerified = true;
           rtdbError = false;
           emitConnectionState();
           return true;
         } catch (err) {
-          rtdbVerified = false;
           rtdbError = true;
+          window.firebaseDatabaseError = err || null;
           emitConnectionState();
           return false;
         }
@@ -2550,13 +2455,12 @@ TOURNAMENT</div>
             score: Number(score) || 0,
             updatedAt: Date.now()
           });
-          rtdbVerified = true;
           rtdbError = false;
           emitConnectionState();
           return true;
         } catch (err) {
-          rtdbVerified = false;
           rtdbError = true;
+          window.firebaseDatabaseError = err || null;
           emitConnectionState();
           return false;
         }
@@ -2564,7 +2468,6 @@ TOURNAMENT</div>
       async fetchGeneralLeaderboard() {
         try {
           const snap = await get(ref(db, "leaderboard/general"));
-          rtdbVerified = true;
           rtdbError = false;
           emitConnectionState();
           if (!snap.exists()) return [];
@@ -2581,8 +2484,8 @@ TOURNAMENT</div>
           });
           return rows;
         } catch (err) {
-          rtdbVerified = false;
           rtdbError = true;
+          window.firebaseDatabaseError = err || null;
           emitConnectionState();
           return null;
         }
@@ -2592,7 +2495,6 @@ TOURNAMENT</div>
         const gKey = sanitizeKey(gameId);
         try {
           const snap = await get(ref(db, `leaderboard/byGame/${gKey}`));
-          rtdbVerified = true;
           rtdbError = false;
           emitConnectionState();
           if (!snap.exists()) return [];
@@ -2608,8 +2510,8 @@ TOURNAMENT</div>
           });
           return rows;
         } catch (err) {
-          rtdbVerified = false;
           rtdbError = true;
+          window.firebaseDatabaseError = err || null;
           emitConnectionState();
           return null;
         }
@@ -2663,8 +2565,8 @@ TOURNAMENT</div>
       subscribeRealtime({ onBroadcast, onTournament, onLeaderboardChange }) {
         try {
           onValue(ref(db, ".info/connected"), (snap) => {
-            rtdbVerified = Boolean(snap.val());
-            rtdbError = !rtdbVerified;
+            rtdbVerified = snap.val() === true;
+            if (rtdbVerified) rtdbError = false;
             emitConnectionState();
           }, () => {
             rtdbVerified = false;
@@ -2685,15 +2587,10 @@ TOURNAMENT</div>
           });
 
           onValue(ref(db, "leaderboard"), () => {
-            rtdbVerified = true;
-            rtdbError = false;
-            emitConnectionState();
-            if (typeof onLeaderboardChange === "function") {
-              onLeaderboardChange();
-            }
-          }, () => {
-            rtdbVerified = false;
+            if (typeof onLeaderboardChange === "function") onLeaderboardChange();
+          }, (err) => {
             rtdbError = true;
+            window.firebaseDatabaseError = err || null;
             emitConnectionState();
           });
         } catch {
@@ -2706,6 +2603,10 @@ TOURNAMENT</div>
 
     auth.onAuthStateChanged(async (firebaseUser) => {
       currentFirebaseUser = firebaseUser || null;
+      if (resolveFirebaseAuthReady) {
+        resolveFirebaseAuthReady(currentFirebaseUser);
+        resolveFirebaseAuthReady = null;
+      }
       if (firebaseUser) {
         userState.loggedIn = true;
         userState.email = firebaseUser.email || userState.email || "";
@@ -2748,8 +2649,7 @@ TOURNAMENT</div>
       window.onMasterSabbaFirebaseReady();
     }
   </script>
-
-  <script>
+<script>
     // Catalogo completo dei 16 giochi (categoria "Lab" rimossa)
     const GAMES_CATALOG = [
       { id: "master-key", title: "Free the Key", cat: "riflessi", img: "Image/free-the-key.png", url: "https://mastersabba.github.io/MasterKey/", desc: "Digita i codici d'accesso a tempo record per sbloccare i varchi di sicurezza prima che scada il conto alla rovescia." },
@@ -3363,6 +3263,9 @@ TOURNAMENT</div>
     }
 
     async function syncLeaderboardFirebase(targetGameObj = null) {
+      if (window.firebaseAuthReady) {
+        try { await window.firebaseAuthReady; } catch {}
+      }
       const playerName = userState.username || "Guest";
       const totalXp = Number(userState.xp) || 0;
       const lvl = getLevelInfo(totalXp).level;
@@ -3408,7 +3311,13 @@ TOURNAMENT</div>
       }
 
       const anyOk = Boolean(okGen || okGames);
-      rtdbConnectionInfo = { verified: anyOk, error: !anyOk };
+      const liveState = window.MasterSabbaRTDB.getState();
+      // Lo stato verde descrive la connessione effettiva al Realtime Database;
+      // un eventuale permesso negato su una singola scrittura non significa offline.
+      rtdbConnectionInfo = {
+        verified: Boolean(liveState?.verified),
+        error: !anyOk
+      };
       updateStatusIndicators();
       return anyOk;
     }
@@ -5055,10 +4964,6 @@ TOURNAMENT</div>
 
     window.onMasterSabbaFirebaseReady = function () {
       if (window.MasterSabbaRTDB) {
-        window.MasterSabbaRTDB.verifyConnection().then((ok) => {
-          rtdbConnectionInfo = { verified: Boolean(ok), error: !ok };
-          updateStatusIndicators();
-        });
         window.MasterSabbaRTDB.subscribeRealtime({
           onBroadcast: (payload) => applyBroadcastPayload(payload),
           onTournament: (gameTitle) => {
@@ -5072,6 +4977,10 @@ TOURNAMENT</div>
               refreshLeaderboardData(false);
             }
           }
+        });
+        window.MasterSabbaRTDB.verifyConnection().then((ok) => {
+          if (ok) rtdbConnectionInfo = { verified: true, error: false };
+          updateStatusIndicators();
         });
       }
       syncLeaderboardFirebase();
@@ -5098,5 +5007,3 @@ TOURNAMENT</div>
   </script>
 </body>
 </html>
-
-

@@ -6,13 +6,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MasterSabba" />
-  <link rel="apple-touch-icon" href="Image/OfficialLogo.jpeg" />
-  <link rel="icon" type="image/jpeg" href="Image/OfficialLogo.jpeg" />
+  <link rel="apple-touch-icon" href="Image/LogoArcade.jpeg" />
+  <link rel="icon" type="image/jpeg" href="Image/LogoArcade.jpeg" />
   <title>MasterSabba — Gaming Dashboard &amp; Arcade Hub</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Firebase compat SDK: stesso progetto e configurazione dell'Arcade precedente -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
   <!-- Fallback immagine SVG inline qualora un asset locale o esterno non sia raggiungibile -->
   <script>
@@ -342,7 +347,7 @@
       border-color: #f5b82e !important;
     }
 
-    /* PALLINO DI STATO: VERDE = Connesso account | ROSSO = Disconnesso account | ARANCIO = Verificare Firebase e connesso */
+    /* Indicatore dello stato dell'account e dei servizi collegati */
     .system-status-dot {
       position: absolute;
       bottom: 0;
@@ -370,10 +375,6 @@
     .system-status-dot.is-disconnected {
       background-color: var(--red-neon);
       box-shadow: 0 0 8px rgba(255, 59, 92, 0.85);
-    }
-    .system-status-dot.is-verify-firebase {
-      background-color: var(--orange);
-      box-shadow: 0 0 8px rgba(255, 138, 42, 0.85);
     }
 
     .booster-chip {
@@ -478,7 +479,7 @@
       display: grid;
       place-items: center;
     }
-    .catalog-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .catalog-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; padding: 8px; background: radial-gradient(circle at center, rgba(168,85,247,.10), transparent 72%); }
     .catalog-body {
       padding: 18px 20px 20px;
       display: flex;
@@ -623,6 +624,18 @@
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 16px;
     }
+    .cyber-shop-shell {
+      background: radial-gradient(circle at 8% 0%, rgba(168,85,247,.12), transparent 34%), linear-gradient(165deg, rgba(19,24,43,.98), rgba(11,14,26,.99));
+      border-color: rgba(168,85,247,.42);
+    }
+    .cyber-shop-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .cyber-item-card { position: relative; overflow: hidden; min-height: 205px; }
+    .cyber-item-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--cyan)); opacity: .8; }
+    .cyber-item-card:hover { border-color: var(--accent-primary); box-shadow: 0 14px 30px rgba(0,0,0,.4), 0 0 18px var(--accent-glow); }
+    .cyber-item-title { font-size: 1.04rem; letter-spacing: .01em; }
+    .cyber-item-desc { font-size: .83rem; line-height: 1.5; }
+    .cyber-item-price { color: #fcd34d; font-variant-numeric: tabular-nums; }
+    .cyber-item-bottom .btn-card-play { min-width: 116px; }
     .cyber-item-card {
       background: linear-gradient(180deg, rgba(23, 29, 51, 0.88), rgba(14, 18, 34, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1439,7 +1452,7 @@
     <aside class="sidebar" id="appSidebar">
       <div>
         <div class="brand-logo-box" onclick="handleBrandClick()" title="MasterSabba Arcade">
-          <img src="Image/OfficialLogo.jpeg" alt="MasterSabba Logo" class="official-full-logo" onerror="smartImgFallback(this, 'MASTER SABBA')" />
+          <img src="Image/LogoArcade.jpeg" alt="MasterSabba Logo" class="official-full-logo" onerror="smartImgFallback(this, 'MASTER SABBA')" />
         </div>
       </div>
 
@@ -1834,10 +1847,9 @@ TOURNAMENT</div>
               <span class="panel-title" style="font-size:0.98rem; color:#ec4899;" data-i18n="nav_leaderboard">CLASSIFICA</span>
               <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">Classifica sincronizzata su Firebase Realtime Database (Generale e Per Gioco).</div>
             </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="rank-pill" id="rtdbStatusPill">🔴 Disconnesso account</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto; justify-content:flex-end;">
               <span class="rank-pill" id="lbActiveUserPill">Giocatore: Guest</span>
-              <button type="button" class="btn-ghost" onclick="refreshLeaderboardData(true)" data-i18n="refresh_btn">Aggiorna</button>
+              <button type="button" class="btn-ghost" style="margin-left:auto;" onclick="refreshLeaderboardData(true)" data-i18n="refresh_btn">Aggiorna</button>
             </div>
           </div>
 
@@ -1929,6 +1941,7 @@ TOURNAMENT</div>
                   <input type="text" id="guestRegUsername" class="ui-input" placeholder="Nome Giocatore (GamerTag)" style="display:none;" />
                   <input type="email" id="guestRegEmail" class="ui-input" placeholder="Indirizzo Email" />
                   <input type="password" id="guestRegPassword" class="ui-input" placeholder="Password" />
+                  <button type="button" class="panel-link" style="align-self:flex-start;" id="guestForgotPasswordBtn" onclick="sendPasswordReset('guestRegEmail','guestAuthError')">Password dimenticata?</button>
                   <input type="text" id="guestReferralCodeInput" class="ui-input" placeholder="Codice Invito Amico (Opzionale)" style="display:none;" />
 
                   <label id="guestPrivacyLabel" style="display:none; align-items:flex-start; gap:8px; font-size:0.76rem; color:var(--text-primary); background:rgba(168,85,247,0.12); padding:10px 12px; border-radius:9px; border:1px solid rgba(168,85,247,0.35); cursor:pointer;">
@@ -2314,6 +2327,7 @@ TOURNAMENT</div>
         <input type="text" id="modalRegUsername" class="ui-input" placeholder="Nome Giocatore (GamerTag)" />
         <input type="email" id="modalRegEmail" class="ui-input" placeholder="Indirizzo Email" />
         <input type="password" id="modalRegPassword" class="ui-input" placeholder="Password" />
+        <button type="button" class="panel-link" id="modalForgotPasswordBtn" style="align-self:flex-start; display:none;" onclick="sendPasswordReset('modalRegEmail','modalAuthError')">Password dimenticata?</button>
         <input type="text" id="modalReferralCodeInput" class="ui-input" placeholder="Codice Invito Amico (Opzionale, +1.500 XP)" />
 
         <label id="modalPrivacyLabel" style="display:flex; align-items:flex-start; gap:8px; font-size:0.76rem; color:var(--text-primary); background:rgba(168,85,247,0.12); padding:10px 12px; border-radius:9px; border:1px solid rgba(168,85,247,0.35); cursor:pointer;">
@@ -2435,19 +2449,17 @@ TOURNAMENT</div>
 
   <div class="toast-banner" id="toastBanner"></div>
 
-  <!-- Firebase Modular SDK v11 via CDN ES Module -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-    import {
-      getDatabase,
-      ref,
-      get,
-      set,
-      update,
-      remove,
-      onValue
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+  <!-- Firebase compat: inizializzazione e connessione riprese dall'Arcade precedente. -->
+  <script>
+    const initializeApp = (config) => firebase.apps.length ? firebase.app() : firebase.initializeApp(config);
+    const getAnalytics = () => null;
+    const getDatabase = () => firebase.database();
+    const ref = (database, path) => database.ref(path);
+    const get = (reference) => reference.once("value");
+    const set = (reference, value) => reference.set(value);
+    const update = (reference, value) => reference.update(value);
+    const remove = (reference) => reference.remove();
+    const onValue = (reference, callback, errorCallback) => reference.on("value", callback, errorCallback);
 
     const firebaseConfig = {
       apiKey: "AIzaSyBxZQF5OO5-znaipaPYeFcjOARjFXO1_gc",
@@ -2469,6 +2481,8 @@ TOURNAMENT</div>
     }
 
     const db = getDatabase(app);
+    const auth = firebase.auth();
+    let currentFirebaseUser = null;
     let rtdbVerified = false;
     let rtdbError = false;
 
@@ -2491,11 +2505,11 @@ TOURNAMENT</div>
       getState: () => ({ verified: rtdbVerified, error: rtdbError }),
       async verifyConnection() {
         try {
-          await get(ref(db, ".info/connected"));
-          rtdbVerified = true;
-          rtdbError = false;
+          const connectionSnapshot = await get(ref(db, ".info/connected"));
+          rtdbVerified = Boolean(connectionSnapshot.val());
+          rtdbError = !rtdbVerified;
           emitConnectionState();
-          return true;
+          return rtdbVerified;
         } catch (err) {
           rtdbVerified = false;
           rtdbError = true;
@@ -2649,10 +2663,8 @@ TOURNAMENT</div>
       subscribeRealtime({ onBroadcast, onTournament, onLeaderboardChange }) {
         try {
           onValue(ref(db, ".info/connected"), (snap) => {
-            if (Boolean(snap.val())) {
-              rtdbVerified = true;
-              rtdbError = false;
-            }
+            rtdbVerified = Boolean(snap.val());
+            rtdbError = !rtdbVerified;
             emitConnectionState();
           }, () => {
             rtdbVerified = false;
@@ -2691,6 +2703,46 @@ TOURNAMENT</div>
         }
       }
     };
+
+    auth.onAuthStateChanged(async (firebaseUser) => {
+      currentFirebaseUser = firebaseUser || null;
+      if (firebaseUser) {
+        userState.loggedIn = true;
+        userState.email = firebaseUser.email || userState.email || "";
+        if ((!userState.username || userState.username === "Guest") && firebaseUser.displayName) {
+          userState.username = firebaseUser.displayName;
+        }
+        try {
+          localStorage.setItem("mastersabba_firebase_uid", firebaseUser.uid);
+          const cloudSnapshot = await db.ref(`users/${firebaseUser.uid}/arcadeProfile`).once("value");
+          const cloudProfile = cloudSnapshot.val();
+          if (cloudProfile && typeof cloudProfile === "object") {
+            userState.xp = Math.max(Number(userState.xp) || 0, Number(cloudProfile.xp) || 0);
+            userState.gamesPlayed = Math.max(Number(userState.gamesPlayed) || 0, Number(cloudProfile.gamesPlayed) || 0);
+            userState.winsPerGame = { ...(userState.winsPerGame || {}) };
+            userState.playsPerGame = { ...(userState.playsPerGame || {}) };
+            for (const [key, value] of Object.entries(cloudProfile.winsPerGame || {})) userState.winsPerGame[key] = Math.max(Number(userState.winsPerGame[key]) || 0, Number(value) || 0);
+            for (const [key, value] of Object.entries(cloudProfile.playsPerGame || {})) userState.playsPerGame[key] = Math.max(Number(userState.playsPerGame[key]) || 0, Number(value) || 0);
+            userState.lastGachaClaim = Math.max(Number(userState.lastGachaClaim) || 0, Number(cloudProfile.lastGachaClaim) || 0);
+            userState.boosterUntil = Math.max(Number(userState.boosterUntil) || 0, Number(cloudProfile.boosterUntil) || 0);
+            userState.boosterMultiplier = Math.max(Number(userState.boosterMultiplier) || 1, Number(cloudProfile.boosterMultiplier) || 1);
+            if (cloudProfile.username && (!userState.username || userState.username === "Guest")) userState.username = cloudProfile.username;
+            if (cloudProfile.referralCode && !userState.referralCode) userState.referralCode = cloudProfile.referralCode;
+          }
+        } catch (err) { console.warn("Lettura profilo Firebase non riuscita:", err); }
+        saveState();
+        renderProfileView();
+      } else {
+        try { localStorage.removeItem("mastersabba_firebase_uid"); } catch {}
+        if (userState.loggedIn) {
+          userState.loggedIn = false;
+          userState.email = "";
+          localStorage.setItem("mastersabba_hub_state_v1", JSON.stringify(userState));
+          renderProfileView();
+          updateAllUI();
+        }
+      }
+    });
 
     if (typeof window.onMasterSabbaFirebaseReady === "function") {
       window.onMasterSabbaFirebaseReady();
@@ -2926,10 +2978,7 @@ TOURNAMENT</div>
       } catch {}
     }
 
-    // Stato pallino:
-    // - Rosso: Disconnesso account
-    // - Arancio: Verificare Firebase e connesso
-    // - Verde: Connesso account
+    // Stato account: connesso o disconnesso.
     function getConnectionStatusMeta() {
       if (!userState.loggedIn) {
         return {
@@ -2939,12 +2988,12 @@ TOURNAMENT</div>
           color: "var(--red-neon)"
         };
       }
-      if (rtdbConnectionInfo.error || !rtdbConnectionInfo.verified) {
+      if (!rtdbConnectionInfo.verified) {
         return {
-          dotClass: "is-verify-firebase",
-          title: "Verificare Firebase e connesso",
-          text: "🟠 Verificare Firebase e connesso",
-          color: "var(--orange)"
+          dotClass: "is-disconnected",
+          title: "Servizio non disponibile",
+          text: "🔴 Servizio non disponibile",
+          color: "var(--red-neon)"
         };
       }
       return {
@@ -3149,6 +3198,8 @@ TOURNAMENT</div>
       document.getElementById("modalReferralCodeInput").style.display = isQuickModalRegisterMode ? "block" : "none";
       document.getElementById("modalPrivacyLabel").style.display = isQuickModalRegisterMode ? "flex" : "none";
       document.getElementById("modalAuthSubmitBtn").textContent = isQuickModalRegisterMode ? "Completa Registrazione" : "Accedi";
+      const forgotBtn = document.getElementById("modalForgotPasswordBtn");
+      if (forgotBtn) forgotBtn.style.display = isQuickModalRegisterMode ? "none" : "inline-flex";
     }
 
     function applyNewAccountReferral(refCodeInput) {
@@ -3160,7 +3211,7 @@ TOURNAMENT</div>
       }
     }
 
-    function handleQuickModalAuthSubmit() {
+    async function handleQuickModalAuthSubmit() {
       const uname = (document.getElementById("modalRegUsername")?.value || "").trim();
       const email = (document.getElementById("modalRegEmail")?.value || "").trim();
       const pass = (document.getElementById("modalRegPassword")?.value || "").trim();
@@ -3168,44 +3219,56 @@ TOURNAMENT</div>
       const privOk = Boolean(document.getElementById("modalPrivacyCheckbox")?.checked);
       const errEl = document.getElementById("modalAuthError");
       if (errEl) errEl.textContent = "";
+      if (!email || !pass) { if (errEl) errEl.textContent = "Inserisci email e password."; return; }
+      try {
+        if (isQuickModalRegisterMode) {
+          if (!uname) { if (errEl) errEl.textContent = "Inserisci un Nome Giocatore."; return; }
+          if (!privOk) { if (errEl) errEl.textContent = "Accetta l'Informativa Privacy per continuare."; return; }
+          const credential = await auth.createUserWithEmailAndPassword(email, pass);
+          await credential.user.updateProfile({ displayName: uname });
+          currentFirebaseUser = credential.user;
+          userState.loggedIn = true; userState.email = email; userState.username = uname;
+          userState.referralCode = buildReferralCode(uname); applyNewAccountReferral(refCode);
+          saveState();
+          closeModal("authQuickModal"); switchView("profile");
+          showToast("✅ Account creato e collegato a Firebase!");
+        } else {
+          const credential = await auth.signInWithEmailAndPassword(email, pass);
+          currentFirebaseUser = credential.user;
+          userState.loggedIn = true; userState.email = email;
+          if (!userState.username || userState.username === "Guest") userState.username = credential.user.displayName || email.split("@")[0] || "Player";
+          if (!userState.referralCode) userState.referralCode = buildReferralCode(userState.username);
+          saveState(); closeModal("authQuickModal"); switchView("profile");
+          showToast("✅ Accesso Firebase effettuato!");
+        }
+      } catch (err) { if (errEl) errEl.textContent = firebaseAuthErrorMessage(err); }
+    }
 
-      if (!email || !pass) {
-        if (errEl) errEl.textContent = "Inserisci email e password.";
-        return;
-      }
+    function firebaseAuthErrorMessage(err) {
+      const code = err?.code || "";
+      const messages = {
+        "auth/email-already-in-use": "Questa email è già registrata.",
+        "auth/invalid-email": "Indirizzo email non valido.",
+        "auth/weak-password": "La password deve contenere almeno 6 caratteri.",
+        "auth/user-not-found": "Nessun account trovato con questa email.",
+        "auth/wrong-password": "Password non corretta.",
+        "auth/invalid-credential": "Email o password non corrette.",
+        "auth/too-many-requests": "Troppi tentativi. Riprova più tardi.",
+        "auth/network-request-failed": "Connessione assente. Controlla la rete e riprova."
+      };
+      return messages[code] || (err?.message || "Errore durante l'autenticazione Firebase.");
+    }
 
-      if (isQuickModalRegisterMode) {
-        if (!uname) {
-          if (errEl) errEl.textContent = "Inserisci un Nome Giocatore.";
-          return;
-        }
-        if (!privOk) {
-          if (errEl) errEl.textContent = "Accetta l'Informativa Privacy per continuare.";
-          return;
-        }
-        userState.loggedIn = true;
-        userState.email = email;
-        userState.username = uname;
-        userState.referralCode = buildReferralCode(uname);
-        applyNewAccountReferral(refCode);
-        saveState();
-        closeModal("authQuickModal");
-        switchView("profile");
-        showToast("✅ Account creato e connesso!");
-      } else {
-        userState.loggedIn = true;
-        userState.email = email;
-        if (!userState.username || userState.username === "Guest") {
-          userState.username = email.split("@")[0] || "Player";
-        }
-        if (!userState.referralCode) {
-          userState.referralCode = buildReferralCode(userState.username);
-        }
-        saveState();
-        closeModal("authQuickModal");
-        switchView("profile");
-        showToast("✅ Accesso effettuato!");
-      }
+    async function sendPasswordReset(emailInputId, errorId) {
+      const email = (document.getElementById(emailInputId)?.value || "").trim();
+      const errEl = document.getElementById(errorId);
+      if (errEl) errEl.textContent = "";
+      if (!email) { if (errEl) errEl.textContent = "Inserisci prima il tuo indirizzo email."; return; }
+      try {
+        await auth.sendPasswordResetEmail(email);
+        if (errEl) { errEl.style.color = "var(--green-neon)"; errEl.textContent = "Email per reimpostare la password inviata."; }
+        showToast("✉️ Email di recupero inviata.");
+      } catch (err) { if (errEl) errEl.textContent = firebaseAuthErrorMessage(err); }
     }
 
     function toggleMobileSidebar(forceState) {
@@ -3355,6 +3418,20 @@ TOURNAMENT</div>
       evaluateAchievements();
       checkReferralMilestone();
       localStorage.setItem("mastersabba_hub_state_v1", JSON.stringify(userState));
+      if (currentFirebaseUser && db) {
+        const cloudProfile = {
+          uid: currentFirebaseUser.uid, email: currentFirebaseUser.email || userState.email || "",
+          username: userState.username || "Player", xp: Number(userState.xp) || 0,
+          level: getLevelInfo(Number(userState.xp) || 0).level,
+          gamesPlayed: Number(userState.gamesPlayed) || 0,
+          winsPerGame: userState.winsPerGame || {}, playsPerGame: userState.playsPerGame || {},
+          lastGachaClaim: Number(userState.lastGachaClaim) || 0,
+          boosterUntil: Number(userState.boosterUntil) || 0,
+          boosterMultiplier: Number(userState.boosterMultiplier) || 1,
+          referralCode: userState.referralCode || "", updatedAt: Date.now()
+        };
+        db.ref(`users/${currentFirebaseUser.uid}/arcadeProfile`).update(cloudProfile).catch((err) => console.warn("Sincronizzazione profilo Firebase non riuscita:", err));
+      }
       updateAllUI();
       syncLeaderboardFirebase(syncGameObj).then(() => {
         if (document.getElementById("view-leaderboard")?.classList.contains("active")) {
@@ -4041,55 +4118,42 @@ TOURNAMENT</div>
       document.getElementById("guestPrimarySubmitBtn").textContent = isGuestRegisterMode
         ? "Completa Registrazione"
         : "Accedi";
+      const forgotBtn = document.getElementById("guestForgotPasswordBtn");
+      if (forgotBtn) forgotBtn.style.display = isGuestRegisterMode ? "none" : "inline-flex";
     }
 
-    function handleGuestProfileSubmit() {
+    async function handleGuestProfileSubmit() {
       const uname = (document.getElementById("guestRegUsername")?.value || "").trim();
       const email = (document.getElementById("guestRegEmail")?.value || "").trim();
       const pass = (document.getElementById("guestRegPassword")?.value || "").trim();
       const refCode = (document.getElementById("guestReferralCodeInput")?.value || "").trim();
       const privOk = Boolean(document.getElementById("guestPrivacyCheckbox")?.checked);
       const errEl = document.getElementById("guestAuthError");
-      if (errEl) errEl.textContent = "";
-
-      if (!email || !pass) {
-        if (errEl) errEl.textContent = "Inserisci email e password.";
-        return;
-      }
-
-      if (isGuestRegisterMode) {
-        if (!uname) {
-          if (errEl) errEl.textContent = "Inserisci un Nome Giocatore.";
-          return;
+      if (errEl) { errEl.textContent = ""; errEl.style.color = "var(--red-neon)"; }
+      if (!email || !pass) { if (errEl) errEl.textContent = "Inserisci email e password."; return; }
+      try {
+        if (isGuestRegisterMode) {
+          if (!uname) { if (errEl) errEl.textContent = "Inserisci un Nome Giocatore."; return; }
+          if (!privOk) { if (errEl) errEl.textContent = "Accetta l'Informativa Privacy per continuare."; return; }
+          const credential = await auth.createUserWithEmailAndPassword(email, pass);
+          await credential.user.updateProfile({ displayName: uname });
+          currentFirebaseUser = credential.user;
+          userState.loggedIn = true; userState.email = email; userState.username = uname;
+          userState.referralCode = buildReferralCode(uname); applyNewAccountReferral(refCode);
+          saveState(); renderProfileView(); showToast("✅ Account creato e collegato a Firebase!");
+        } else {
+          const credential = await auth.signInWithEmailAndPassword(email, pass);
+          currentFirebaseUser = credential.user; userState.loggedIn = true; userState.email = email;
+          if (!userState.username || userState.username === "Guest") userState.username = credential.user.displayName || email.split("@")[0] || "Player";
+          if (!userState.referralCode) userState.referralCode = buildReferralCode(userState.username);
+          saveState(); renderProfileView(); showToast("✅ Accesso Firebase effettuato!");
         }
-        if (!privOk) {
-          if (errEl) errEl.textContent = "Accetta l'Informativa Privacy per continuare.";
-          return;
-        }
-        userState.loggedIn = true;
-        userState.email = email;
-        userState.username = uname;
-        userState.referralCode = buildReferralCode(uname);
-        applyNewAccountReferral(refCode);
-        saveState();
-        renderProfileView();
-        showToast("✅ Account creato e connesso!");
-      } else {
-        userState.loggedIn = true;
-        userState.email = email;
-        if (!userState.username || userState.username === "Guest") {
-          userState.username = email.split("@")[0] || "Player";
-        }
-        if (!userState.referralCode) {
-          userState.referralCode = buildReferralCode(userState.username);
-        }
-        saveState();
-        renderProfileView();
-        showToast("✅ Accesso effettuato!");
-      }
+      } catch (err) { if (errEl) errEl.textContent = firebaseAuthErrorMessage(err); }
     }
 
     function handleLogout() {
+      if (auth && auth.currentUser) auth.signOut().catch((err) => console.warn("Logout Firebase non riuscito:", err));
+      currentFirebaseUser = null;
       userState.loggedIn = false;
       userState.email = "";
       saveState();
@@ -5034,3 +5098,5 @@ TOURNAMENT</div>
   </script>
 </body>
 </html>
+
+

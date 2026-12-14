@@ -2753,7 +2753,22 @@ TOURNAMENT</div>
   function extractCloudProfileObject(rootVal) {
     if (!rootVal || typeof rootVal !== "object") return null;
     if (rootVal.arcadeProfile && typeof rootVal.arcadeProfile === "object") {
-      return { ...rootVal, ...rootVal.arcadeProfile };
+      const merged = { ...rootVal.arcadeProfile };
+      const topLevelOverrideKeys = [
+        "username", "displayName", "avatar", "xp", "level",
+        "gamesPlayed", "tourneyPlays", "winsPerGame", "playsPerGame",
+        "bestScoresPerGame", "achievements", "levelUpgrade", "referralsCount", "updatedAt"
+      ];
+      topLevelOverrideKeys.forEach((k) => {
+        if (rootVal[k] !== undefined && rootVal[k] !== null) {
+          if (typeof rootVal[k] === "object" && !Array.isArray(rootVal[k]) && typeof merged[k] === "object" && merged[k] !== null) {
+            merged[k] = { ...merged[k], ...rootVal[k] };
+          } else {
+            merged[k] = rootVal[k];
+          }
+        }
+      });
+      return merged;
     }
     return rootVal;
   }
@@ -2795,54 +2810,74 @@ TOURNAMENT</div>
     };
   }
 
-  function mergeCloudProfileIntoLocal(cloudProfile) {
+  function mergeCloudProfileIntoLocal(cloudProfile, forceCloudWins = false) {
     if (!cloudProfile || typeof cloudProfile !== "object") return false;
     isApplyingCloudSnapshot = true;
     try {
-      const mergedWins = { ...(userState.winsPerGame || {}) };
-      for (const [k, v] of Object.entries(cloudProfile.winsPerGame || {})) {
-        mergedWins[k] = Math.max(Number(mergedWins[k]) || 0, Number(v) || 0);
-      }
-
-      const mergedPlays = { ...(userState.playsPerGame || {}) };
-      for (const [k, v] of Object.entries(cloudProfile.playsPerGame || {})) {
-        mergedPlays[k] = Math.max(Number(mergedPlays[k]) || 0, Number(v) || 0);
-      }
-
-      const mergedBestScores = { ...(userState.bestScoresPerGame || {}) };
-      for (const [k, v] of Object.entries(cloudProfile.bestScoresPerGame || {})) {
-        mergedBestScores[k] = Math.max(Number(mergedBestScores[k]) || 0, Number(v) || 0);
-      }
-
-      const mergedRatings = { ...(userState.ratings || {}), ...(cloudProfile.ratings || {}) };
-      const mergedInventory = { ...(userState.inventory || {}), ...(cloudProfile.inventory || {}) };
-      const mergedAchievements = { ...(userState.achievements || {}) };
-      for (const [k, v] of Object.entries(cloudProfile.achievements || {})) {
-        if (v) mergedAchievements[k] = true;
-      }
-      const mergedClaimedAch = { ...(userState.claimedAchievements || {}), ...(cloudProfile.claimedAchievements || {}) };
-      const mergedClaimedMissions = { ...(userState.claimedMissions || {}), ...(cloudProfile.claimedMissions || {}) };
-      const mergedRedeemedCodes = { ...(userState.redeemedCodes || {}), ...(cloudProfile.redeemedCodes || {}) };
-      const mergedPurchaseCounts = {
-        booster_2x: Math.max(Number(userState.purchaseCounts?.booster_2x) || 0, Number(cloudProfile.purchaseCounts?.booster_2x) || 0),
-        booster_3x: Math.max(Number(userState.purchaseCounts?.booster_3x) || 0, Number(cloudProfile.purchaseCounts?.booster_3x) || 0)
-      };
-
       const cloudUpdated = Number(cloudProfile.updatedAt) || 0;
       const localUpdated = Number(userState.updatedAt) || 0;
-      const cloudIsNewer = cloudUpdated >= localUpdated;
+      const acceptCloudValues = forceCloudWins || cloudUpdated >= localUpdated || cloudUpdated === 0;
+
+      const pickNum = (cloudVal, localVal) => {
+        if (cloudVal === undefined || cloudVal === null || Number.isNaN(Number(cloudVal))) {
+          return Math.max(0, Number(localVal) || 0);
+        }
+        return acceptCloudValues ? Math.max(0, Number(cloudVal) || 0) : Math.max(Number(cloudVal) || 0, Number(localVal) || 0);
+      };
+
+      const pickMapNum = (cloudMap, localMap) => {
+        const out = acceptCloudValues ? {} : { ...(localMap || {}) };
+        if (cloudMap && typeof cloudMap === "object") {
+          for (const [k, v] of Object.entries(cloudMap)) {
+            const numV = Math.max(0, Number(v) || 0);
+            out[k] = acceptCloudValues ? numV : Math.max(Number(out[k]) || 0, numV);
+          }
+        }
+        return out;
+      };
+
+      const mergedWins = pickMapNum(cloudProfile.winsPerGame, userState.winsPerGame);
+      const mergedPlays = pickMapNum(cloudProfile.playsPerGame, userState.playsPerGame);
+      const mergedBestScores = pickMapNum(cloudProfile.bestScoresPerGame, userState.bestScoresPerGame);
+
+      const mergedRatings = acceptCloudValues
+        ? { ...(cloudProfile.ratings || {}) }
+        : { ...(userState.ratings || {}), ...(cloudProfile.ratings || {}) };
+      const mergedInventory = acceptCloudValues
+        ? { ...(cloudProfile.inventory || {}) }
+        : { ...(userState.inventory || {}), ...(cloudProfile.inventory || {}) };
+      const mergedAchievements = acceptCloudValues
+        ? { ...(cloudProfile.achievements || {}) }
+        : { ...(userState.achievements || {}), ...(cloudProfile.achievements || {}) };
+      const mergedClaimedAch = acceptCloudValues
+        ? { ...(cloudProfile.claimedAchievements || {}) }
+        : { ...(userState.claimedAchievements || {}), ...(cloudProfile.claimedAchievements || {}) };
+      const mergedClaimedMissions = acceptCloudValues
+        ? { ...(cloudProfile.claimedMissions || {}) }
+        : { ...(userState.claimedMissions || {}), ...(cloudProfile.claimedMissions || {}) };
+      const mergedRedeemedCodes = acceptCloudValues
+        ? { ...(cloudProfile.redeemedCodes || {}) }
+        : { ...(userState.redeemedCodes || {}), ...(cloudProfile.redeemedCodes || {}) };
+      const mergedPurchaseCounts = {
+        booster_2x: pickNum(cloudProfile.purchaseCounts?.booster_2x, userState.purchaseCounts?.booster_2x),
+        booster_3x: pickNum(cloudProfile.purchaseCounts?.booster_3x, userState.purchaseCounts?.booster_3x)
+      };
+
+      const resolvedUsername = (cloudProfile.username && String(cloudProfile.username).trim() !== "")
+        ? String(cloudProfile.username).trim()
+        : ((cloudProfile.displayName && String(cloudProfile.displayName).trim() !== "")
+          ? String(cloudProfile.displayName).trim()
+          : userState.username);
 
       userState = normalizeState({
         ...userState,
         loggedIn: true,
         email: cloudProfile.email || userState.email || "",
-        username: (cloudProfile.username && cloudProfile.username !== "Guest")
-          ? cloudProfile.username
-          : (cloudProfile.displayName || userState.username),
-        avatar: cloudProfile.avatar || userState.avatar,
-        xp: Math.max(Number(userState.xp) || 0, Number(cloudProfile.xp) || 0),
-        gamesPlayed: Math.max(Number(userState.gamesPlayed) || 0, Number(cloudProfile.gamesPlayed) || 0),
-        tourneyPlays: Math.max(Number(userState.tourneyPlays) || 0, Number(cloudProfile.tourneyPlays) || 0),
+        username: acceptCloudValues ? resolvedUsername : (resolvedUsername || userState.username),
+        avatar: acceptCloudValues ? (cloudProfile.avatar || userState.avatar) : (cloudProfile.avatar || userState.avatar),
+        xp: pickNum(cloudProfile.xp, userState.xp),
+        gamesPlayed: pickNum(cloudProfile.gamesPlayed, userState.gamesPlayed),
+        tourneyPlays: pickNum(cloudProfile.tourneyPlays, userState.tourneyPlays),
         ratings: mergedRatings,
         winsPerGame: mergedWins,
         playsPerGame: mergedPlays,
@@ -2850,23 +2885,23 @@ TOURNAMENT</div>
         achievements: mergedAchievements,
         claimedAchievements: mergedClaimedAch,
         claimedMissions: mergedClaimedMissions,
-        lastGachaClaim: Math.max(Number(userState.lastGachaClaim) || 0, Number(cloudProfile.lastGachaClaim) || 0),
-        boosterUntil: Math.max(Number(userState.boosterUntil) || 0, Number(cloudProfile.boosterUntil) || 0),
-        boosterMultiplier: Math.max(Number(userState.boosterMultiplier) || 1, Number(cloudProfile.boosterMultiplier) || 1),
+        lastGachaClaim: pickNum(cloudProfile.lastGachaClaim, userState.lastGachaClaim),
+        boosterUntil: pickNum(cloudProfile.boosterUntil, userState.boosterUntil),
+        boosterMultiplier: pickNum(cloudProfile.boosterMultiplier, userState.boosterMultiplier) || 1,
         purchaseCounts: mergedPurchaseCounts,
-        levelUpgrade: Math.max(Number(userState.levelUpgrade) || 1, Number(cloudProfile.levelUpgrade) || 1),
-        activeTheme: cloudIsNewer && cloudProfile.activeTheme ? cloudProfile.activeTheme : userState.activeTheme,
+        levelUpgrade: Math.min(35, Math.max(1, pickNum(cloudProfile.levelUpgrade, userState.levelUpgrade) || 1)),
+        activeTheme: acceptCloudValues && cloudProfile.activeTheme ? cloudProfile.activeTheme : userState.activeTheme,
         inventory: mergedInventory,
         redeemedCodes: mergedRedeemedCodes,
         referralCode: cloudProfile.referralCode || userState.referralCode,
         referredBy: cloudProfile.referredBy || userState.referredBy,
-        referralBonusPaid: Boolean(userState.referralBonusPaid || cloudProfile.referralBonusPaid),
-        referralsCount: Math.max(Number(userState.referralsCount) || 0, Number(cloudProfile.referralsCount) || 0),
+        referralBonusPaid: acceptCloudValues ? Boolean(cloudProfile.referralBonusPaid) : Boolean(userState.referralBonusPaid || cloudProfile.referralBonusPaid),
+        referralsCount: pickNum(cloudProfile.referralsCount, userState.referralsCount),
         bellDismissedToday: cloudProfile.bellDismissedToday || userState.bellDismissedToday,
-        preferences: cloudIsNewer && cloudProfile.preferences
+        preferences: acceptCloudValues && cloudProfile.preferences
           ? { ...(userState.preferences || {}), ...cloudProfile.preferences }
           : userState.preferences,
-        updatedAt: Math.max(cloudUpdated, localUpdated)
+        updatedAt: Math.max(cloudUpdated, localUpdated, Date.now())
       });
 
       localStorage.setItem("mastersabba_hub_state_v1", JSON.stringify(userState));
@@ -2891,10 +2926,10 @@ TOURNAMENT</div>
     if (!uid) return;
     userProfileRef = ref(db, `users/${uid}`);
     userProfileListener = (snap) => {
-      if (!snap.exists()) return;
+      if (!snap.exists() || isApplyingCloudSnapshot) return;
       const profile = extractCloudProfileObject(snap.val());
       if (profile && typeof profile === "object") {
-        mergeCloudProfileIntoLocal(profile);
+        mergeCloudProfileIntoLocal(profile, true);
       }
     };
     onValue(userProfileRef, userProfileListener, (err) => {
@@ -3030,11 +3065,13 @@ TOURNAMENT</div>
         if (!snap.exists()) return [];
         const rows = [];
         snap.forEach((child) => {
+          const uidKey = child.key;
           const profile = extractCloudProfileObject(child.val() || {}) || {};
           const username = String(profile.username || profile.displayName || "").trim();
           const xp = Number(profile.xp) || 0;
-          if (username && xp > 0) {
+          if (username) {
             rows.push({
+              uid: uidKey,
               username,
               xp,
               level: Number(profile.level) || 1
@@ -3065,12 +3102,15 @@ TOURNAMENT</div>
           const profile = extractCloudProfileObject(child.val() || {}) || {};
           const name = String(profile.username || profile.displayName || "").trim();
           if (!name) return;
+          const bestMap = profile.bestScoresPerGame || {};
+          const winsMap = profile.winsPerGame || {};
+          const playsMap = profile.playsPerGame || {};
           const score = Math.max(
-            Number(profile.bestScoresPerGame?.[targetTitle]) || 0,
-            Number(profile.bestScoresPerGame?.[safeTitle]) || 0,
-            Number(profile.bestScoresPerGame?.[gameId]) || 0,
-            (Number(profile.winsPerGame?.[targetTitle]) || 0) * 80,
-            (Number(profile.playsPerGame?.[targetTitle]) || 0) * 50
+            Number(bestMap[targetTitle]) || 0,
+            Number(bestMap[safeTitle]) || 0,
+            Number(bestMap[gameId]) || 0,
+            (Number(winsMap[targetTitle] ?? winsMap[safeTitle] ?? winsMap[gameId]) || 0) * 80,
+            (Number(playsMap[targetTitle] ?? playsMap[safeTitle] ?? playsMap[gameId]) || 0) * 50
           );
           if (score > 0) {
             rows.push({ name, score });
@@ -3215,7 +3255,7 @@ TOURNAMENT</div>
         const userSnapshot = await get(ref(db, `users/${firebaseUser.uid}`));
         const cloudProfile = userSnapshot.exists() ? extractCloudProfileObject(userSnapshot.val()) : null;
         if (cloudProfile && typeof cloudProfile === "object") {
-          mergeCloudProfileIntoLocal(cloudProfile);
+          mergeCloudProfileIntoLocal(cloudProfile, true);
         } else {
           await window.MasterSabbaRTDB?.syncFullProfile?.();
         }
@@ -3223,7 +3263,8 @@ TOURNAMENT</div>
         console.warn("Lettura profilo Firebase non riuscita:", err);
       }
       attachUserProfileListener(firebaseUser.uid);
-      saveState();
+      localStorage.setItem("mastersabba_hub_state_v1", JSON.stringify(userState));
+      updateAllUI();
       renderProfileView();
     } else {
       detachUserProfileListener();
@@ -3242,6 +3283,7 @@ TOURNAMENT</div>
     window.onMasterSabbaFirebaseReady();
   }
 </script>
+
 <script>
   const GAMES_CATALOG = [
     { id: "master-key", title: "Free the Key", cat: "riflessi", img: "Image/free-the-key.png", url: "https://mastersabba.github.io/MasterKey/", desc: "Digita i codici d'accesso a tempo record per sbloccare i varchi di sicurezza prima che scada il conto alla rovescia." },
@@ -3941,11 +3983,13 @@ TOURNAMENT</div>
     checkReferralMilestone();
     localStorage.setItem("mastersabba_hub_state_v1", JSON.stringify(userState));
     updateAllUI();
-    syncLeaderboardFirebase(syncGameObj).then(() => {
-      if (document.getElementById("view-leaderboard")?.classList.contains("active")) {
-        refreshLeaderboardData(false);
-      }
-    }).catch(() => {});
+    if (!isApplyingCloudSnapshot) {
+      syncLeaderboardFirebase(syncGameObj).then(() => {
+        if (document.getElementById("view-leaderboard")?.classList.contains("active")) {
+          refreshLeaderboardData(false);
+        }
+      }).catch(() => {});
+    }
   }
 
   function getActiveMultiplier() {
@@ -4297,6 +4341,7 @@ TOURNAMENT</div>
   async function refreshLeaderboardData(showFeedbackToast = false) {
     populateGameLeaderboardDropdown();
     const myName = userState.username || "Guest";
+    const myUid = currentFirebaseUser?.uid || "";
     const pill = document.getElementById("lbActiveUserPill");
     if (pill) pill.textContent = `Giocatore: ${myName}`;
 
@@ -4336,18 +4381,23 @@ TOURNAMENT</div>
     sourceRows.forEach((row) => {
       const key = String(row.username || "").toLowerCase();
       if (!key) return;
-      const isMe = key === myName.toLowerCase();
+      const matchesMeByUid = Boolean(myUid && row.uid && row.uid === myUid);
+      const matchesMeByName = !myUid && key === myName.toLowerCase();
+      const isMe = matchesMeByUid || matchesMeByName;
       mergedMap.set(key, {
-        username: isMe ? myName : row.username,
-        xp: isMe ? (Number(userState.xp) || 0) : (Number(row.xp) || 0),
+        username: row.username || myName,
+        xp: Number(row.xp) || 0,
         isCurrentUser: isMe
       });
     });
-    mergedMap.set(myName.toLowerCase(), {
-      username: myName,
-      xp: Number(userState.xp) || 0,
-      isCurrentUser: true
-    });
+
+    if (!Array.from(mergedMap.values()).some((r) => r.isCurrentUser)) {
+      mergedMap.set(myName.toLowerCase(), {
+        username: myName,
+        xp: Number(userState.xp) || 0,
+        isCurrentUser: true
+      });
+    }
 
     const mergedGeneral = Array.from(mergedMap.values());
     mergedGeneral.sort((a, b) => (Number(b.xp) || 0) - (Number(a.xp) || 0));
@@ -4396,6 +4446,7 @@ TOURNAMENT</div>
     const selectedGameId = selEl?.value || "__ALL__";
     const filterText = (document.getElementById("lbGameSearchInput")?.value || "").trim().toLowerCase();
     const myName = userState.username || "Guest";
+    const myUid = currentFirebaseUser?.uid || "";
     const mirror = readLocalMirror();
 
     const filteredGames = GAMES_CATALOG.filter((g) => {
@@ -4421,28 +4472,32 @@ TOURNAMENT</div>
     const cardsHtml = [];
 
     for (const gameObj of filteredGames) {
+      const safeTitle = String(gameObj.title || "item").replace(/[.#$[\]/]/g, "_");
       if (allUsersSnap && allUsersSnap.exists()) {
-        const safeTitle = sanitizeFirebaseFieldKey(gameObj.title);
         const rows = [];
         allUsersSnap.forEach((child) => {
-          const rootVal = child.val() || {};
-          const profile = rootVal.arcadeProfile || rootVal;
+          const uidKey = child.key;
+          const profile = extractCloudProfileObject(child.val() || {}) || {};
           const name = String(profile.username || profile.displayName || "").trim();
           if (!name) return;
+          const bestMap = profile.bestScoresPerGame || {};
+          const winsMap = profile.winsPerGame || {};
+          const playsMap = profile.playsPerGame || {};
           const score = Math.max(
-            Number(profile.bestScoresPerGame?.[gameObj.title]) || 0,
-            Number(profile.bestScoresPerGame?.[safeTitle]) || 0,
-            Number(profile.bestScoresPerGame?.[gameObj.id]) || 0,
-            (Number(profile.winsPerGame?.[gameObj.title]) || 0) * 80,
-            (Number(profile.playsPerGame?.[gameObj.title]) || 0) * 50
+            Number(bestMap[gameObj.title]) || 0,
+            Number(bestMap[safeTitle]) || 0,
+            Number(bestMap[gameObj.id]) || 0,
+            (Number(winsMap[gameObj.title] ?? winsMap[safeTitle] ?? winsMap[gameObj.id]) || 0) * 80,
+            (Number(playsMap[gameObj.title] ?? playsMap[safeTitle] ?? playsMap[gameObj.id]) || 0) * 50
           );
-          if (score > 0) rows.push({ name, score });
+          if (score > 0) rows.push({ uid: uidKey, name, score });
         });
         cachedCloudByGame[gameObj.id] = rows;
       }
 
       const myScore = Math.max(
         Number(userState.bestScoresPerGame?.[gameObj.title]) || 0,
+        Number(userState.bestScoresPerGame?.[safeTitle]) || 0,
         (Number(userState.winsPerGame?.[gameObj.title]) || 0) * 80,
         (Number(userState.playsPerGame?.[gameObj.title]) || 0) * 50
       );
@@ -4455,15 +4510,15 @@ TOURNAMENT</div>
       baseRows.forEach((r) => {
         const k = String(r.name || "").toLowerCase();
         if (!k) return;
-        const isMe = k === myName.toLowerCase();
+        const isMe = (myUid && r.uid && r.uid === myUid) || (!myUid && k === myName.toLowerCase());
         rowMap.set(k, {
-          name: isMe ? myName : r.name,
-          score: isMe ? myScore : (Number(r.score) || 0),
+          name: r.name || myName,
+          score: Number(r.score) || 0,
           isMe
         });
       });
 
-      if (myScore > 0 || rowMap.size === 0) {
+      if (!Array.from(rowMap.values()).some((r) => r.isMe) && (myScore > 0 || rowMap.size === 0)) {
         rowMap.set(myName.toLowerCase(), {
           name: myName,
           score: myScore,

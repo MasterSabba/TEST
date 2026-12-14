@@ -2682,7 +2682,7 @@ TOURNAMENT</div>
 </div>
 
 <div class="toast-banner" id="toastBanner"></div>
-<!-- Firebase compat: sincronizzazione completa in tempo reale -->
+
 <script>
   const initializeApp = (config) => firebase.apps.length ? firebase.app() : firebase.initializeApp(config);
   const getAnalytics = () => null;
@@ -2715,6 +2715,10 @@ TOURNAMENT</div>
 
   const db = getDatabase(app);
   const auth = firebase.auth();
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch((err) => {
+    console.warn("Impossibile impostare la persistenza Auth locale:", err);
+  });
+
   let currentFirebaseUser = null;
   let resolveFirebaseAuthReady;
   window.firebaseAuthReady = new Promise((resolve) => { resolveFirebaseAuthReady = resolve; });
@@ -2744,6 +2748,14 @@ TOURNAMENT</div>
   function getGameByIdOrTitle(gameIdOrTitle) {
     if (typeof GAMES_CATALOG === "undefined" || !Array.isArray(GAMES_CATALOG)) return null;
     return GAMES_CATALOG.find((g) => g.id === gameIdOrTitle || g.title === gameIdOrTitle) || null;
+  }
+
+  function extractCloudProfileObject(rootVal) {
+    if (!rootVal || typeof rootVal !== "object") return null;
+    if (rootVal.arcadeProfile && typeof rootVal.arcadeProfile === "object") {
+      return { ...rootVal, ...rootVal.arcadeProfile };
+    }
+    return rootVal;
   }
 
   function buildFullCloudProfilePayload() {
@@ -2824,7 +2836,9 @@ TOURNAMENT</div>
         ...userState,
         loggedIn: true,
         email: cloudProfile.email || userState.email || "",
-        username: cloudProfile.username && cloudProfile.username !== "Guest" ? cloudProfile.username : userState.username,
+        username: (cloudProfile.username && cloudProfile.username !== "Guest")
+          ? cloudProfile.username
+          : (cloudProfile.displayName || userState.username),
         avatar: cloudProfile.avatar || userState.avatar,
         xp: Math.max(Number(userState.xp) || 0, Number(cloudProfile.xp) || 0),
         gamesPlayed: Math.max(Number(userState.gamesPlayed) || 0, Number(cloudProfile.gamesPlayed) || 0),
@@ -2860,6 +2874,9 @@ TOURNAMENT</div>
       if (document.getElementById("view-profile")?.classList.contains("active")) {
         renderProfileView();
       }
+      if (document.getElementById("view-leaderboard")?.classList.contains("active")) {
+        refreshLeaderboardData(false);
+      }
       return true;
     } finally {
       isApplyingCloudSnapshot = false;
@@ -2872,12 +2889,12 @@ TOURNAMENT</div>
   function attachUserProfileListener(uid) {
     detachUserProfileListener();
     if (!uid) return;
-    userProfileRef = ref(db, `users/${uid}/arcadeProfile`);
+    userProfileRef = ref(db, `users/${uid}`);
     userProfileListener = (snap) => {
       if (!snap.exists()) return;
-      const val = snap.val();
-      if (val && typeof val === "object") {
-        mergeCloudProfileIntoLocal(val);
+      const profile = extractCloudProfileObject(snap.val());
+      if (profile && typeof profile === "object") {
+        mergeCloudProfileIntoLocal(profile);
       }
     };
     onValue(userProfileRef, userProfileListener, (err) => {
@@ -2931,6 +2948,19 @@ TOURNAMENT</div>
       try {
         const payload = buildFullCloudProfilePayload();
         await set(ref(db, `users/${uid}/arcadeProfile`), payload);
+        await update(ref(db, `users/${uid}`), {
+          username: payload.username,
+          avatar: payload.avatar,
+          xp: payload.xp,
+          level: payload.level,
+          gamesPlayed: payload.gamesPlayed,
+          tourneyPlays: payload.tourneyPlays,
+          winsPerGame: payload.winsPerGame,
+          playsPerGame: payload.playsPerGame,
+          bestScoresPerGame: payload.bestScoresPerGame,
+          achievements: payload.achievements,
+          updatedAt: payload.updatedAt
+        });
         rtdbError = false;
         emitConnectionState();
         return true;
@@ -2952,24 +2982,32 @@ TOURNAMENT</div>
       const uid = String(currentFirebaseUser.uid);
       const safeTitle = sanitizeFirebaseFieldKey(gameTitle || gameId);
       const numericScore = Number(score) || 0;
+      const nowTs = Date.now();
       try {
         await update(ref(db, `users/${uid}/arcadeProfile/bestScoresPerGame`), {
           [safeTitle]: numericScore
         });
         await update(ref(db, `users/${uid}/arcadeProfile`), {
           username: String(playerName),
-          updatedAt: Date.now()
+          updatedAt: nowTs
+        });
+        await update(ref(db, `users/${uid}/bestScoresPerGame`), {
+          [safeTitle]: numericScore
+        });
+        await update(ref(db, `users/${uid}`), {
+          username: String(playerName),
+          updatedAt: nowTs
         });
 
         if (numericScore > 0) {
-          const eventId = `${uid}_${sanitizeKey(gameId)}_${Date.now()}`;
+          const eventId = `${uid}_${sanitizeKey(gameId)}_${nowTs}`;
           await set(ref(db, `scoreEvents/${eventId}`), {
             uid,
             gameId: String(gameId),
             gameTitle: String(gameTitle || gameId),
             username: String(playerName),
             score: numericScore,
-            createdAt: Date.now()
+            createdAt: nowTs
           });
         }
 
@@ -2992,8 +3030,7 @@ TOURNAMENT</div>
         if (!snap.exists()) return [];
         const rows = [];
         snap.forEach((child) => {
-          const rootVal = child.val() || {};
-          const profile = rootVal.arcadeProfile || rootVal;
+          const profile = extractCloudProfileObject(child.val() || {}) || {};
           const username = String(profile.username || profile.displayName || "").trim();
           const xp = Number(profile.xp) || 0;
           if (username && xp > 0) {
@@ -3025,8 +3062,7 @@ TOURNAMENT</div>
         if (!snap.exists()) return [];
         const rows = [];
         snap.forEach((child) => {
-          const rootVal = child.val() || {};
-          const profile = rootVal.arcadeProfile || rootVal;
+          const profile = extractCloudProfileObject(child.val() || {}) || {};
           const name = String(profile.username || profile.displayName || "").trim();
           if (!name) return;
           const score = Math.max(
@@ -3083,7 +3119,7 @@ TOURNAMENT</div>
         const updates = [];
         snap.forEach((child) => {
           const uid = child.key;
-          updates.push(update(ref(db, `users/${uid}/arcadeProfile`), {
+          const resetObj = {
             xp: 0,
             level: 1,
             gamesPlayed: 0,
@@ -3092,7 +3128,9 @@ TOURNAMENT</div>
             playsPerGame: {},
             bestScoresPerGame: {},
             updatedAt: Date.now()
-          }));
+          };
+          updates.push(update(ref(db, `users/${uid}/arcadeProfile`), resetObj));
+          updates.push(update(ref(db, `users/${uid}`), resetObj));
         });
         await Promise.all(updates);
         return true;
@@ -3174,10 +3212,12 @@ TOURNAMENT</div>
       }
       try {
         localStorage.setItem("mastersabba_firebase_uid", firebaseUser.uid);
-        const cloudSnapshot = await db.ref(`users/${firebaseUser.uid}/arcadeProfile`).once("value");
-        const cloudProfile = cloudSnapshot.val();
+        const userSnapshot = await get(ref(db, `users/${firebaseUser.uid}`));
+        const cloudProfile = userSnapshot.exists() ? extractCloudProfileObject(userSnapshot.val()) : null;
         if (cloudProfile && typeof cloudProfile === "object") {
           mergeCloudProfileIntoLocal(cloudProfile);
+        } else {
+          await window.MasterSabbaRTDB?.syncFullProfile?.();
         }
       } catch (err) {
         console.warn("Lettura profilo Firebase non riuscita:", err);
@@ -4431,10 +4471,10 @@ TOURNAMENT</div>
         });
       }
 
-     const sortedRows = Array.from(rowMap.values())
+      const sortedRows = Array.from(rowMap.values())
         .filter((r) => r.score > 0 || r.isMe)
         .sort((a, b) => b.score - a.score)
-        .slice(0, 3);   
+        .slice(0, 3);
 
       const isHighlighted = selectedGameId === gameObj.id;
 

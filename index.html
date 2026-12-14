@@ -3044,14 +3044,39 @@ TOURNAMENT</div>
   }
 
   /* ==================== FIREBASE REALTIME DB SYNC ==================== */
+  function extractCloudXp(obj) {
+    if (!obj || typeof obj !== "object") return 0;
+    return Math.max(
+      Number(obj.xp) || 0,
+      Number(obj.totalXp) || 0,
+      Number(obj.points) || 0,
+      Number(obj.score) || 0
+    );
+  }
+
+  function extractCloudUsername(obj, fallbackEmail = "") {
+    if (obj && typeof obj === "object") {
+      const candidate = obj.username || obj.gamerTag || obj.displayName || obj.name || obj.nick;
+      if (candidate && String(candidate).trim() && String(candidate).trim().toLowerCase() !== "guest") {
+        return String(candidate).trim();
+      }
+    }
+    if (fallbackEmail && fallbackEmail.includes("@")) {
+      return fallbackEmail.split("@")[0];
+    }
+    return "Player";
+  }
+
   function buildCloudProfilePayload() {
     const info = getLevelInfo(userState.xp, userState.loggedIn);
+    const totalWins = Object.values(userState.winsPerGame || {}).reduce((a, b) => a + (Number(b) || 0), 0);
     return {
       username: userState.username || "Player",
       email: userState.email || "",
       xp: Math.max(0, Number(userState.xp) || 0),
       level: info.level,
       rank: info.rank,
+      wins: totalWins,
       gamesPlayed: Math.max(0, Number(userState.gamesPlayed) || 0),
       winsPerGame: userState.winsPerGame || {},
       playsPerGame: userState.playsPerGame || {},
@@ -3076,7 +3101,6 @@ TOURNAMENT</div>
     if (!firebaseDb || !uid || !userState.loggedIn || cloudHydrationPending) return;
     normalizeStatsConsistency(userState);
     const payload = buildCloudProfilePayload();
-    const totalWins = Object.values(payload.winsPerGame).reduce((a, b) => a + (Number(b) || 0), 0);
 
     firebaseDb.ref(`users/${uid}`).update(payload).catch((err) => {
       console.warn("Errore sync profilo Firebase:", err);
@@ -3088,7 +3112,7 @@ TOURNAMENT</div>
       xp: payload.xp,
       level: payload.level,
       rank: payload.rank,
-      wins: totalWins,
+      wins: payload.wins,
       gamesPlayed: payload.gamesPlayed,
       avatarType: payload.avatarType,
       avatarValue: payload.avatarValue,
@@ -3138,41 +3162,82 @@ TOURNAMENT</div>
     return out;
   }
 
+  function rebuildLeaderboardsFromUsersNode(usersMap) {
+    if (!usersMap || typeof usersMap !== "object") {
+      cachedGeneralLeaderboard = [];
+      cachedPerGameLeaderboard = {};
+      return;
+    }
+
+    const generalList = [];
+    const perGameAcc = {};
+
+    Object.entries(usersMap).forEach(([uid, uData]) => {
+      if (!uData || typeof uData !== "object") return;
+      const xpVal = extractCloudXp(uData);
+      const uName = extractCloudUsername(uData, uData.email || "");
+      const info = getLevelInfo(xpVal, true);
+
+      generalList.push({
+        uid,
+        username: uName,
+        xp: xpVal,
+        level: Number(uData.level) || info.level,
+        rank: uData.rank || info.rank
+      });
+
+      const bestMap = uData.bestScores || uData.highScores || {};
+      const winsMap = uData.winsPerGame || {};
+      const playsMap = uData.playsPerGame || {};
+
+      GAMES.forEach((g) => {
+        const safeKey = sanitizeFirebaseKey(g.id);
+        const best = Number(bestMap[g.id]) || 0;
+        const wins = Number(winsMap[g.id]) || 0;
+        const plays = Number(playsMap[g.id]) || 0;
+        if (best > 0 || wins > 0 || plays > 0) {
+          if (!perGameAcc[safeKey]) perGameAcc[safeKey] = {};
+          perGameAcc[safeKey][uid] = {
+            uid,
+            gameId: g.id,
+            username: uName,
+            bestScore: best,
+            wins,
+            plays
+          };
+        }
+      });
+    });
+
+    generalList.sort((a, b) => (Number(b.xp) || 0) - (Number(a.xp) || 0));
+    cachedGeneralLeaderboard = generalList;
+    cachedPerGameLeaderboard = perGameAcc;
+  }
+
   async function hydrateAccountFromFirebase(authUser, preferredDisplayName = "") {
     if (!firebaseDb || !authUser) return;
     cloudHydrationPending = true;
     const uid = authUser.uid;
     try {
-      const [userSnap, lbSnap] = await Promise.all([
-        firebaseDb.ref(`users/${uid}`).once("value"),
-        firebaseDb.ref(`leaderboards/general/${uid}`).once("value")
-      ]);
-
+      const userSnap = await firebaseDb.ref(`users/${uid}`).once("value");
       const cloudProfile = userSnap.val() || {};
-      const cloudLb = lbSnap.val() || {};
-      const hasExistingCloudData = Boolean(userSnap.exists() || lbSnap.exists());
+      const hasExistingCloudData = userSnap.exists();
 
-      const cloudXp = Math.max(Number(cloudProfile.xp) || 0, Number(cloudLb.xp) || 0);
+      const cloudXp = extractCloudXp(cloudProfile);
       const localXp = Number(userState.xp) || 0;
 
-      // Se l'account esiste già su Firebase, i suoi dati cloud hanno la precedenza assoluta
-      // (evita di sovrascrivere un account esistente con dati Guest o residui).
       if (hasExistingCloudData) {
         userState.xp = Math.max(cloudXp, localXp);
-        userState.username =
-          preferredDisplayName ||
-          cloudProfile.username ||
-          cloudLb.username ||
-          authUser.displayName ||
-          (authUser.email ? authUser.email.split("@")[0] : "Player");
+        userState.username = preferredDisplayName || extractCloudUsername(cloudProfile, authUser.email || "");
         userState.winsPerGame = mergeMapsTakingMax(userState.winsPerGame, cloudProfile.winsPerGame);
         userState.playsPerGame = mergeMapsTakingMax(userState.playsPerGame, cloudProfile.playsPerGame);
-        userState.bestScores = mergeMapsTakingMax(userState.bestScores, cloudProfile.bestScores);
+        userState.bestScores = mergeMapsTakingMax(userState.bestScores, cloudProfile.bestScores || cloudProfile.highScores);
         userState.minutesPerGame = mergeMapsTakingMax(userState.minutesPerGame, cloudProfile.minutesPerGame);
         userState.ratings = { ...(cloudProfile.ratings || {}), ...(userState.ratings || {}) };
         userState.gamesPlayed = Math.max(
           Number(cloudProfile.gamesPlayed) || 0,
-          Number(cloudLb.gamesPlayed) || 0,
+          Number(cloudProfile.totalGames) || 0,
+          Number(cloudProfile.wins) || 0,
           Number(userState.gamesPlayed) || 0
         );
         const mergedInv = new Set([
@@ -3185,6 +3250,9 @@ TOURNAMENT</div>
         if (cloudProfile.avatarType && cloudProfile.avatarValue) {
           userState.avatarType = cloudProfile.avatarType;
           userState.avatarValue = cloudProfile.avatarValue;
+        } else if (cloudProfile.avatar && typeof cloudProfile.avatar === "string") {
+          userState.avatarType = cloudProfile.avatar.startsWith("http") || cloudProfile.avatar.startsWith("data:") || cloudProfile.avatar.startsWith("Image/") ? "image" : "emoji";
+          userState.avatarValue = cloudProfile.avatar;
         }
         if (cloudProfile.referralCode) userState.referralCode = cloudProfile.referralCode;
         if (cloudProfile.referredByCode) userState.referredByCode = cloudProfile.referredByCode;
@@ -3198,7 +3266,6 @@ TOURNAMENT</div>
           ...(userState.unlockedAchievements || {})
         };
       } else {
-        // Primo accesso assoluto di questo account: mantiene gli eventuali XP guadagnati da Guest
         userState.username =
           preferredDisplayName ||
           authUser.displayName ||
@@ -3218,7 +3285,7 @@ TOURNAMENT</div>
       console.warn("Errore lettura profilo Firebase:", err);
       userState.loggedIn = true;
       userState.email = authUser.email || "";
-      if (preferredDisplayName) userState.username = preferredDisplayName;
+      userState.username = preferredDisplayName || authUser.displayName || (authUser.email ? authUser.email.split("@")[0] : "Player");
     } finally {
       cloudHydrationPending = false;
       saveState(false);
@@ -3248,16 +3315,9 @@ TOURNAMENT</div>
       }
     });
 
-    firebaseDb.ref("leaderboards/general").on("value", (snap) => {
-      const val = snap.val() || {};
-      cachedGeneralLeaderboard = Object.values(val)
-        .filter((item) => item && item.username)
-        .sort((a, b) => (Number(b.xp) || 0) - (Number(a.xp) || 0));
+    firebaseDb.ref("users").on("value", (snap) => {
+      rebuildLeaderboardsFromUsersNode(snap.val() || {});
       renderLeaderboards();
-    });
-
-    firebaseDb.ref("leaderboards/perGame").on("value", (snap) => {
-      cachedPerGameLeaderboard = snap.val() || {};
       renderGameSpecificLeaderboard();
     });
 
@@ -3272,7 +3332,6 @@ TOURNAMENT</div>
       renderBroadcastBanner();
     });
   }
-
   /* ==================== AUTENTICAZIONE (LOGIN / REGISTRAZIONE / LOGOUT) ==================== */
   function toggleGuestProfileMode() {
     guestAuthIsRegister = !guestAuthIsRegister;
@@ -4073,20 +4132,13 @@ TOURNAMENT</div>
     if (mode === "per_game") renderGameSpecificLeaderboard();
   }
 
-  function refreshLeaderboardData(notifyUser = false) {
+ function refreshLeaderboardData(notifyUser = false) {
     if (!firebaseDb) return;
     if (userState.loggedIn && currentAuthUser && !cloudHydrationPending) {
       syncProfileToFirebase(currentAuthUser.uid);
     }
-    Promise.all([
-      firebaseDb.ref("leaderboards/general").once("value"),
-      firebaseDb.ref("leaderboards/perGame").once("value")
-    ]).then(([genSnap, gameSnap]) => {
-      const genVal = genSnap.val() || {};
-      cachedGeneralLeaderboard = Object.values(genVal)
-        .filter((x) => x && x.username)
-        .sort((a, b) => (Number(b.xp) || 0) - (Number(a.xp) || 0));
-      cachedPerGameLeaderboard = gameSnap.val() || {};
+    firebaseDb.ref("users").once("value").then((snap) => {
+      rebuildLeaderboardsFromUsersNode(snap.val() || {});
       renderLeaderboards();
       renderGameSpecificLeaderboard();
       if (notifyUser) showToast("Classifica sincronizzata con Firebase!");
@@ -4094,7 +4146,7 @@ TOURNAMENT</div>
       if (notifyUser) showToast("Impossibile aggiornare la classifica.");
     });
   }
-
+  
   function renderLeaderboards() {
     const listEl = document.getElementById("globalLeaderboardList");
     const champNameEl = document.getElementById("fullLbChampion");

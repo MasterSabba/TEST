@@ -2088,6 +2088,7 @@ TOURNAMENT</div>
       </div>
     </section>
 
+    
     <!-- ==================== VIEW 6: PROFILO ==================== -->
     <section class="view-section" id="view-profile">
       <div class="profile-centered-shell">
@@ -4184,6 +4185,52 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
     }
   });
 })();
+
+// 1. Carica i social già riscattati dal localStorage
+let claimedSocials = JSON.parse(localStorage.getItem('arcade_claimed_socials') || '[]');
+
+function claimSocialPoints(socialId, points, btnElement, url) {
+  // Apri comunque il link social se presente
+  if (url) window.open(url, '_blank');
+
+  // Se è già stato riscattato, fermati qui e non dare altri punti
+  if (claimedSocials.includes(socialId)) {
+    return;
+  }
+
+  // Aggiungi i punti (usa la tua funzione/variabile esistente per i punti)
+  addPoints(points);
+
+  // Salva il social come riscattato
+  claimedSocials.push(socialId);
+  localStorage.setItem('arcade_claimed_socials', JSON.stringify(claimedSocials));
+
+  // Disabilita visivamente il pulsante
+  markButtonAsClaimed(btnElement);
+}
+
+function markButtonAsClaimed(btn) {
+  if (!btn) return;
+  btn.disabled = true;
+  btn.textContent = 'RISCATTATO ✓';
+  btn.style.opacity = '0.5';
+  btn.style.cursor = 'not-allowed';
+  btn.style.pointerEvents = 'none';
+}
+
+// 2. Al caricamento della pagina, disabilita subito i pulsanti già riscattati
+function initSocialButtons() {
+  document.querySelectorAll('[data-social]').forEach(btn => {
+    const id = btn.getAttribute('data-social');
+    if (claimedSocials.includes(id)) {
+      markButtonAsClaimed(btn);
+    }
+  });
+}
+
+// Chiama questa funzione all'avvio
+initSocialButtons();
+
 </script>
 </body>
 </html>

@@ -1285,6 +1285,45 @@
   .bot-quick-btn, .bot-segnala-btn { padding: 5px 9px; font-size: 0.7rem; white-space: nowrap; }
   .bot-chat-input-group { display: flex; gap: 7px; padding: 10px 12px; border-top: 1px solid var(--border-subtle); }
 
+  /* Bordo oro ed etichetta per la card del Torneo */
+  .game-card.is-tournament {
+    border: 2px solid #f59e0b;
+    box-shadow: 0 0 24px rgba(245, 158, 11, 0.45), inset 0 0 12px rgba(251, 191, 36, 0.15);
+  }
+  .tourney-card-ribbon {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #100c05;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Griglia e card degli Achievement nella schermata Profilo */
+  .achievements-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .profile-ach-card {
+    background: var(--bg-card-soft);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    opacity: 0.5;
+  }
+  .profile-ach-card.unlocked {
+    opacity: 1;
+    border-color: var(--accent-green);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+  }
+
   /* ==================== MODALS & RUOTA FORTUNA ==================== */
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(4, 2, 12, 0.78); backdrop-filter: blur(6px);
@@ -2259,17 +2298,6 @@ TOURNAMENT</div>
 
           <div class="setting-tile">
             <div class="setting-tile-info">
-              <h4 data-i18n="set_lang_h">🌐 Lingua Interfaccia</h4>
-              <p data-i18n="set_lang_p">Cambia la lingua dei menu e delle etichette.</p>
-            </div>
-            <select class="ui-select" id="languageSelect" onchange="changeLanguage(this.value)">
-              <option value="it">Italiano (IT)</option>
-              <option value="en">English (EN)</option>
-            </select>
-          </div>
-
-          <div class="setting-tile">
-            <div class="setting-tile-info">
               <h4 data-i18n="set_glow_h">✨ Bagliore LED &amp; Neon</h4>
               <p data-i18n="set_glow_p">Attiva o disattiva gli effetti luminosi sui pannelli e sui pulsanti.</p>
             </div>
@@ -2475,10 +2503,9 @@ TOURNAMENT</div>
     </div>
   </div>
 </div>
-
 <script>
 (() => {
-  /* ==================== 1. CONFIGURAZIONE FIREBASE (da html3) ==================== */
+  /* ==================== 1. CONFIGURAZIONE FIREBASE ==================== */
   const firebaseConfig = {
     apiKey: "AIzaSyBxZQF5OO5-znaipaPYeFcjOARjFXO1_gc",
     authDomain: "mastersabba-games.firebaseapp.com",
@@ -2548,9 +2575,9 @@ TOURNAMENT</div>
   };
 
   const VOTE_CANDIDATES = [
-    { id: "cyber_pong", title: "Cyber Pong 2099", tag: "Riflessi · 1vs1", desc: "Sfida arcade al neon con potenziamenti magnetici e fisica accelerata." },
-    { id: "memory_matrix", title: "Memory Matrix", tag: "Puzzle · Logica", desc: "Sequenze visive e sonore crescenti per allenare la memoria fotografica." },
-    { id: "escape_terminal", title: "Escape Terminal", tag: "Investigazione", desc: "Fuggi da un server compromesso risolvendo enigmi crittografici a tempo." }
+    { id: "briscola", title: "Briscola", tag: "Carte · 1vs1", desc: "Il grande classico delle carte italiane con sfide veloci contro AI o amici." },
+    { id: "battaglia_navale", title: "Battaglia Navale", tag: "Strategia · 1vs1", desc: "Posiziona la tua flotta sulla griglia e affonda le navi avversarie a colpi di radar." },
+    { id: "forza_4", title: "Forza 4", tag: "Logica · 1vs1", desc: "Allinea quattro gettoni in verticale, orizzontale o diagonale prima del tuo sfidante." }
   ];
 
   const SHOP_ITEMS = [
@@ -2564,6 +2591,14 @@ TOURNAMENT</div>
     { id: "theme_synthwave", section: "cosmetics", name: "🌆 Tema Synthwave Sunset", desc: "Colori retro rosa, arancio e viola anni '80.", price: 4500, themeKey: "synthwave" },
     { id: "theme_gold", section: "cosmetics", name: "✨ Tema Solar Gold VIP", desc: "Stile esclusivo oro e nero ad alto contrasto.", price: 6000, themeKey: "gold" },
     { id: "gold_frame", section: "cosmetics", name: "👑 Cornice Avatar Dorata", desc: "Illumina il tuo avatar nel profilo con un bordo dorato.", price: 5000 }
+  ];
+
+  const ACHIEVEMENTS_META = [
+    { k: "firstPlay", name: "MARATONA 25", desc: "25+ partite giocate", xp: "+600 XP" },
+    { k: "firstVote", name: "CRITICO 10", desc: "Vota 10 giochi diversi", xp: "+500 XP" },
+    { k: "tourneyAce", name: "ARENA MASTER", desc: "10+ partite torneo", xp: "+800 XP" },
+    { k: "customProfile", name: "COLLEZIONISTA", desc: "3+ sblocchi nello shop", xp: "+1.000 XP" },
+    { k: "winStreak", name: "LEGGENDA 15", desc: "15+ vittorie totali", xp: "+1.500 XP" }
   ];
 
   const DEFAULT_STATE = {
@@ -2591,7 +2626,7 @@ TOURNAMENT</div>
     wheelSpinsToday: 0,
     redeemedCodes: {},
     achievements: { firstPlay: false, firstVote: false, tourneyAce: false, customProfile: false, winStreak: false },
-    dailyMissions: { date: "", tier: 1, plays: 0, wins: 0, uniqueGames: [], votes: 0, claimed: {} },
+    dailyMissions: { date: "", tier: 1, plays: 0, wins: 0, uniqueGames: [], votes: 0, claimed: {}, variants: {} },
     referralCode: "",
     referredBy: "",
     referralsQualified: 0,
@@ -2602,7 +2637,6 @@ TOURNAMENT</div>
 
   const DEFAULT_PREFS = {
     theme: "default",
-    lang: "it",
     ledGlow: true,
     sfx: true,
     reduceMotion: false,
@@ -2628,7 +2662,7 @@ TOURNAMENT</div>
   let brandClickCount = 0;
   let guestPopupShown = false;
 
-  /* ==================== 3. UTILITY & STATO ==================== */
+  /* ==================== 3. UTILITY, LIVELLI & STATO ==================== */
   function safeJsonParse(str) {
     try { return str ? JSON.parse(str) : null; } catch { return null; }
   }
@@ -2669,8 +2703,9 @@ TOURNAMENT</div>
       readAnnouncements: src.readAnnouncements || {}
     };
     if (!merged.referralCode) merged.referralCode = generateReferralCode(merged.username);
+    if (!merged.dailyMissions.variants) merged.dailyMissions.variants = {};
     if (merged.dailyMissions.date !== todayStr()) {
-      merged.dailyMissions = { date: todayStr(), tier: 1, plays: 0, wins: 0, uniqueGames: [], votes: 0, claimed: {} };
+      merged.dailyMissions = { date: todayStr(), tier: 1, plays: 0, wins: 0, uniqueGames: [], votes: 0, claimed: {}, variants: {} };
     }
     return merged;
   }
@@ -2699,19 +2734,34 @@ TOURNAMENT</div>
     el._t = setTimeout(() => el.classList.remove("show"), 3200);
   }
 
+  // Curva livelli progressiva: Livello 1 = 0 XP, Livello 100 = 1.000.000 XP
+  function getXpForLevel(lvl) {
+    if (lvl <= 1) return 0;
+    return Math.round(1000000 * Math.pow((lvl - 1) / 99, 2));
+  }
+
   function getLevelInfo(xp, isLogged) {
-    if (!isLogged) return { level: 0, rank: "Iniziativa", title: "Ospite", currInLvl: 0, nextReq: 350, pct: 0 };
+    if (!isLogged) {
+      return { level: 0, rank: "Iniziativa", title: "Ospite", currInLvl: 0, nextReq: getXpForLevel(2), pct: 0 };
+    }
     const safeXp = Math.max(0, Number(xp) || 0);
-    const level = Math.floor(safeXp / 350) + 1;
-    const currInLvl = safeXp % 350;
-    const pct = Math.min(100, Math.round((currInLvl / 350) * 100));
+    let level = Math.floor(99 * Math.sqrt(safeXp / 1000000)) + 1;
+    while (safeXp >= getXpForLevel(level + 1)) level++;
+    while (level > 1 && safeXp < getXpForLevel(level)) level--;
+
+    const startXp = getXpForLevel(level);
+    const endXp = getXpForLevel(level + 1);
+    const currInLvl = safeXp - startXp;
+    const nextReq = Math.max(1, endXp - startXp);
+    const pct = Math.min(100, Math.round((currInLvl / nextReq) * 100));
+
     let rank = "Iniziativa", title = "Recluta Digitale";
     if (level >= 20) { rank = "Maestria"; title = "Stratega Arcade"; }
     if (level >= 40) { rank = "Élite"; title = "Cyber Campione"; }
     if (level >= 60) { rank = "Leggenda"; title = "Maestro Supremo"; }
     if (level >= 80) { rank = "Mitico"; title = "Signore del Neon"; }
     if (level > 100 || userState.rebirthCount > 0) { rank = "Omniverso"; title = "Asceso Cosmico"; }
-    return { level, rank, title, currInLvl, nextReq: 350, pct };
+    return { level, rank, title, currInLvl, nextReq, pct };
   }
 
   function getActiveXpMultiplier() {
@@ -2724,14 +2774,26 @@ TOURNAMENT</div>
     return mult * lvlBonus * rebirthBonus;
   }
 
-  function addXp(baseAmount, reason = "") {
+  function addXp(baseAmount, reason = "", skipLevelBonus = false) {
     const earned = Math.round(Math.max(0, Number(baseAmount) || 0) * getActiveXpMultiplier());
     if (earned <= 0) return 0;
+
+    const oldLvl = currentUser ? getLevelInfo(userState.xp, true).level : 0;
     userState.xp += earned;
+
+    if (currentUser && !skipLevelBonus) {
+      const newLvl = getLevelInfo(userState.xp, true).level;
+      if (newLvl > oldLvl) {
+        const lvlBonus = (newLvl - oldLvl) * 100; // +100 XP bonus per ogni livello salito
+        userState.xp += lvlBonus;
+        showToast(`🎉 LEVEL UP! Livello ${newLvl} (+${lvlBonus} XP bonus)`);
+      }
+    }
+
     checkAchievements();
     saveState();
     if (reason) showToast(`✨ ${reason} (+${earned.toLocaleString("it-IT")} XP)`);
-    if (!currentUser && !guestPopupShown && userState.xp >= 1050) {
+    if (!currentUser && !guestPopupShown && userState.xp >= getXpForLevel(3)) {
       guestPopupShown = true;
       openModal("registerLevelModal");
     }
@@ -2751,7 +2813,7 @@ TOURNAMENT</div>
     if (!a.winStreak && totalWins >= 15) { a.winStreak = true; userState.xp += 1500; showToast("🏆 Achievement Sbloccato: LEGGENDA 15 (+1.500 XP)"); }
   }
 
-  /* ==================== 4. TORNEO SETTIMANALE & FIREBASE SYNC ==================== */
+  /* ==================== 4. TORNEO SETTIMANALE & TIMER ==================== */
   function getWeekNumber(d = new Date()) {
     const dt = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
     dt.setUTCDate(dt.getUTCDate() + 4 - (dt.getUTCDay() || 7));
@@ -2774,7 +2836,6 @@ TOURNAMENT</div>
 
   function startTimers() {
     setInterval(() => {
-      // Timer Torneo
       const now = new Date();
       const daysUntilSunday = (7 - now.getDay()) % 7;
       const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilSunday, 23, 59, 59);
@@ -2786,7 +2847,6 @@ TOURNAMENT</div>
       const tEl = document.getElementById("tourneyTimer");
       if (tEl) tEl.textContent = `${d}:${h}:${m}:${s}`;
 
-      // Chip Booster Topbar
       const chip = document.getElementById("topbarBoosterChip");
       const chipTxt = document.getElementById("topbarBoosterText");
       const nowMs = Date.now();
@@ -2826,15 +2886,12 @@ TOURNAMENT</div>
     if (viewName === "shop") renderShopView();
     if (viewName === "vote") renderVoteView();
     if (viewName === "announcements") { markAllAnnouncementsRead(); renderAnnouncementsView(); }
-    if (viewName === "profile") renderProfileCharts();
+    if (viewName === "profile") requestAnimationFrame(() => renderProfileCharts());
   };
 
   window.handleSidebarToggle = function () {
-    if (window.innerWidth <= 767) {
-      toggleMobileSidebar();
-    } else {
-      document.getElementById("appSidebar")?.classList.toggle("collapsed");
-    }
+    if (window.innerWidth <= 767) toggleMobileSidebar();
+    else document.getElementById("appSidebar")?.classList.toggle("collapsed");
   };
 
   window.toggleMobileSidebar = function (force) {
@@ -2994,7 +3051,7 @@ TOURNAMENT</div>
     updateAllUI();
   };
 
-  /* ==================== 7. AVVIO GIOCHI & SINCRONIZZAZIONE ==================== */
+  /* ==================== 7. AVVIO GIOCHI (FIX POPUP) ==================== */
   function buildLaunchUrl(baseUrl) {
     const uid = currentUser ? currentUser.uid : "guest";
     const sep = baseUrl.includes("?") ? "&" : "?";
@@ -3019,12 +3076,19 @@ TOURNAMENT</div>
     }
     saveState();
 
-    // Animazione cerchio caricamento 0% -> 100%
+    const targetUrl = buildLaunchUrl(game.url);
+    const gameWin = window.open("about:blank", "_blank");
+
     const overlay = document.getElementById("circleLoadingOverlay");
     const stroke = document.getElementById("loaderCircleStroke");
     const pctEl = document.getElementById("loaderCirclePct");
     const titleEl = document.getElementById("loaderCircleTitle");
-    if (!overlay) { window.open(buildLaunchUrl(game.url), "_blank"); return; }
+
+    if (!overlay) {
+      if (gameWin && !gameWin.closed) gameWin.location.href = targetUrl;
+      else window.location.href = targetUrl;
+      return;
+    }
 
     titleEl.textContent = `Avvio di ${game.title}...`;
     overlay.classList.add("active");
@@ -3037,7 +3101,8 @@ TOURNAMENT</div>
         clearInterval(iv);
         setTimeout(() => {
           overlay.classList.remove("active");
-          window.open(buildLaunchUrl(game.url), "_blank");
+          if (gameWin && !gameWin.closed) gameWin.location.href = targetUrl;
+          else window.location.href = targetUrl;
         }, 180);
       }
     }, 55);
@@ -3086,56 +3151,91 @@ TOURNAMENT</div>
     addXp(Number(p.xp) || 100, `Vittoria su ${gameName}`);
   });
 
-  /* ==================== 8. MISSIONI GIORNALIERE ==================== */
-  const MISSION_TARGETS = { marathon: 5, dominator: 4, explorer: 4, critic: 3, bonus: 8 };
-  const MISSION_REWARDS = { marathon: 250, dominator: 350, explorer: 300, critic: 200, bonus: 800 };
+  /* ==================== 8. MISSIONI GIORNALIERE (SALTA = SOSTITUISCE) ==================== */
+  const MISSION_POOL = {
+    marathon: [
+      { title: "MARATONA", desc: "Gioca 5 partite oggi", stat: "plays", target: 5, reward: 250 },
+      { title: "SCALDATA RAPIDA", desc: "Gioca 3 partite oggi", stat: "plays", target: 3, reward: 180 }
+    ],
+    dominator: [
+      { title: "DOMINATORE", desc: "Vinci 4 partite", stat: "wins", target: 4, reward: 350 },
+      { title: "DOPPIETTA", desc: "Vinci 2 partite", stat: "wins", target: 2, reward: 220 }
+    ],
+    explorer: [
+      { title: "ESPLORATORE", desc: "Prova 4 giochi diversi", stat: "unique", target: 4, reward: 300 },
+      { title: "CURIOSO", desc: "Prova 2 giochi diversi", stat: "unique", target: 2, reward: 180 }
+    ],
+    critic: [
+      { title: "CRITICO", desc: "Vota 3 giochi", stat: "votes", target: 3, reward: 200 },
+      { title: "RECENSORE", desc: "Vota 1 gioco", stat: "votes", target: 1, reward: 120 }
+    ],
+    bonus: [
+      { title: "MISSIONE BONUS VIP", desc: "Gioca 8 partite oggi", stat: "plays", target: 8, reward: 800 }
+    ]
+  };
+
+  function getActiveMission(key) {
+    const dm = userState.dailyMissions;
+    if (!dm.variants) dm.variants = {};
+    const list = MISSION_POOL[key] || [];
+    const idx = dm.variants[key] || 0;
+    return list[idx % list.length];
+  }
 
   function updateMissionsUI() {
     const dm = userState.dailyMissions;
-    const progress = {
-      marathon: dm.plays || 0,
-      dominator: dm.wins || 0,
-      explorer: (dm.uniqueGames || []).length,
-      critic: dm.votes || 0,
-      bonus: dm.plays || 0
+    const stats = {
+      plays: dm.plays || 0,
+      wins: dm.wins || 0,
+      unique: (dm.uniqueGames || []).length,
+      votes: dm.votes || 0
     };
     const hasSkip = !!userState.inventory.mission_skipper;
 
-    Object.keys(MISSION_TARGETS).forEach(k => {
-      const target = MISSION_TARGETS[k];
-      const val = Math.min(progress[k], target);
+    Object.keys(MISSION_POOL).forEach(k => {
+      const m = getActiveMission(k);
+      const val = Math.min(stats[m.stat] || 0, m.target);
       const claimed = !!dm.claimed[k];
+      const titleEl = document.getElementById("m-title-" + k);
+      const descEl = document.getElementById("m-desc-" + k);
       const progEl = document.getElementById("m-prog-" + k);
       const barEl = document.getElementById("m-bar-" + k);
       const btnEl = document.getElementById("m-btn-" + k);
       const skipEl = document.getElementById("m-skip-" + k);
 
-      if (progEl) progEl.textContent = `${val} / ${target}`;
-      if (barEl) barEl.style.width = `${Math.round((val / target) * 100)}%`;
+      if (titleEl) titleEl.textContent = m.title;
+      if (descEl) descEl.textContent = m.desc;
+      if (progEl) progEl.textContent = `${val} / ${m.target}`;
+      if (barEl) barEl.style.width = `${Math.round((val / m.target) * 100)}%`;
       if (btnEl) {
         btnEl.classList.toggle("is-claimed", claimed);
-        btnEl.classList.toggle("ready", !claimed && val >= target);
-        btnEl.disabled = claimed || val < target;
-        btnEl.textContent = claimed ? "RISCATTATA ✓" : (val >= target ? `RISCATTA +${MISSION_REWARDS[k]} XP` : "IN CORSO");
+        btnEl.classList.toggle("ready", !claimed && val >= m.target);
+        btnEl.disabled = claimed || val < m.target;
+        btnEl.textContent = claimed ? "RISCATTATA ✓" : (val >= m.target ? `RISCATTA +${m.reward} XP` : "IN CORSO");
       }
-      if (skipEl) skipEl.style.display = (hasSkip && !claimed && val < target) ? "block" : "none";
+      if (skipEl) skipEl.style.display = (hasSkip && !claimed && val < m.target && MISSION_POOL[k].length > 1) ? "block" : "none";
     });
   }
 
   window.claimDashboardMission = function (key) {
     const dm = userState.dailyMissions;
     if (dm.claimed[key]) return;
+    const m = getActiveMission(key);
     dm.claimed[key] = true;
-    addXp(MISSION_REWARDS[key] || 200, "Missione completata!");
+    addXp(m.reward || 200, "Missione completata!");
   };
 
   window.skipDashboardMission = function (key) {
     if (!userState.inventory.mission_skipper) return;
-    userState.dailyMissions.claimed[key] = true;
-    addXp(Math.round((MISSION_REWARDS[key] || 200) * 0.6), "Missione saltata con Modulo!");
+    const dm = userState.dailyMissions;
+    if (!dm.variants) dm.variants = {};
+    dm.variants[key] = ((dm.variants[key] || 0) + 1) % MISSION_POOL[key].length;
+    dm.claimed[key] = false;
+    saveState();
+    showToast("🔄 Missione sostituita con una nuova sfida!");
   };
 
-  /* ==================== 9. CATALOGO GIOCHI ==================== */
+  /* ==================== 9. CATALOGO GIOCHI (CARD TORNEO ORO) ==================== */
   window.setGameCategory = function (cat, btn) {
     currentGameCategory = cat;
     document.querySelectorAll("#categoryFilterRow .filter-pill-btn").forEach(b => b.classList.remove("active"));
@@ -3166,6 +3266,7 @@ TOURNAMENT</div>
     const grid = document.getElementById("gamesCatalogGrid");
     if (!grid) return;
     const q = (document.getElementById("gamesSearchInput")?.value || "").toLowerCase().trim();
+    const activeTourney = getActiveTournamentGameObj();
     const list = GAMES_CATALOG.filter(g => {
       const matchQ = !q || g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q);
       const matchC = currentGameCategory === "all" || (currentGameCategory === "multiplayer" ? g.multiplayer : g.cat === currentGameCategory);
@@ -3173,11 +3274,13 @@ TOURNAMENT</div>
     });
 
     grid.innerHTML = list.map(g => {
+      const isTourney = g.id === activeTourney.id;
       const rating = userState.ratings[g.id] || 0;
       const starsHtml = [1, 2, 3, 4, 5].map(n => `<button type="button" class="star-btn ${n <= rating ? "active" : ""}" onclick="rateGame('${g.id}', ${n})">★</button>`).join("");
       return `
-        <article class="game-card">
+        <article class="game-card ${isTourney ? "is-tournament" : ""}">
           <div class="game-card-thumb">
+            ${isTourney ? `<span class="tourney-card-ribbon">⚔️ TORNEO ATTIVO</span>` : ""}
             <img src="${g.img}" alt="${g.title}" onerror="smartImgFallback(this, '${g.title}')"/>
           </div>
           <div class="game-card-body">
@@ -3196,11 +3299,11 @@ TOURNAMENT</div>
     }).join("");
   };
 
-  /* ==================== 10. VOTA PROSSIMO & ANNUNCI (FIREBASE) ==================== */
+  /* ==================== 10. VOTA PROSSIMO & ANNUNCI ==================== */
   window.renderVoteView = function () {
     const grid = document.getElementById("voteCandidatesGrid");
     if (!grid) return;
-    const total = Object.values(cachedNextGameVotes).reduce((s, v) => s + (Number(v) || 0), 0) || 1;
+    const total = VOTE_CANDIDATES.reduce((s, c) => s + (Number(cachedNextGameVotes[c.id]) || 0), 0) || 1;
     grid.innerHTML = VOTE_CANDIDATES.map(c => {
       const votes = Number(cachedNextGameVotes[c.id]) || 0;
       const pct = Math.round((votes / total) * 100);
@@ -3305,7 +3408,7 @@ TOURNAMENT</div>
     const start = Math.max(1, info.level - 2);
     let html = "";
     for (let lvl = start; lvl < start + 12; lvl++) {
-      const reqXp = (lvl - 1) * 350;
+      const reqXp = getXpForLevel(lvl);
       const reached = info.level > lvl;
       const curr = info.level === lvl;
       html += `
@@ -3368,6 +3471,7 @@ TOURNAMENT</div>
     listEl.innerHTML = rows.slice(0, 30).map((u, i) => {
       const isMe = u.username.toLowerCase() === myName.toLowerCase();
       const rb = Number(u.rebirthCount) || 0;
+      const lvl = getLevelInfo(Number(u.xp) || 0, true).level;
       const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
       return `
         <div class="lb-row ${isMe ? "is-me" : ""} ${rb > 0 ? "is-rebirth" : ""}">
@@ -3376,7 +3480,7 @@ TOURNAMENT</div>
             <div class="lb-avatar-mini">${u.username.charAt(0).toUpperCase()}</div>
             <div>
               <div class="lb-player-name">${u.username} ${isMe ? "(Tu)" : ""} ${rb > 0 ? `<span class="rb-seal-badge">RB ${rb}</span>` : ""}</div>
-              <div class="lb-player-sub">Lv.${Math.floor((Number(u.xp) || 0) / 350) + 1} · ${u.gamesPlayed || 0} partite</div>
+              <div class="lb-player-sub">Lv.${lvl} · ${u.gamesPlayed || 0} partite</div>
             </div>
           </div>
           <div class="lb-score-val">${(Number(u.xp) || 0).toLocaleString("it-IT")} XP</div>
@@ -3456,7 +3560,6 @@ TOURNAMENT</div>
     document.getElementById("shopCurrentLevelBadge").textContent = `Lv. ${info.level} (${info.rank})`;
     document.getElementById("shopDiscountBadge").style.display = userState.inventory.vip_discount ? "inline-flex" : "none";
 
-    // Rebirth UI
     const rbPct = Math.min(100, Math.round((userState.xp / REBIRTH_XP_REQ) * 100));
     document.getElementById("rebirthStageRoman").textContent = `RB ${userState.rebirthCount}`;
     document.getElementById("rebirthPctLabel").textContent = `${rbPct}%`;
@@ -3672,31 +3775,66 @@ TOURNAMENT</div>
   };
 
   function renderProfileCharts() {
-    const drawSimpleBar = (canvasId, labels, values, color) => {
+    const drawCleanBars = (canvasId, labels, values, color) => {
       const c = document.getElementById(canvasId);
-      if (!c) return;
+      if (!c || !c.parentElement) return;
       const ctx = c.getContext("2d");
-      const w = c.width = c.parentElement.clientWidth || 300;
-      const h = c.height = 180;
+      const w = c.width = Math.max(260, c.parentElement.clientWidth || 300);
+      const h = c.height = 185;
       ctx.clearRect(0, 0, w, h);
+
+      const padTop = 24, padBot = 28, padX = 18;
+      const chartH = h - padTop - padBot;
       const max = Math.max(1, ...values);
-      const barW = Math.max(16, (w - 40) / Math.max(1, values.length) - 10);
+      const count = Math.max(1, values.length);
+      const gap = 12;
+      const barW = Math.min(54, Math.max(18, (w - padX * 2 - gap * (count - 1)) / count));
+      const totalW = count * barW + (count - 1) * gap;
+      const startX = (w - totalW) / 2;
+
+      // Linea di base
+      ctx.strokeStyle = "rgba(168, 85, 247, 0.25)";
+      ctx.beginPath();
+      ctx.moveTo(padX, h - padBot);
+      ctx.lineTo(w - padX, h - padBot);
+      ctx.stroke();
+
       values.forEach((v, i) => {
-        const bh = Math.round((v / max) * (h - 45));
-        const x = 20 + i * (barW + 10);
-        const y = h - 24 - bh;
+        const bh = Math.max(4, Math.round((v / max) * chartH));
+        const x = startX + i * (barW + gap);
+        const y = h - padBot - bh;
+
         ctx.fillStyle = color;
         ctx.fillRect(x, y, barW, bh);
+
+        ctx.fillStyle = "#f5f3ff";
+        ctx.font = "bold 11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(String(v), x + barW / 2, y - 6);
+
         ctx.fillStyle = "#a79ec4";
         ctx.font = "10px Inter, sans-serif";
-        ctx.fillText(String(labels[i]).slice(0, 7), x, h - 8);
+        ctx.fillText(String(labels[i]).slice(0, 8), x + barW / 2, h - 10);
       });
     };
+
     const totalWins = Object.values(userState.winsPerGame).reduce((s, v) => s + (Number(v) || 0), 0);
-    drawSimpleBar("chartWinsDonut", ["Partite", "Vittorie"], [userState.gamesPlayed, totalWins], "#a855f7");
-    drawSimpleBar("chartLevelLine", ["XP/100", "Livello"], [Math.round(userState.xp / 100), getLevelInfo(userState.xp, !!currentUser).level], "#21d9f5");
-    const topGames = GAMES_CATALOG.map(g => ({ n: g.title, p: userState.playsPerGame[g.title] || 0 })).sort((a, b) => b.p - a.p).slice(0, 6);
-    drawSimpleBar("chartGameTimeBar", topGames.map(x => x.n), topGames.map(x => x.p), "#ec4899");
+    const wr = userState.gamesPlayed > 0 ? Math.min(100, Math.round((totalWins / userState.gamesPlayed) * 100)) : 0;
+    const info = getLevelInfo(userState.xp, !!currentUser);
+
+    const wrBadge = document.getElementById("chartWinrateBadge");
+    if (wrBadge) wrBadge.textContent = `Winrate ${wr}%`;
+    const lvlBadge = document.getElementById("chartLevelBadge");
+    if (lvlBadge) lvlBadge.textContent = `Livello ${info.level}`;
+
+    drawCleanBars("chartWinsDonut", ["Partite", "Vittorie"], [userState.gamesPlayed, totalWins], "#a855f7");
+    drawCleanBars("chartLevelLine", ["Livello", "% Pross."], [info.level, info.pct], "#21d9f5");
+
+    const topGames = GAMES_CATALOG
+      .map(g => ({ n: g.title, p: userState.playsPerGame[g.title] || 0 }))
+      .sort((a, b) => b.p - a.p)
+      .slice(0, 6);
+    drawCleanBars("chartGameTimeBar", topGames.map(x => x.n), topGames.map(x => x.p), "#ec4899");
   }
 
   function applyPreferences() {
@@ -3706,7 +3844,6 @@ TOURNAMENT</div>
     document.body.classList.toggle("compact-cards", !!userPrefs.compactCards);
     const setVal = (id, v, prop = "checked") => { const el = document.getElementById(id); if (el) el[prop] = v; };
     setVal("themeSelect", userPrefs.theme, "value");
-    setVal("languageSelect", userPrefs.lang, "value");
     setVal("ledGlowCheckbox", userPrefs.ledGlow);
     setVal("sfxEnabledCheckbox", userPrefs.sfx);
     setVal("reduceMotionCheckbox", userPrefs.reduceMotion);
@@ -3724,7 +3861,6 @@ TOURNAMENT</div>
     savePrefs();
     showToast(`🎨 Tema applicato: ${theme}`);
   };
-  window.changeLanguage = function (lang) { userPrefs.lang = lang; savePrefs(); showToast(`🌐 Lingua: ${lang.toUpperCase()}`); };
   window.toggleLedGlow = function (v) { userPrefs.ledGlow = v; savePrefs(); };
   window.toggleSfxEnabled = function (v) { userPrefs.sfx = v; savePrefs(); };
   window.toggleReduceMotion = function (v) { userPrefs.reduceMotion = v; savePrefs(); };
@@ -3791,7 +3927,7 @@ TOURNAMENT</div>
     inp.value = "";
     const low = txt.toLowerCase();
     let reply = "Puoi accumulare XP giocando, completando le missioni giornaliere o girando la Ruota della Fortuna!";
-    if (low.includes("livell") || low.includes("rank")) reply = "Ogni 350 XP sali di livello. A 1.000.000 XP sblocchi il Sistema Rebirth (+25% XP permanente)!";
+    if (low.includes("livell") || low.includes("rank")) reply = "I livelli sono progressivi fino al Livello 100 (1.000.000 XP) e ogni volta che sali di livello ottieni un bonus XP!";
     else if (low.includes("shop") || low.includes("rebirth")) reply = "Nello Shop trovi Booster 2x/3x, Potenziatori permanenti, Temi e l'Ascensione Rebirth.";
     else if (low.includes("torneo") || low.includes("mission")) reply = `Il torneo attivo questa settimana è ${getActiveTournamentGameObj().title}: ogni partita dà +75 XP bonus!`;
     setTimeout(() => appendBotMsg(reply, "bot"), 250);
@@ -3849,10 +3985,11 @@ TOURNAMENT</div>
     document.getElementById("topbarUsername").textContent = userState.username;
     document.getElementById("topbarRankPill").textContent = `${info.rank} · Lv.${info.level}`;
     document.getElementById("sidebarLevelNum").textContent = info.level;
-    document.getElementById("sidebarXpText").textContent = `${info.currInLvl} / ${info.nextReq} XP`;
+    document.getElementById("sidebarXpText").textContent = `${info.currInLvl.toLocaleString("it-IT")} / ${info.nextReq.toLocaleString("it-IT")} XP`;
     document.getElementById("sidebarXpFill").style.width = `${info.pct}%`;
     renderAvatarInto(document.getElementById("sidebarAvatarBox"), userState.avatar, userState.username);
     renderAvatarInto(document.getElementById("topbarAvatarBtn"), userState.avatar, userState.username);
+    renderAvatarInto(document.getElementById("dashAvatarWrap"), userState.avatar, userState.username);
 
     // Status dots
     ["topbarStatusDot", "profileStatusDot"].forEach(id => {
@@ -3866,6 +4003,18 @@ TOURNAMENT</div>
     if (pStatus) pStatus.textContent = statusTxt;
     const sConn = document.getElementById("settingsConnPill");
     if (sConn) sConn.textContent = statusTxt;
+
+    // Lucchetti temi nelle Impostazioni
+    const themeOpts = [
+      { id: "optThemeMatrix", key: "theme_matrix", label: "Matrix Emerald" },
+      { id: "optThemeSynthwave", key: "theme_synthwave", label: "Synthwave Sunset" },
+      { id: "optThemeGold", key: "theme_gold", label: "Solar Gold VIP" },
+      { id: "optThemeOmniverso", key: "theme_omniverso", label: "Cosmico Omniverso" }
+    ];
+    themeOpts.forEach(t => {
+      const opt = document.getElementById(t.id);
+      if (opt) opt.textContent = userState.inventory[t.key] ? `✅ ${t.label}` : `🔒 ${t.label}`;
+    });
 
     // Hero Torneo
     const tGame = getActiveTournamentGameObj();
@@ -3885,7 +4034,7 @@ TOURNAMENT</div>
     document.getElementById("missionObjRatio").textContent = `${wkScore} / 500 Punti`;
     document.getElementById("missionBestScore").textContent = `${userState.bestScoresPerGame[tGame.title] || 0} pts`;
 
-    // Dashboard Profile Card
+    // Dashboard Profile Card & Gioco Preferito
     document.getElementById("cardUsername").textContent = userState.username;
     document.getElementById("cardRank").textContent = `${info.rank} · Livello ${info.level}`;
     document.getElementById("stXp").textContent = userState.xp.toLocaleString("it-IT");
@@ -3895,7 +4044,18 @@ TOURNAMENT</div>
     document.getElementById("inviteCodeDisplay").textContent = userState.referralCode;
     document.getElementById("inviteCountLabel").textContent = `${userState.referralsQualified || 0} amici qualificati`;
 
-    // Achievements
+    let favGame = GAMES_CATALOG[0];
+    let maxPlays = -1;
+    GAMES_CATALOG.forEach(g => {
+      const p = userState.playsPerGame[g.title] || 0;
+      if (p > maxPlays) { maxPlays = p; favGame = g; }
+    });
+    document.getElementById("cardTopGame").textContent = favGame.title;
+    document.getElementById("cardTopPlays").textContent = `${Math.max(0, maxPlays)} partite`;
+    const topImg = document.getElementById("topPlayedImg");
+    if (topImg) topImg.src = favGame.img;
+
+    // Achievements Dashboard
     ["firstPlay", "firstVote", "tourneyAce", "customProfile", "winStreak"].forEach(k => {
       document.getElementById("ach-" + k)?.classList.toggle("unlocked", !!userState.achievements[k]);
     });
@@ -3908,7 +4068,7 @@ TOURNAMENT</div>
       document.getElementById("fullProfileRank").textContent = `${info.rank} · ${info.title}`;
       document.getElementById("fullProfileLevel").textContent = info.level;
       document.getElementById("fullProfileLevelStat").textContent = info.level;
-      document.getElementById("fullProfileXpProgress").textContent = `${info.currInLvl} / ${info.nextReq} XP`;
+      document.getElementById("fullProfileXpProgress").textContent = `${info.currInLvl.toLocaleString("it-IT")} / ${info.nextReq.toLocaleString("it-IT")} XP`;
       document.getElementById("fullProfileXpBar").style.width = `${info.pct}%`;
       document.getElementById("fullStatTotalXp").textContent = userState.xp.toLocaleString("it-IT");
       document.getElementById("fullStatGames").textContent = userState.gamesPlayed;
@@ -3919,6 +4079,31 @@ TOURNAMENT</div>
       document.getElementById("profileUsernameInput").value = userState.username;
       document.getElementById("fullProfileAvatarFrame").classList.toggle("gold-frame", !!userState.inventory.gold_frame);
       renderAvatarInto(document.getElementById("fullProfileAvatarBox"), userState.avatar, userState.username);
+
+      // Badge Rebirth Profilo
+      const rbBadge = document.getElementById("fullProfileRebirthBadge");
+      if (rbBadge) {
+        rbBadge.style.display = userState.rebirthCount > 0 ? "inline-flex" : "none";
+        rbBadge.textContent = `RB ★ ${userState.rebirthCount}`;
+      }
+
+      // Achievements Profilo
+      const unlockedCount = ACHIEVEMENTS_META.filter(a => userState.achievements[a.k]).length;
+      const achPill = document.getElementById("profileAchCounterPill");
+      if (achPill) achPill.textContent = `${unlockedCount} / ${ACHIEVEMENTS_META.length} Sbloccati`;
+      const achGrid = document.getElementById("fullProfileAchievementsGrid");
+      if (achGrid) {
+        achGrid.innerHTML = ACHIEVEMENTS_META.map(a => `
+          <div class="profile-ach-card ${userState.achievements[a.k] ? "unlocked" : ""}">
+            <strong style="display:block;font-size:0.8rem;">${userState.achievements[a.k] ? "🏆" : "🔒"} ${a.name}</strong>
+            <span style="display:block;font-size:0.7rem;color:var(--text-muted);margin:4px 0;">${a.desc}</span>
+            <strong style="font-size:0.74rem;color:var(--accent-cyan);">${a.xp}</strong>
+          </div>`).join("");
+      }
+
+      if (document.getElementById("view-profile")?.classList.contains("active")) {
+        requestAnimationFrame(() => renderProfileCharts());
+      }
     }
 
     // Badge annunci non letti
@@ -3945,16 +4130,15 @@ TOURNAMENT</div>
     });
 
     if (isFirebaseActive && db && auth) {
-      // Listener torneo forzato da admin
       db.ref("settings/forcedTournament").on("value", snap => {
         if (snap.exists()) {
           forcedTournamentGame = snap.val();
           localStorage.setItem("forced_tournament_game", forcedTournamentGame);
           updateAllUI();
+          renderGamesCatalog();
         }
       });
 
-      // Listener broadcast globale
       db.ref("broadcast").on("value", snap => {
         if (!snap.exists()) return;
         const b = snap.val();
@@ -3965,7 +4149,6 @@ TOURNAMENT</div>
         document.getElementById("notifBroadcastRow").classList.add("visible");
       });
 
-      // Listener annunci ufficiali
       db.ref("announcements").limitToLast(20).on("value", snap => {
         const arr = [];
         if (snap.exists()) snap.forEach(ch => arr.push({ id: ch.key, ...ch.val() }));
@@ -3974,13 +4157,11 @@ TOURNAMENT</div>
         if (document.getElementById("view-announcements")?.classList.contains("active")) renderAnnouncementsView();
       });
 
-      // Listener voti prossimo gioco
       db.ref("nextGameVotes").on("value", snap => {
         cachedNextGameVotes = snap.exists() ? snap.val() : {};
         if (document.getElementById("view-vote")?.classList.contains("active")) renderVoteView();
       });
 
-      // Listener stato autenticazione + controllo ban
       auth.onAuthStateChanged(user => {
         currentUser = user;
         if (user) {

@@ -334,18 +334,34 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 18px;
+    width: 100%;
+    margin: 0 auto 20px;
+    padding: 4px 0;
     cursor: pointer;
     background: transparent;
     border: none;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .official-full-logo {
-    width: auto;
-    max-width: 140px;
-    height: 64px;
+    width: 100%;
+    max-width: 195px;
+    height: auto;
+    max-height: 95px;
     object-fit: contain;
     display: block;
+    filter: drop-shadow(0 6px 16px rgba(168, 85, 247, 0.35));
+    transition: transform 0.2s ease, max-width 0.25s ease;
+  }
+
+  .brand-logo-box:hover .official-full-logo {
+    transform: scale(1.03);
+  }
+
+  .sidebar.collapsed .official-full-logo {
+    max-width: 44px;
+    max-height: 44px;
   }
 
   .nav-list {

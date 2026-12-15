@@ -2503,6 +2503,7 @@ TOURNAMENT</div>
     </div>
   </div>
 </div>
+
 <script>
 (() => {
   /* ==================== 1. CONFIGURAZIONE FIREBASE ==================== */
@@ -2555,6 +2556,23 @@ TOURNAMENT</div>
     { id: "master-blackjack", title: "BlackJack", genre: "Carte Casinò", cat: "carte", img: "Image/blackjack.png", desc: "Sfida il dealer al tavolo verde virtuale e gestisci le tue fiches.", url: "https://mastersabba.github.io/MasterBlackJack/", tourney: true },
     { id: "snake", title: "Snake", genre: "Riflessi Arcade", cat: "riflessi", img: "Image/snake.png", desc: "Guida il serpente, raccogli le mele e sblocca skin e temi nello Shop!", url: "https://mastersabba.github.io/MasterSnake/", tourney: true },
     { id: "fanta-classe", title: "FantaClasse", genre: "Portale Classe", cat: "portali", img: "Image/fanta-classe.png", desc: "La piattaforma dove ogni impresa folle vale punti e solo il più fuori di testa conquista il podio.", url: "https://mastersabba.github.io/FantaClasse/", tourney: false }
+  ];
+
+  const GAME_STORAGE_KEYS_MAP = [
+    { gameName: "Unos", winKeys: ["wins_MasterUno", "wins_Unos"], pointKeys: ["points_MasterUno", "points_Unos"], statsKeys: ["MasterUnoStats"] },
+    { gameName: "Word Rush", winKeys: ["wins_Word Rush", "wins_WORD-RUSH"], pointKeys: ["points_Word Rush", "points_WORD-RUSH"], statsKeys: ["Word RushStats"] },
+    { gameName: "Non Fidarti", winKeys: ["wins_Non Fidarti", "wins_non-fidarti"], pointKeys: ["points_Non Fidarti", "points_non-fidarti"], statsKeys: ["NonFidartiStats"] },
+    { gameName: "Exploding Bomb", winKeys: ["wins_Exploding Bomb", "wins_MasterKittens"], pointKeys: ["points_Exploding Bomb", "points_MasterKittens"], statsKeys: ["MasterKittensStats"] },
+    { gameName: "Impostore", winKeys: ["wins_Impostore", "wins_MasterMurder"], pointKeys: ["points_Impostore", "points_MasterMurder"], statsKeys: ["MasterMurderStats"] },
+    { gameName: "Word Duel", winKeys: ["wins_Word Duel", "wins_MasterVerbum"], pointKeys: ["points_Word Duel", "points_MasterVerbum"], statsKeys: ["MasterVerbumStats"] },
+    { gameName: "Sudoku", winKeys: ["wins_Sudoku", "wins_MasterSudoku"], pointKeys: ["points_Sudoku", "points_MasterSudoku"], statsKeys: ["MasterSudokuStats"] },
+    { gameName: "Free the Key", winKeys: ["wins_Free the Key", "wins_MasterKey"], pointKeys: ["points_Free the Key", "points_MasterKey", "points_masterkey"], statsKeys: ["MasterKeyStats"] },
+    { gameName: "Tetra Block", winKeys: ["wins_Tetra Block", "wins_MasterBlock"], pointKeys: ["points_Tetra Block", "points_MasterBlock"], statsKeys: ["MasterBlockStats"] },
+    { gameName: "Tris Battle", winKeys: ["wins_Tris Battle", "wins_MasterTris"], pointKeys: ["points_Tris Battle", "points_MasterTris"], statsKeys: ["MasterTrisStats"] },
+    { gameName: "Code Breaker", winKeys: ["wins_Code Breaker", "wins_MasterPassword"], pointKeys: ["points_Code Breaker", "points_MasterPassword"], statsKeys: ["MasterPasswordStats"] },
+    { gameName: "Royal Chess", winKeys: ["wins_Royal Chess", "wins_MasterChess"], pointKeys: ["points_Royal Chess", "points_MasterChess"], statsKeys: ["MasterChessStats"] },
+    { gameName: "BlackJack", winKeys: ["wins_BlackJack", "wins_MasterBlackJack"], pointKeys: ["points_BlackJack", "points_MasterBlackJack"], statsKeys: ["MasterBlackJackStats"] },
+    { gameName: "Snake", winKeys: ["wins_Snake", "wins_MasterSnake"], pointKeys: ["points_Snake", "points_MasterSnake", "snake_best_score"], statsKeys: ["MasterSnakeStats"] }
   ];
 
   const GLOBAL_RIVALS = {
@@ -2734,7 +2752,6 @@ TOURNAMENT</div>
     el._t = setTimeout(() => el.classList.remove("show"), 3200);
   }
 
-  // Curva livelli progressiva: Livello 1 = 0 XP, Livello 100 = 1.000.000 XP
   function getXpForLevel(lvl) {
     if (lvl <= 1) return 0;
     return Math.round(1000000 * Math.pow((lvl - 1) / 99, 2));
@@ -2784,7 +2801,7 @@ TOURNAMENT</div>
     if (currentUser && !skipLevelBonus) {
       const newLvl = getLevelInfo(userState.xp, true).level;
       if (newLvl > oldLvl) {
-        const lvlBonus = (newLvl - oldLvl) * 100; // +100 XP bonus per ogni livello salito
+        const lvlBonus = (newLvl - oldLvl) * 100;
         userState.xp += lvlBonus;
         showToast(`🎉 LEVEL UP! Livello ${newLvl} (+${lvlBonus} XP bonus)`);
       }
@@ -3051,7 +3068,7 @@ TOURNAMENT</div>
     updateAllUI();
   };
 
-  /* ==================== 7. AVVIO GIOCHI (FIX POPUP) ==================== */
+  /* ==================== 7. AVVIO GIOCHI & SINCRONIZZAZIONE ==================== */
   function buildLaunchUrl(baseUrl) {
     const uid = currentUser ? currentUser.uid : "guest";
     const sep = baseUrl.includes("?") ? "&" : "?";
@@ -3070,41 +3087,16 @@ TOURNAMENT</div>
     }
     if (game.id === tourneyGame.id) {
       userState.tourneyPlays++;
-      addXp(75);
-    } else {
-      addXp(25);
     }
+    // Nessun XP al semplice clic: gli XP arrivano alla vittoria via postMessage o localStorage
     saveState();
 
     const targetUrl = buildLaunchUrl(game.url);
-    const overlay = document.getElementById("circleLoadingOverlay");
-    const stroke = document.getElementById("loaderCircleStroke");
-    const pctEl = document.getElementById("loaderCirclePct");
-    const titleEl = document.getElementById("loaderCircleTitle");
-
-    if (!overlay) {
+    const opened = window.open(targetUrl, "_blank");
+    if (!opened) {
+      // Fallback se il browser blocca i popup
       window.location.href = targetUrl;
-      return;
     }
-
-    titleEl.textContent = `Avvio di ${game.title}...`;
-    if (pctEl) pctEl.textContent = "0%";
-    if (stroke) stroke.style.strokeDashoffset = "289.03";
-    overlay.classList.add("active");
-
-    let pct = 0;
-    const iv = setInterval(() => {
-      pct += 10;
-      if (pctEl) pctEl.textContent = pct + "%";
-      if (stroke) stroke.style.strokeDashoffset = String(289.03 - (289.03 * pct) / 100);
-      if (pct >= 100) {
-        clearInterval(iv);
-        setTimeout(() => {
-          overlay.classList.remove("active");
-          window.location.href = targetUrl;
-        }, 180);
-      }
-    }, 55);
   };
 
   window.launchHeroGame = function () {
@@ -3121,17 +3113,7 @@ TOURNAMENT</div>
     launchGameById(fav.id);
   };
 
-  window.addEventListener("message", (event) => {
-    const isLocal = event.origin.startsWith("http://localhost") || event.origin.startsWith("http://127.0.0.1");
-    if (!ALLOWED_ORIGINS.has(event.origin) && !isLocal) return;
-    if (!event.data || typeof event.data !== "object") return;
-    const p = event.data.payload || event.data;
-    const key = p.gameKey || p.gameId || p.game;
-    if (!key) return;
-    const found = GAMES_CATALOG.find(g => g.id.toLowerCase() === String(key).toLowerCase() || g.title.toLowerCase() === String(key).toLowerCase());
-    const gameName = found ? found.title : String(key);
-    const pts = Number(p.score ?? p.points ?? 50) || 50;
-
+  function registerGameWin(gameName, pts, xpReward) {
     userState.winsPerGame[gameName] = (userState.winsPerGame[gameName] || 0) + 1;
     userState.bestScoresPerGame[gameName] = Math.max(userState.bestScoresPerGame[gameName] || 0, pts);
     userState.dailyMissions.wins++;
@@ -3147,10 +3129,87 @@ TOURNAMENT</div>
         }).catch(() => {});
       }
     }
-    addXp(Number(p.xp) || 100, `Vittoria su ${gameName}`);
+    addXp(xpReward, `Vittoria su ${gameName}`);
+  }
+
+  window.addEventListener("message", (event) => {
+    const isLocal = event.origin.startsWith("http://localhost") || event.origin.startsWith("http://127.0.0.1");
+    if (!ALLOWED_ORIGINS.has(event.origin) && !isLocal) return;
+    if (!event.data || typeof event.data !== "object") return;
+    const p = event.data.payload || event.data;
+    const key = p.gameKey || p.gameId || p.game;
+    if (!key) return;
+    const found = GAMES_CATALOG.find(g => g.id.toLowerCase() === String(key).toLowerCase() || g.title.toLowerCase() === String(key).toLowerCase());
+    const gameName = found ? found.title : String(key);
+    const pts = Number(p.score ?? p.points ?? 50) || 50;
+    const xpVal = Number(p.xp ?? p.points ?? 100) || 100;
+    registerGameWin(gameName, pts, xpVal);
   });
 
-  /* ==================== 8. MISSIONI GIORNALIERE (SALTA = SOSTITUISCE) ==================== */
+  function syncFromGamesLocalStorage() {
+    const uid = (currentUser && currentUser.uid) || "guest";
+    const snapshotKey = `arcade_synced_game_totals_${uid}`;
+    let synced = safeJsonParse(localStorage.getItem(snapshotKey)) || {};
+    let changed = false;
+    let totalXpGained = 0;
+
+    GAME_STORAGE_KEYS_MAP.forEach(cfg => {
+      let detectedWins = 0;
+      let detectedPoints = 0;
+
+      cfg.winKeys.forEach(k => { detectedWins = Math.max(detectedWins, Number(localStorage.getItem(k)) || 0); });
+      cfg.pointKeys.forEach(k => { detectedPoints = Math.max(detectedPoints, Number(localStorage.getItem(k)) || 0); });
+      cfg.statsKeys.forEach(k => {
+        const obj = safeJsonParse(localStorage.getItem(k));
+        if (obj && typeof obj === "object") {
+          detectedWins = Math.max(detectedWins, Number(obj.wins) || 0);
+          detectedPoints = Math.max(detectedPoints, Number(obj.points) || 0, Number(obj.score) || 0, Number(obj.bestScore) || 0);
+        }
+      });
+
+      const prev = synced[cfg.gameName];
+      const currWins = Number(userState.winsPerGame?.[cfg.gameName]) || 0;
+      const currBest = Number(userState.bestScoresPerGame?.[cfg.gameName]) || 0;
+
+      if (!prev) {
+        synced[cfg.gameName] = { wins: Math.max(detectedWins, currWins), points: Math.max(detectedPoints, currBest) };
+        if (detectedWins > currWins) { userState.winsPerGame[cfg.gameName] = detectedWins; changed = true; }
+        if (detectedPoints > currBest) { userState.bestScoresPerGame[cfg.gameName] = detectedPoints; changed = true; }
+        return;
+      }
+
+      const deltaWins = Math.max(0, detectedWins - Math.max(Number(prev.wins) || 0, currWins));
+      const deltaPoints = Math.max(0, detectedPoints - Math.max(Number(prev.points) || 0, currBest));
+
+      if (deltaWins > 0 || deltaPoints > 0) {
+        const baseReward = deltaPoints > 0 ? deltaPoints : (deltaWins * 50);
+        addXp(baseReward);
+        if (deltaWins > 0) {
+          userState.winsPerGame[cfg.gameName] = currWins + deltaWins;
+          userState.dailyMissions.wins += deltaWins;
+        }
+        userState.bestScoresPerGame[cfg.gameName] = Math.max(currBest, detectedPoints || (currBest + baseReward));
+        synced[cfg.gameName] = { wins: detectedWins, points: detectedPoints };
+        totalXpGained += baseReward;
+        changed = true;
+      }
+    });
+
+    localStorage.setItem(snapshotKey, JSON.stringify(synced));
+    if (changed) {
+      saveState();
+      refreshLeaderboardData(false);
+      if (totalXpGained > 0) showToast(`🏆 Sincronizzati +${totalXpGained.toLocaleString("it-IT")} XP dai giochi!`);
+    }
+  }
+
+  window.addEventListener("storage", syncFromGamesLocalStorage);
+  window.addEventListener("focus", syncFromGamesLocalStorage);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") syncFromGamesLocalStorage();
+  });
+
+  /* ==================== 8. MISSIONI GIORNALIERE ==================== */
   const MISSION_POOL = {
     marathon: [
       { title: "MARATONA", desc: "Gioca 5 partite oggi", stat: "plays", target: 5, reward: 250 },
@@ -3191,7 +3250,7 @@ TOURNAMENT</div>
     };
     const hasSkip = !!userState.inventory.mission_skipper;
     const bonusCard = document.getElementById("m-card-bonus");
-if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "flex" : "none";
+    if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "flex" : "none";
 
     Object.keys(MISSION_POOL).forEach(k => {
       const m = getActiveMission(k);
@@ -3236,7 +3295,7 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
     showToast("🔄 Missione sostituita con una nuova sfida!");
   };
 
-  /* ==================== 9. CATALOGO GIOCHI (CARD TORNEO ORO) ==================== */
+  /* ==================== 9. CATALOGO GIOCHI ==================== */
   window.setGameCategory = function (cat, btn) {
     currentGameCategory = cat;
     document.querySelectorAll("#categoryFilterRow .filter-pill-btn").forEach(b => b.classList.remove("active"));
@@ -3793,7 +3852,6 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
       const totalW = count * barW + (count - 1) * gap;
       const startX = (w - totalW) / 2;
 
-      // Linea di base
       ctx.strokeStyle = "rgba(168, 85, 247, 0.25)";
       ctx.beginPath();
       ctx.moveTo(padX, h - padBot);
@@ -3982,7 +4040,6 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
     const totalWins = Object.values(userState.winsPerGame).reduce((s, v) => s + (Number(v) || 0), 0);
     const winrate = userState.gamesPlayed > 0 ? Math.min(100, Math.round((totalWins / userState.gamesPlayed) * 100)) : 0;
 
-    // Sidebar & Topbar
     document.getElementById("topbarUsername").textContent = userState.username;
     document.getElementById("topbarRankPill").textContent = `${info.rank} · Lv.${info.level}`;
     document.getElementById("sidebarLevelNum").textContent = info.level;
@@ -3992,7 +4049,6 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
     renderAvatarInto(document.getElementById("topbarAvatarBtn"), userState.avatar, userState.username);
     renderAvatarInto(document.getElementById("dashAvatarWrap"), userState.avatar, userState.username);
 
-    // Status dots
     ["topbarStatusDot", "profileStatusDot"].forEach(id => {
       const dot = document.getElementById(id);
       if (!dot) return;
@@ -4005,7 +4061,6 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
     const sConn = document.getElementById("settingsConnPill");
     if (sConn) sConn.textContent = statusTxt;
 
-    // Lucchetti temi nelle Impostazioni
     const themeOpts = [
       { id: "optThemeMatrix", key: "theme_matrix", label: "Matrix Emerald" },
       { id: "optThemeSynthwave", key: "theme_synthwave", label: "Synthwave Sunset" },
@@ -4017,7 +4072,6 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
       if (opt) opt.textContent = userState.inventory[t.key] ? `✅ ${t.label}` : `🔒 ${t.label}`;
     });
 
-    // Hero Torneo
     const tGame = getActiveTournamentGameObj();
     document.getElementById("heroTitle").textContent = tGame.title.toUpperCase();
     document.getElementById("heroGenre").textContent = tGame.genre;
@@ -4035,7 +4089,6 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
     document.getElementById("missionObjRatio").textContent = `${wkScore} / 500 Punti`;
     document.getElementById("missionBestScore").textContent = `${userState.bestScoresPerGame[tGame.title] || 0} pts`;
 
-    // Dashboard Profile Card & Gioco Preferito
     document.getElementById("cardUsername").textContent = userState.username;
     document.getElementById("cardRank").textContent = `${info.rank} · Livello ${info.level}`;
     document.getElementById("stXp").textContent = userState.xp.toLocaleString("it-IT");
@@ -4056,12 +4109,10 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
     const topImg = document.getElementById("topPlayedImg");
     if (topImg) topImg.src = favGame.img;
 
-    // Achievements Dashboard
     ["firstPlay", "firstVote", "tourneyAce", "customProfile", "winStreak"].forEach(k => {
       document.getElementById("ach-" + k)?.classList.toggle("unlocked", !!userState.achievements[k]);
     });
 
-    // Profile View (Guest vs Logged)
     document.getElementById("profileGuestScreen").style.display = isLogged ? "none" : "block";
     document.getElementById("profileAuthenticatedScreen").style.display = isLogged ? "flex" : "none";
     if (isLogged) {
@@ -4081,14 +4132,12 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
       document.getElementById("fullProfileAvatarFrame").classList.toggle("gold-frame", !!userState.inventory.gold_frame);
       renderAvatarInto(document.getElementById("fullProfileAvatarBox"), userState.avatar, userState.username);
 
-      // Badge Rebirth Profilo
       const rbBadge = document.getElementById("fullProfileRebirthBadge");
       if (rbBadge) {
         rbBadge.style.display = userState.rebirthCount > 0 ? "inline-flex" : "none";
         rbBadge.textContent = `RB ★ ${userState.rebirthCount}`;
       }
 
-      // Achievements Profilo
       const unlockedCount = ACHIEVEMENTS_META.filter(a => userState.achievements[a.k]).length;
       const achPill = document.getElementById("profileAchCounterPill");
       if (achPill) achPill.textContent = `${unlockedCount} / ${ACHIEVEMENTS_META.length} Sbloccati`;
@@ -4107,7 +4156,6 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
       }
     }
 
-    // Badge annunci non letti
     const unreadCount = cachedAnnouncements.filter(a => !userState.readAnnouncements[a.id]).length;
     const badge = document.getElementById("navAnnouncementsBadge");
     if (badge) {
@@ -4124,6 +4172,7 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
     applyPreferences();
     startTimers();
     renderGamesCatalog();
+    syncFromGamesLocalStorage();
     updateAllUI();
 
     document.addEventListener("click", (e) => {
@@ -4174,6 +4223,7 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
           db.ref("users/" + user.uid).once("value").then(snap => {
             if (snap.exists()) userState = normalizeState(snap.val());
             else db.ref("users/" + user.uid).set(userState).catch(() => {});
+            syncFromGamesLocalStorage();
             updateAllUI();
             refreshLeaderboardData(false);
           });
@@ -4185,7 +4235,6 @@ if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "fle
     }
   });
 })();
-
 </script>
 </body>
 </html>

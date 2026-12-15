@@ -374,7 +374,6 @@
     object-fit: contain;
     display: block;
     background: transparent !important;
-    mix-blend-mode: screen;
     filter: contrast(1.08) brightness(1.05);
     transition: transform 0.2s ease, max-width 0.25s ease;
   }
@@ -472,7 +471,6 @@
   .topbar-logo-mini {
     width: 32px; height: 32px; object-fit: contain;
     border: none; border-radius: 0; background: transparent;
-    mix-blend-mode: screen;
   }
   .brand-white { color: #fff; }
   .brand-purple { color: var(--accent); }
@@ -3077,21 +3075,21 @@ TOURNAMENT</div>
     saveState();
 
     const targetUrl = buildLaunchUrl(game.url);
-    const gameWin = window.open("about:blank", "_blank");
-
     const overlay = document.getElementById("circleLoadingOverlay");
     const stroke = document.getElementById("loaderCircleStroke");
     const pctEl = document.getElementById("loaderCirclePct");
     const titleEl = document.getElementById("loaderCircleTitle");
 
     if (!overlay) {
-      if (gameWin && !gameWin.closed) gameWin.location.href = targetUrl;
-      else window.location.href = targetUrl;
+      window.location.href = targetUrl;
       return;
     }
 
     titleEl.textContent = `Avvio di ${game.title}...`;
+    if (pctEl) pctEl.textContent = "0%";
+    if (stroke) stroke.style.strokeDashoffset = "289.03";
     overlay.classList.add("active");
+
     let pct = 0;
     const iv = setInterval(() => {
       pct += 10;
@@ -3101,8 +3099,7 @@ TOURNAMENT</div>
         clearInterval(iv);
         setTimeout(() => {
           overlay.classList.remove("active");
-          if (gameWin && !gameWin.closed) gameWin.location.href = targetUrl;
-          else window.location.href = targetUrl;
+          window.location.href = targetUrl;
         }, 180);
       }
     }, 55);
@@ -3191,6 +3188,8 @@ TOURNAMENT</div>
       votes: dm.votes || 0
     };
     const hasSkip = !!userState.inventory.mission_skipper;
+    const bonusCard = document.getElementById("m-card-bonus");
+if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "flex" : "none";
 
     Object.keys(MISSION_POOL).forEach(k => {
       const m = getActiveMission(k);

@@ -1413,6 +1413,27 @@
     .icon-circle-btn, .mobile-menu-btn, .topbar-avatar-btn { width: 36px; height: 36px; }
     .shop-section-tabs, .lb-horizontal-switch-row { grid-template-columns: 1fr; }
   }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: rgba(10, 10, 17, 0.92);
+    backdrop-filter: blur(12px);
+    padding-top: calc(0.5rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 0.5rem;
+}
+
+@media all and (display-mode: standalone) {
+    .app-shell {
+        padding-top: env(safe-area-inset-top, 0px);
+    }
+    .topbar {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}
 </style>
 </head>
 <body>
@@ -2098,12 +2119,14 @@ TOURNAMENT</div>
               </div>
             </div>
 
-            <div class="rebirth-action-footer">
-              <div class="rebirth-warning-note" id="rebirthStatusNote" data-i18n="rb_warn_note">⚠️ L'ascensione azzera solo gli XP e il livello attuale per permetterti di scalare nuovamente con il moltiplicatore potenziato.</div>
-              <button class="btn-launch-primary rebirth-trigger-btn" disabled id="performRebirthMainBtn" onclick="performRebirth()" type="button">
-                🌌 ESEGUI REBIRTH (1.000.000 XP)
-              </button>
-            </div>
+            <div class="rebirth-box" style="margin-top: 0.9rem; text-align: center;">
+    <button type="button" id="btnRebirth" class="btn-play" style="width: 100%; padding: 0.75rem;" onclick="executeRebirth()">
+        Esegui Rebirth
+    </button>
+    <p id="rebirthRequirementText" style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 0.35rem;">
+        Requisito: 1.000.000 XP
+    </p>
+</div>
           </div>
         </div>
       </div>
@@ -3802,13 +3825,16 @@ TOURNAMENT</div>
     document.getElementById("shopCurrentLevelBadge").textContent = `Lv. ${info.level} (${info.rank})`;
     document.getElementById("shopDiscountBadge").style.display = userState.inventory.vip_discount ? "inline-flex" : "none";
 
-    const rbPct = Math.min(100, Math.round((userState.xp / REBIRTH_XP_REQ) * 100));
+    const reqXp = getRebirthRequiredXp();
+    const rbPct = Math.min(100, Math.round((userState.xp / reqXp) * 100));
     document.getElementById("rebirthStageRoman").textContent = `RB ${userState.rebirthCount}`;
     document.getElementById("rebirthPctLabel").textContent = `${rbPct}%`;
     document.getElementById("rebirthActiveMultBadge").textContent = `🌌 BONUS ATTIVO: +${userState.rebirthCount * 25}% XP PERMANENTE · PARACADUTE LV.${REBIRTH_HEADSTART_LEVEL}`;
-    document.getElementById("rebirthXpProgressText").textContent = `${userState.xp.toLocaleString("it-IT")} / 1.000.000 XP`;
+    document.getElementById("rebirthReqBadge").textContent = `SOGLIA: ${reqXp.toLocaleString("it-IT")} XP`;
+    document.getElementById("rebirthXpProgressText").textContent = `${userState.xp.toLocaleString("it-IT")} / ${reqXp.toLocaleString("it-IT")} XP`;
     document.getElementById("rebirthXpProgressFill").style.width = `${rbPct}%`;
-    document.getElementById("performRebirthMainBtn").disabled = userState.xp < REBIRTH_XP_REQ;
+    const btnRebirth = document.getElementById("btnRebirth");
+    if (btnRebirth) btnRebirth.disabled = userState.xp < reqXp;
 
     const grid = document.getElementById("cyberShopGridContainer");
     if (!grid || currentShopSection === "rebirth") return;
@@ -3945,7 +3971,7 @@ TOURNAMENT</div>
   window.performRebirth = function () {
     if (userState.xp < REBIRTH_XP_REQ) return;
     userState.rebirthCount++;
-    userState.xp = getXpForLevel(REBIRTH_HEADSTART_LEVEL); // Paracadute: riparti dal Livello 10 (8.264 XP)
+    userState.xp = getXpForLevel(REBIRTH_HEADSTART_LEVEL);
     userState.inventory.theme_omniverso = true;
     saveState();
 
@@ -4402,6 +4428,7 @@ TOURNAMENT</div>
 
     updateMissionsUI();
     updateWheelUI();
+    updateRebirthUI();
   }
 
   /* ==================== 18. BOOT & LISTENER FIREBASE REALTIME ==================== */
@@ -4472,8 +4499,78 @@ TOURNAMENT</div>
       });
     }
   });
+
+  /* ==================== 19. REBIRTH (RESET COMPLETO DA ZERO) ==================== */
+  const FIRST_REBIRTH_XP = 1000000;
+
+  function getRebirthRequiredXp() {
+    const count = Math.max(0, Number(userState.rebirthCount) || 0);
+    return FIRST_REBIRTH_XP * Math.pow(2, count);
+  }
+
+  function updateRebirthUI() {
+    const btn = document.getElementById("btnRebirth");
+    const info = document.getElementById("rebirthRequirementText");
+    if (!btn) return;
+
+    const reqXp = getRebirthRequiredXp();
+    const currentXp = Math.max(0, Number(userState.xp) || 0);
+
+    btn.textContent = "Esegui Rebirth";
+    btn.disabled = currentXp < reqXp;
+
+    if (info) {
+      const count = Number(userState.rebirthCount) || 0;
+      info.textContent = `Requisito: ${reqXp.toLocaleString("it-IT")} XP (Rebirth effettuati: ${count})`;
+    }
+  }
+
+  window.executeRebirth = function () {
+    const reqXp = getRebirthRequiredXp();
+    const currentXp = Math.max(0, Number(userState.xp) || 0);
+
+    if (currentXp < reqXp) {
+      showToast(`Ti servono ${reqXp.toLocaleString("it-IT")} XP per eseguire il Rebirth.`);
+      return;
+    }
+
+    const nextRebirthCount = (Number(userState.rebirthCount) || 0) + 1;
+    const savedUsername = userState.username;
+    const savedAvatar = userState.avatar;
+
+    userState = normalizeState({
+      ...DEFAULT_STATE,
+      username: savedUsername,
+      avatar: savedAvatar,
+      rebirthCount: nextRebirthCount
+    });
+
+    userPrefs.theme = "default";
+    savePrefs();
+
+    const uid = (currentUser && currentUser.uid) || "guest";
+    localStorage.removeItem(`arcade_synced_game_totals_${uid}`);
+
+    saveState();
+
+    const ov = document.getElementById("rebirthCosmicOverlay");
+    if (ov) {
+      document.getElementById("cosmicRebirthTitle").textContent = `REBIRTH #${nextRebirthCount} COMPLETATO!`;
+      document.getElementById("cosmicRebirthSub").textContent = "Progressi azzerati: si riparte da zero!";
+      ov.classList.add("active");
+      setTimeout(() => ov.classList.remove("active"), 3400);
+    }
+
+    renderShopView();
+    refreshLeaderboardData(false);
+    showToast(`Rebirth #${nextRebirthCount} completato! Progressi azzerati.`);
+  };
 })();
 </script>
 
 </body>
 </html>
+
+
+
+

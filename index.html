@@ -2559,6 +2559,7 @@ TOURNAMENT</div>
   const STORAGE_KEY_PREFS = "mastersabba_hub_v3_prefs";
   const ADMIN_EMAILS = ["sabba@gmail.com"];
   const REBIRTH_XP_REQ = 1000000;
+  const REBIRTH_HEADSTART_LEVEL = 10;
   const ALLOWED_ORIGINS = new Set(["https://mastersabba.github.io", window.location.origin]);
 
   const GAMES_CATALOG = [
@@ -2652,15 +2653,34 @@ TOURNAMENT</div>
   const SHOP_ITEMS = [
     { id: "booster_2x", section: "boosters", name: "⚡ Booster 2x XP (10 Min)", desc: "Raddoppia tutti gli XP guadagnati per 10 minuti. Max 1 al giorno.", price: 5000, dailyLimit: true, consumable: true },
     { id: "booster_3x", section: "boosters", name: "🔥 Super Booster 3x XP (10 Min)", desc: "Triplica gli XP guadagnati per 10 minuti. Max 1 al giorno.", price: 10000, dailyLimit: true, consumable: true },
-    { id: "level_upgrade", section: "boosters", name: "⭐ Potenziatore XP Permanente", desc: "+5% XP permanenti per ogni livello acquistato (Max 35).", price: 3000, upgradable: true, maxLvl: 35 },
-    { id: "mystery_box", section: "gadgets", name: "📦 Cassa Misteriosa", desc: "Premio casuale: da +1.500 a +6.000 XP oppure un Booster 2x XP!", price: 2500, consumable: true },
+    { id: "overdrive_4x", section: "boosters", name: "💠 Overdrive 4x XP (10 Min)", desc: "Quadruplica gli XP per 10 minuti. Esclusivo Rebirth 1+. Max 1 al giorno.", price: 15000, dailyLimit: true, consumable: true, minRebirth: 1 },
+    { id: "level_upgrade", section: "boosters", name: "⭐ Potenziatore XP Permanente", desc: "+5% XP permanenti per livello (RB0: max Lv.10 | RB1: Lv.20 | RB2: Lv.30 | RB3: Lv.35).", price: 3000, upgradable: true, maxLvl: 35 },
+    { id: "mystery_box", section: "gadgets", name: "📦 Cassa Misteriosa", desc: "Premio casuale: da +1.500 a +6.000 XP!", price: 2500, consumable: true },
     { id: "mission_skipper", section: "gadgets", name: "🔄 Modulo Salta Missione", desc: "Sblocca il pulsante per cambiare le missioni giornaliere difficili.", price: 4000 },
     { id: "vip_discount", section: "gadgets", name: "💳 Pass VIP Shop (-15%)", desc: "Applica uno sconto permanente del 15% su tutti gli articoli dello Shop.", price: 12000 },
+    { id: "double_wheel", section: "gadgets", name: "🎡 Ruota Doppia (2 Giri/Giorno)", desc: "Ti permette di girare la Ruota della Fortuna 2 volte al giorno invece di 1. Richiede Rebirth 1+.", price: 18000, minRebirth: 1 },
+    { id: "headstart_boost", section: "gadgets", name: "🚀 Capsula Ascensione (+15.000 XP)", desc: "Carica istantanea di +15.000 XP riservata ai giocatori Rebirth 2+. Max 1 al giorno.", price: 8000, dailyLimit: true, consumable: true, minRebirth: 2 },
     { id: "theme_matrix", section: "cosmetics", name: "🟩 Tema Matrix Emerald", desc: "Palette verde hacker per tutta la dashboard.", price: 3500, themeKey: "matrix" },
     { id: "theme_synthwave", section: "cosmetics", name: "🌆 Tema Synthwave Sunset", desc: "Colori retro rosa, arancio e viola anni '80.", price: 4500, themeKey: "synthwave" },
     { id: "theme_gold", section: "cosmetics", name: "✨ Tema Solar Gold VIP", desc: "Stile esclusivo oro e nero ad alto contrasto.", price: 6000, themeKey: "gold" },
+    { id: "theme_omniverso", section: "cosmetics", name: "🌌 Tema Cosmico Omniverso", desc: "Palette cosmica esclusiva per chi ha compiuto almeno 1 Rebirth.", price: 10000, themeKey: "omniverso", minRebirth: 1 },
     { id: "gold_frame", section: "cosmetics", name: "👑 Cornice Avatar Dorata", desc: "Illumina il tuo avatar nel profilo con un bordo dorato.", price: 5000 }
   ];
+
+  const SHOP_BANNERS = {
+    boosters: {
+      title: "⚡ Potenziamenti & Booster",
+      desc: "Sblocca nuovi livelli del Potenziatore XP (+5% a volta) e booster potenziati compiendo i Rebirth!"
+    },
+    gadgets: {
+      title: "🧭 Gadget & Artefatti",
+      desc: "Strumenti speciali, Ruota Doppia e vantaggi permanenti per il tuo account."
+    },
+    cosmetics: {
+      title: "🎨 Temi & Cornici",
+      desc: "Personalizza l'aspetto dell'Arcade Hub con temi esclusivi e cornici."
+    }
+  };
 
   const ACHIEVEMENTS_META = [
     { k: "firstPlay", name: "MARATONA 25", desc: "25+ partite giocate", xp: "+600 XP" },
@@ -2731,7 +2751,7 @@ TOURNAMENT</div>
   let brandClickCount = 0;
   let guestPopupShown = false;
 
-  /* ==================== 3. UTILITY, LIVELLI & STATO ==================== */
+  /* ==================== 3. UTILITY, LIVELLI, REBIRTH & STATO ==================== */
   function safeJsonParse(str) {
     try { return str ? JSON.parse(str) : null; } catch { return null; }
   }
@@ -2744,6 +2764,22 @@ TOURNAMENT</div>
     const clean = String(name || "GUEST").replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 5) || "USER";
     const rnd = Math.floor(100 + Math.random() * 900);
     return `MS-${clean}${rnd}`;
+  }
+
+  function getMaxLevelUpgradeForRebirth(rbCount) {
+    const rb = Number(rbCount) || 0;
+    if (rb >= 3) return 35;
+    if (rb === 2) return 30;
+    if (rb === 1) return 20;
+    return 10;
+  }
+
+  function getNextRebirthForLevelUpgrade(currentLvl) {
+    if (currentLvl >= 35) return null;
+    if (currentLvl >= 30) return 3;
+    if (currentLvl >= 20) return 2;
+    if (currentLvl >= 10) return 1;
+    return 0;
   }
 
   function normalizeState(raw) {
@@ -2771,10 +2807,21 @@ TOURNAMENT</div>
       dailyMissions: { ...base.dailyMissions, ...(src.dailyMissions || {}) },
       readAnnouncements: src.readAnnouncements || {}
     };
+
     if (!merged.referralCode) merged.referralCode = generateReferralCode(merged.username);
     if (!merged.dailyMissions.variants) merged.dailyMissions.variants = {};
+    if (!merged.dailyMissions.claimed) merged.dailyMissions.claimed = {};
+    if (!Array.isArray(merged.dailyMissions.uniqueGames)) {
+      merged.dailyMissions.uniqueGames = merged.dailyMissions.uniqueGames && typeof merged.dailyMissions.uniqueGames === "object"
+        ? Object.values(merged.dailyMissions.uniqueGames)
+        : [];
+    }
+
     if (merged.dailyMissions.date !== todayStr()) {
       merged.dailyMissions = { date: todayStr(), tier: 1, plays: 0, wins: 0, uniqueGames: [], votes: 0, claimed: {}, variants: {} };
+    }
+    if (merged.lastWheelDate !== todayStr()) {
+      merged.wheelSpinsToday = 0;
     }
     return merged;
   }
@@ -3018,39 +3065,57 @@ TOURNAMENT</div>
   };
 
   /* ==================== 6. AUTENTICAZIONE FIREBASE ==================== */
+  function syncGuestAuthUI() {
+    const heading = document.getElementById("guestAuthHeading");
+    const switchBtn = document.getElementById("guestSwitchModeBtn");
+    const submitBtn = document.getElementById("guestPrimarySubmitBtn");
+    const userInp = document.getElementById("guestRegUsername");
+    const refInp = document.getElementById("guestReferralCodeInput");
+    const privLbl = document.getElementById("guestPrivacyLabel");
+    const errEl = document.getElementById("guestAuthError");
+
+    if (heading) heading.textContent = guestAuthRegisterMode ? "📝 CREA ACCOUNT GRATUITO" : "🔐 ACCEDI AL TUO ACCOUNT";
+    if (switchBtn) switchBtn.textContent = guestAuthRegisterMode ? "Hai già un account? Accedi" : "Crea Account";
+    if (submitBtn) submitBtn.textContent = guestAuthRegisterMode ? "Completa Registrazione" : "Accedi";
+    if (userInp) userInp.style.display = guestAuthRegisterMode ? "block" : "none";
+    if (refInp) refInp.style.display = guestAuthRegisterMode ? "block" : "none";
+    if (privLbl) privLbl.classList.toggle("visible", guestAuthRegisterMode);
+    if (errEl) errEl.textContent = "";
+  }
+
   window.toggleGuestProfileMode = function () {
     guestAuthRegisterMode = !guestAuthRegisterMode;
-    document.getElementById("guestAuthHeading").textContent = guestAuthRegisterMode ? "📝 CREA ACCOUNT GRATUITO" : "🔐 ACCEDI AL TUO ACCOUNT";
-    document.getElementById("guestSwitchModeBtn").textContent = guestAuthRegisterMode ? "Hai già un account? Accedi" : "Crea Account";
-    document.getElementById("guestPrimarySubmitBtn").textContent = guestAuthRegisterMode ? "Completa Registrazione" : "Accedi";
-    document.getElementById("guestRegUsername").style.display = guestAuthRegisterMode ? "block" : "none";
-    document.getElementById("guestReferralCodeInput").style.display = guestAuthRegisterMode ? "block" : "none";
-    document.getElementById("guestPrivacyLabel").classList.toggle("visible", guestAuthRegisterMode);
-    document.getElementById("guestAuthError").textContent = "";
+    syncGuestAuthUI();
   };
 
   window.setQuickAuthMode = function (isReg) {
     quickModalRegisterMode = isReg;
-    document.getElementById("modalTabRegister").classList.toggle("active", isReg);
-    document.getElementById("modalTabLogin").classList.toggle("active", !isReg);
-    document.getElementById("modalRegUsername").style.display = isReg ? "block" : "none";
-    document.getElementById("modalReferralCodeInput").style.display = isReg ? "block" : "none";
-    document.getElementById("modalPrivacyLabel").style.display = isReg ? "flex" : "none";
-    document.getElementById("modalAuthSubmitBtn").textContent = isReg ? "Completa Registrazione" : "Accedi";
-    document.getElementById("modalAuthError").textContent = "";
+    document.getElementById("modalTabRegister")?.classList.toggle("active", isReg);
+    document.getElementById("modalTabLogin")?.classList.toggle("active", !isReg);
+    const uInp = document.getElementById("modalRegUsername");
+    const rInp = document.getElementById("modalReferralCodeInput");
+    const pLbl = document.getElementById("modalPrivacyLabel");
+    const sBtn = document.getElementById("modalAuthSubmitBtn");
+    const errEl = document.getElementById("modalAuthError");
+
+    if (uInp) uInp.style.display = isReg ? "block" : "none";
+    if (rInp) rInp.style.display = isReg ? "block" : "none";
+    if (pLbl) pLbl.style.display = isReg ? "flex" : "none";
+    if (sBtn) sBtn.textContent = isReg ? "Completa Registrazione" : "Accedi";
+    if (errEl) errEl.textContent = "";
   };
 
   async function executeAuth(isReg, email, password, username, refCode, privacyChecked, errorElId, closeOnSuccess) {
     const errEl = document.getElementById(errorElId);
-    errEl.textContent = "";
-    if (!email || !password) { errEl.textContent = "Inserisci email e password."; return; }
+    if (errEl) errEl.textContent = "";
+    if (!email || !password) { if (errEl) errEl.textContent = "Inserisci email e password."; return; }
     if (isReg) {
-      if (!username) { errEl.textContent = "Inserisci un nome giocatore."; return; }
-      if (password.length < 6) { errEl.textContent = "La password deve avere almeno 6 caratteri."; return; }
-      if (!privacyChecked) { errEl.textContent = "Devi accettare l'Informativa sulla Privacy (GDPR)."; return; }
+      if (!username) { if (errEl) errEl.textContent = "Inserisci un nome giocatore."; return; }
+      if (password.length < 6) { if (errEl) errEl.textContent = "La password deve avere almeno 6 caratteri."; return; }
+      if (!privacyChecked) { if (errEl) errEl.textContent = "Devi accettare l'Informativa sulla Privacy (GDPR)."; return; }
     }
     if (!isFirebaseActive || !auth) {
-      errEl.textContent = "Firebase non disponibile in questo momento.";
+      if (errEl) errEl.textContent = "Firebase non disponibile in questo momento.";
       return;
     }
     try {
@@ -3070,7 +3135,7 @@ TOURNAMENT</div>
       }
       if (closeOnSuccess) closeModal("authQuickModal");
     } catch (err) {
-      errEl.textContent = err.message || "Errore di autenticazione.";
+      if (errEl) errEl.textContent = err.message || "Errore di autenticazione.";
     }
   }
 
@@ -3139,13 +3204,11 @@ TOURNAMENT</div>
     if (game.id === tourneyGame.id) {
       userState.tourneyPlays++;
     }
-    // Nessun XP al semplice clic: gli XP arrivano alla vittoria via postMessage o localStorage
     saveState();
 
     const targetUrl = buildLaunchUrl(game.url);
     const opened = window.open(targetUrl, "_blank");
     if (!opened) {
-      // Fallback se il browser blocca i popup
       window.location.href = targetUrl;
     }
   };
@@ -3167,7 +3230,6 @@ TOURNAMENT</div>
   function registerGameWin(gameName, pts, xpReward) {
     const safePts = Math.max(10, Number(pts) || 50);
     userState.winsPerGame[gameName] = (userState.winsPerGame[gameName] || 0) + 1;
-    // Somma i punti di ogni vittoria invece di tenere solo il massimo singolo
     userState.bestScoresPerGame[gameName] = (Number(userState.bestScoresPerGame[gameName]) || 0) + safePts;
     userState.dailyMissions.wins++;
 
@@ -3488,7 +3550,7 @@ TOURNAMENT</div>
       id: "welcome_v3",
       tag: "🚀 NOVITÀ",
       title: "Benvenuto nella nuova MasterSabba Arcade Hub!",
-      body: "Nuova grafica, Classifica Firebase in tempo reale, Sistema Rebirth e Missioni Giornaliere attive.",
+      body: "Nuova grafica, Classifica Firebase in tempo reale, Sistema Rebirth con ricompense esclusive e Missioni Giornaliere attive.",
       timestamp: Date.now()
     }];
     if (pill) pill.textContent = `${items.length} Annunci`;
@@ -3592,18 +3654,28 @@ TOURNAMENT</div>
     if (!listEl) return;
     const rows = [...cachedFirebaseUsers];
     const myName = currentUser ? userState.username : "Guest (Tu)";
-    const idx = rows.findIndex(r => r.username && r.username.toLowerCase() === myName.toLowerCase());
-    if (idx >= 0) rows[idx] = { ...rows[idx], ...userState };
-    else rows.push({ ...userState, username: myName });
+    const idx = rows.findIndex(r =>
+      (currentUser && r.uid === currentUser.uid) ||
+      (r.username && r.username.toLowerCase() === myName.toLowerCase())
+    );
+    if (idx >= 0) rows[idx] = { ...rows[idx], ...userState, username: myName };
+    else rows.push({ ...userState, username: myName, uid: currentUser ? currentUser.uid : "guest" });
 
-    rows.sort((a, b) => (Number(b.xp) || 0) - (Number(a.xp) || 0));
-    const champ = rows[0] || { username: "-", xp: 0 };
+    // Ordinamento prioritario per Rebirth (RB) e poi per XP
+    rows.sort((a, b) => {
+      const rbDiff = (Number(b.rebirthCount) || 0) - (Number(a.rebirthCount) || 0);
+      if (rbDiff !== 0) return rbDiff;
+      return (Number(b.xp) || 0) - (Number(a.xp) || 0);
+    });
+
+    const champ = rows[0] || { username: "-", xp: 0, rebirthCount: 0 };
+    const champRb = Number(champ.rebirthCount) || 0;
     document.getElementById("fullLbChampion").textContent = champ.username;
-    document.getElementById("fullLbChampionXp").textContent = `${(Number(champ.xp) || 0).toLocaleString("it-IT")} XP Totali`;
+    document.getElementById("fullLbChampionXp").textContent = `${champRb > 0 ? `RB ${champRb} · ` : ""}${(Number(champ.xp) || 0).toLocaleString("it-IT")} XP`;
     document.getElementById("lbActiveUserPill").textContent = `Giocatore: ${userState.username}`;
 
     listEl.innerHTML = rows.slice(0, 30).map((u, i) => {
-      const isMe = u.username.toLowerCase() === myName.toLowerCase();
+      const isMe = (currentUser && u.uid === currentUser.uid) || u.username.toLowerCase() === myName.toLowerCase();
       const rb = Number(u.rebirthCount) || 0;
       const lvl = getLevelInfo(Number(u.xp) || 0, true).level;
       const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
@@ -3622,73 +3694,72 @@ TOURNAMENT</div>
     }).join("");
   }
 
-window.renderGameSpecificLeaderboard = function () {
-  const getScoreForGame = (u, g) => {
-    const keys = new Set([g.title, g.id]);
-    Object.entries(GAME_KEY_ALIASES || {}).forEach(([alias, canonical]) => {
-      if (canonical === g.title) keys.add(alias);
-    });
+  window.renderGameSpecificLeaderboard = function () {
+    const getScoreForGame = (u, g) => {
+      const keys = new Set([g.title, g.id]);
+      Object.entries(GAME_KEY_ALIASES || {}).forEach(([alias, canonical]) => {
+        if (canonical === g.title) keys.add(alias);
+      });
 
-    let best = 0;
-    let wins = 0;
-    keys.forEach(k => {
-      best += Number(u.bestScoresPerGame?.[k]) || 0;
-      wins += Number(u.winsPerGame?.[k]) || 0;
-    });
-    return best + (wins * 50);
+      let best = 0;
+      let wins = 0;
+      keys.forEach(k => {
+        best += Number(u.bestScoresPerGame?.[k]) || 0;
+        wins += Number(u.winsPerGame?.[k]) || 0;
+      });
+      return best + (wins * 50);
+    };
+
+    const grid = document.getElementById("gameSpecificLeaderboardList");
+    const sel = document.getElementById("lbGameSelectDropdown");
+    if (!grid || !sel) return;
+
+    if (sel.options.length <= 1) {
+      GAMES_CATALOG.forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g.title;
+        opt.textContent = g.title;
+        sel.appendChild(opt);
+      });
+    }
+
+    const chosen = sel.value;
+    const search = (document.getElementById("lbGameSearchInput")?.value || "").toLowerCase().trim();
+    const games = GAMES_CATALOG.filter(g => (chosen === "__ALL__" || g.title === chosen) && (!search || g.title.toLowerCase().includes(search)));
+    document.getElementById("lbSelectedGameBadge").textContent = `${games.length} giochi`;
+
+    const myNameLower = (userState.username || "").toLowerCase();
+
+    grid.innerHTML = games.map(g => {
+      const board = JSON.parse(JSON.stringify(GLOBAL_RIVALS[g.title] || []));
+
+      cachedFirebaseUsers.forEach(u => {
+        if (currentUser && u.uid === currentUser.uid) return;
+        if ((u.username || "").toLowerCase() === myNameLower) return;
+        const sc = getScoreForGame(u, g);
+        if (sc > 0) board.push({ n: u.username, s: sc });
+      });
+
+      const mySc = getScoreForGame(userState, g);
+      if (mySc > 0) board.push({ n: userState.username, s: mySc });
+
+      board.sort((a, b) => b.s - a.s);
+      const top3 = board.slice(0, 3).map((r, i) => `
+        <div class="lb-top3-row">
+          <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} ${r.n}</span>
+          <strong>${r.s.toLocaleString("it-IT")} pts</strong>
+        </div>`).join("") || `<div class="panel-subtitle">Nessun record registrato</div>`;
+
+      return `
+        <div class="lb-game-card">
+          <div class="lb-game-card-head">
+            <img src="${g.img}" alt="${g.title}" onerror="smartImgFallback(this, '${g.title}')"/>
+            <strong>${g.title}</strong>
+          </div>
+          ${top3}
+        </div>`;
+    }).join("");
   };
-
-  const grid = document.getElementById("gameSpecificLeaderboardList");
-  const sel = document.getElementById("lbGameSelectDropdown");
-  if (!grid || !sel) return;
-
-  if (sel.options.length <= 1) {
-    GAMES_CATALOG.forEach(g => {
-      const opt = document.createElement("option");
-      opt.value = g.title;
-      opt.textContent = g.title;
-      sel.appendChild(opt);
-    });
-  }
-
-  const chosen = sel.value;
-  const search = (document.getElementById("lbGameSearchInput")?.value || "").toLowerCase().trim();
-  const games = GAMES_CATALOG.filter(g => (chosen === "__ALL__" || g.title === chosen) && (!search || g.title.toLowerCase().includes(search)));
-  document.getElementById("lbSelectedGameBadge").textContent = `${games.length} giochi`;
-
-  const myNameLower = (userState.username || "").toLowerCase();
-
-  grid.innerHTML = games.map(g => {
-    const board = JSON.parse(JSON.stringify(GLOBAL_RIVALS[g.title] || []));
-
-    // Esclude l'utente corrente dalla cache per evitare duplicati con dati vecchi
-    cachedFirebaseUsers.forEach(u => {
-      if (currentUser && u.uid === currentUser.uid) return;
-      if ((u.username || "").toLowerCase() === myNameLower) return;
-      const sc = getScoreForGame(u, g);
-      if (sc > 0) board.push({ n: u.username, s: sc });
-    });
-
-    const mySc = getScoreForGame(userState, g);
-    if (mySc > 0) board.push({ n: userState.username, s: mySc });
-
-    board.sort((a, b) => b.s - a.s);
-    const top3 = board.slice(0, 3).map((r, i) => `
-      <div class="lb-top3-row">
-        <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} ${r.n}</span>
-        <strong>${r.s.toLocaleString("it-IT")} pts</strong>
-      </div>`).join("") || `<div class="panel-subtitle">Nessun record registrato</div>`;
-
-    return `
-      <div class="lb-game-card">
-        <div class="lb-game-card-head">
-          <img src="${g.img}" alt="${g.title}" onerror="smartImgFallback(this, '${g.title}')"/>
-          <strong>${g.title}</strong>
-        </div>
-        ${top3}
-      </div>`;
-  }).join("");
-};
 
   window.resetGameLeaderboardFilter = function () {
     document.getElementById("lbGameSelectDropdown").value = "__ALL__";
@@ -3704,6 +3775,14 @@ window.renderGameSpecificLeaderboard = function () {
     document.getElementById("cyberShopGridContainer").style.display = section === "rebirth" ? "none" : "grid";
     document.getElementById("shopSectionBanner").style.display = section === "rebirth" ? "none" : "flex";
     document.getElementById("shopRebirthContainer").classList.toggle("active", section === "rebirth");
+
+    if (SHOP_BANNERS[section]) {
+      const bTitle = document.getElementById("shopBannerTitle");
+      const bDesc = document.getElementById("shopBannerDesc");
+      if (bTitle) bTitle.textContent = SHOP_BANNERS[section].title;
+      if (bDesc) bDesc.textContent = SHOP_BANNERS[section].desc;
+    }
+
     renderShopView();
   };
 
@@ -3720,7 +3799,7 @@ window.renderGameSpecificLeaderboard = function () {
     const rbPct = Math.min(100, Math.round((userState.xp / REBIRTH_XP_REQ) * 100));
     document.getElementById("rebirthStageRoman").textContent = `RB ${userState.rebirthCount}`;
     document.getElementById("rebirthPctLabel").textContent = `${rbPct}%`;
-    document.getElementById("rebirthActiveMultBadge").textContent = `🌌 BONUS ATTIVO: +${userState.rebirthCount * 25}% XP PERMANENTE`;
+    document.getElementById("rebirthActiveMultBadge").textContent = `🌌 BONUS ATTIVO: +${userState.rebirthCount * 25}% XP PERMANENTE · PARACADUTE LV.${REBIRTH_HEADSTART_LEVEL}`;
     document.getElementById("rebirthXpProgressText").textContent = `${userState.xp.toLocaleString("it-IT")} / 1.000.000 XP`;
     document.getElementById("rebirthXpProgressFill").style.width = `${rbPct}%`;
     document.getElementById("performRebirthMainBtn").disabled = userState.xp < REBIRTH_XP_REQ;
@@ -3739,20 +3818,36 @@ window.renderGameSpecificLeaderboard = function () {
     grid.innerHTML = items.map(it => {
       const owned = !!userState.inventory[it.id];
       const dailyLocked = it.dailyLimit && userState.dailyShopPurchases[it.id] === todayStr();
-      let rawPrice = it.price;
-      if (it.id === "level_upgrade") rawPrice = 3000 * userState.levelUpgrade;
+      const rbLocked = (it.minRebirth || 0) > userState.rebirthCount;
+
+      let rawPrice = it.id === "level_upgrade" ? 3000 * userState.levelUpgrade : it.price;
       const finalPrice = getDiscountedPrice(rawPrice);
+
+      const allowedUpgradeCap = getMaxLevelUpgradeForRebirth(userState.rebirthCount);
       const isMax = it.upgradable && userState.levelUpgrade >= it.maxLvl;
-      const disabled = dailyLocked || isMax || (owned && !it.consumable && !it.upgradable && !it.themeKey);
-      let btnLabel = isMax ? "MAX" : (dailyLocked ? "GIÀ PRESO OGGI" : (owned && it.themeKey ? "APPLICA TEMA" : (owned ? "POSSEDUTO" : "ACQUISTA")));
+      const isUpgradeRbCapped = it.upgradable && !isMax && userState.levelUpgrade >= allowedUpgradeCap;
+      const reqRbForUpgrade = isUpgradeRbCapped ? getNextRebirthForLevelUpgrade(userState.levelUpgrade) : 0;
+
+      const disabled = rbLocked || dailyLocked || isMax || isUpgradeRbCapped || (owned && !it.consumable && !it.upgradable && !it.themeKey);
+
+      let btnLabel = "ACQUISTA";
+      if (rbLocked) btnLabel = `🔒 SERVE RB ${it.minRebirth}`;
+      else if (isMax) btnLabel = "MAX";
+      else if (isUpgradeRbCapped) btnLabel = `🔒 SERVE RB ${reqRbForUpgrade}`;
+      else if (dailyLocked) btnLabel = "GIÀ PRESO OGGI";
+      else if (owned && it.themeKey) btnLabel = "APPLICA TEMA";
+      else if (owned) btnLabel = "POSSEDUTO";
+
+      const curBonusPct = (userState.levelUpgrade - 1) * 5;
 
       return `
-        <div class="cyber-item-card ${owned ? "owned" : ""} ${dailyLocked ? "is-daily-locked" : ""}">
+        <div class="cyber-item-card ${owned ? "owned" : ""} ${(dailyLocked || rbLocked || isUpgradeRbCapped) ? "is-daily-locked" : ""}">
           <div>
             <div class="cyber-badges-line">
               <span class="cyber-lvl-badge">${it.section.toUpperCase()}</span>
+              ${it.minRebirth ? `<span class="shop-limit-badge">🌌 RB ${it.minRebirth}+</span>` : ""}
               ${it.dailyLimit ? `<span class="shop-limit-badge">1 / Giorno</span>` : ""}
-              ${it.upgradable ? `<span class="shop-limit-badge">Lv.${userState.levelUpgrade}/${it.maxLvl}</span>` : ""}
+              ${it.upgradable ? `<span class="shop-limit-badge">Lv.${userState.levelUpgrade}/${it.maxLvl} (+${curBonusPct}%)</span>` : ""}
             </div>
             <h4 class="cyber-item-title" style="margin:8px 0 4px;">${it.name}</h4>
             <p class="cyber-item-desc">${it.desc}</p>
@@ -3768,23 +3863,41 @@ window.renderGameSpecificLeaderboard = function () {
   window.buyShopItem = function (itemId) {
     const it = SHOP_ITEMS.find(x => x.id === itemId);
     if (!it) return;
+    if ((it.minRebirth || 0) > userState.rebirthCount) {
+      showToast(`🌌 Serve almeno Rebirth ${it.minRebirth} per questo articolo!`);
+      return;
+    }
     if (it.themeKey && userState.inventory[it.id]) {
       changeThemeFromSettings(it.themeKey);
       return;
     }
+    if (it.id === "level_upgrade") {
+      const cap = getMaxLevelUpgradeForRebirth(userState.rebirthCount);
+      if (userState.levelUpgrade >= cap) {
+        const nextRb = getNextRebirthForLevelUpgrade(userState.levelUpgrade);
+        showToast(`🌌 Hai raggiunto il cap (Lv.${cap}). Fai Rebirth ${nextRb} per sbloccare altri +5%!`);
+        return;
+      }
+    }
+
     let rawPrice = it.id === "level_upgrade" ? 3000 * userState.levelUpgrade : it.price;
     const cost = getDiscountedPrice(rawPrice);
     if (userState.xp < cost) { showToast("❌ XP insufficienti!"); return; }
 
     userState.xp -= cost;
-    if (it.id === "booster_2x" || it.id === "booster_3x") {
-      userState.boosterMultiplier = it.id === "booster_3x" ? 3 : 2;
+    if (it.id === "booster_2x" || it.id === "booster_3x" || it.id === "overdrive_4x") {
+      userState.boosterMultiplier = it.id === "overdrive_4x" ? 4 : (it.id === "booster_3x" ? 3 : 2);
       userState.boosterUntil = Date.now() + 10 * 60 * 1000;
       userState.dailyShopPurchases[it.id] = todayStr();
       showToast(`⚡ ${it.name} attivato!`);
     } else if (it.id === "level_upgrade") {
-      userState.levelUpgrade = Math.min(35, userState.levelUpgrade + 1);
-      showToast(`⭐ Potenziatore portato a Lv.${userState.levelUpgrade}/35!`);
+      const cap = getMaxLevelUpgradeForRebirth(userState.rebirthCount);
+      userState.levelUpgrade = Math.min(cap, userState.levelUpgrade + 1);
+      showToast(`⭐ Potenziatore portato a Lv.${userState.levelUpgrade}/${it.maxLvl} (+${(userState.levelUpgrade - 1) * 5}% XP)!`);
+    } else if (it.id === "headstart_boost") {
+      userState.dailyShopPurchases[it.id] = todayStr();
+      userState.xp += 15000;
+      showToast("🚀 Capsula Ascensione attivata: +15.000 XP!");
     } else if (it.id === "mystery_box") {
       const prizes = [1500, 3000, 4500, 6000];
       const won = prizes[Math.floor(Math.random() * prizes.length)];
@@ -3825,17 +3938,18 @@ window.renderGameSpecificLeaderboard = function () {
 
   window.performRebirth = function () {
     if (userState.xp < REBIRTH_XP_REQ) return;
-    userState.xp = 0;
     userState.rebirthCount++;
+    userState.xp = getXpForLevel(REBIRTH_HEADSTART_LEVEL); // Paracadute: riparti dal Livello 10 (8.264 XP)
     userState.inventory.theme_omniverso = true;
     saveState();
 
     const ov = document.getElementById("rebirthCosmicOverlay");
     document.getElementById("cosmicRebirthTitle").textContent = `REBIRTH #${userState.rebirthCount} COMPLETATO!`;
-    document.getElementById("cosmicRebirthSub").textContent = `Bonus permanente +${userState.rebirthCount * 25}% XP attivato e Tema Omniverso sbloccato!`;
+    document.getElementById("cosmicRebirthSub").textContent = `Riparti dal Livello ${REBIRTH_HEADSTART_LEVEL} con +${userState.rebirthCount * 25}% XP permanente e nuovi sblocchi nello Shop!`;
     ov.classList.add("active");
     setTimeout(() => ov.classList.remove("active"), 3400);
     renderShopView();
+    refreshLeaderboardData(false);
   };
 
   /* ==================== 14. RUOTA DELLA FORTUNA ==================== */
@@ -3848,12 +3962,19 @@ window.renderGameSpecificLeaderboard = function () {
     { label: "+4.000 XP", type: "xp", val: 4000 }
   ];
 
+  function getWheelSpinsStatus() {
+    const maxSpins = userState.inventory.double_wheel ? 2 : 1;
+    const usedToday = userState.lastWheelDate === todayStr() ? (Number(userState.wheelSpinsToday) || 0) : 0;
+    const remaining = Math.max(0, maxSpins - usedToday);
+    return { maxSpins, usedToday, remaining };
+  }
+
   function updateWheelUI() {
-    const usedToday = userState.lastWheelDate === todayStr();
-    document.getElementById("wheelSpinsRemainingPill").textContent = `Giri oggi: ${usedToday ? 0 : 1} / 1`;
-    document.getElementById("spinWheelActionBtn").disabled = usedToday || wheelSpinning;
-    document.getElementById("wheelTopPingDot")?.classList.toggle("active", !usedToday);
-    document.getElementById("wheelPingDot")?.classList.toggle("active", !usedToday);
+    const { maxSpins, remaining } = getWheelSpinsStatus();
+    document.getElementById("wheelSpinsRemainingPill").textContent = `Giri oggi: ${remaining} / ${maxSpins}`;
+    document.getElementById("spinWheelActionBtn").disabled = remaining <= 0 || wheelSpinning;
+    document.getElementById("wheelTopPingDot")?.classList.toggle("active", remaining > 0);
+    document.getElementById("wheelPingDot")?.classList.toggle("active", remaining > 0);
   }
 
   function finalizeWheelPrize() {
@@ -3861,7 +3982,12 @@ window.renderGameSpecificLeaderboard = function () {
     const p = pendingWheelPrize;
     pendingWheelPrize = null;
     wheelSpinning = false;
-    userState.lastWheelDate = todayStr();
+    if (userState.lastWheelDate !== todayStr()) {
+      userState.lastWheelDate = todayStr();
+      userState.wheelSpinsToday = 1;
+    } else {
+      userState.wheelSpinsToday = (Number(userState.wheelSpinsToday) || 0) + 1;
+    }
     document.getElementById("skipWheelActionBtn").disabled = true;
     if (p.type === "mult") {
       userState.wheelMultiplier = p.val;
@@ -3869,19 +3995,26 @@ window.renderGameSpecificLeaderboard = function () {
       saveState();
       showToast(`🎡 Ruota: Hai vinto ${p.label}!`);
     } else {
-      addXp(p.val, `Ruota della Fortuna`);
+      addXp(p.val, "Ruota della Fortuna");
     }
     updateWheelUI();
   }
 
   window.spinDailyWheel = function () {
-    if (wheelSpinning || userState.lastWheelDate === todayStr()) return;
+    const { remaining } = getWheelSpinsStatus();
+    if (wheelSpinning || remaining <= 0) return;
     wheelSpinning = true;
     const idx = Math.floor(Math.random() * WHEEL_PRIZES.length);
     pendingWheelPrize = WHEEL_PRIZES[idx];
     const deg = 1800 + (360 - (idx * 60 + 30));
     const disc = document.getElementById("wheelDisc");
-    if (disc) disc.style.transform = `rotate(${deg}deg)`;
+    if (disc) {
+      disc.style.transition = "none";
+      disc.style.transform = "rotate(0deg)";
+      void disc.offsetWidth;
+      disc.style.transition = "transform 3.8s cubic-bezier(0.16, 0.85, 0.22, 1)";
+      disc.style.transform = `rotate(${deg}deg)`;
+    }
     document.getElementById("spinWheelActionBtn").disabled = true;
     document.getElementById("skipWheelActionBtn").disabled = false;
     wheelTimer = setTimeout(finalizeWheelPrize, 3850);
@@ -4084,7 +4217,7 @@ window.renderGameSpecificLeaderboard = function () {
     const low = txt.toLowerCase();
     let reply = "Puoi accumulare XP giocando, completando le missioni giornaliere o girando la Ruota della Fortuna!";
     if (low.includes("livell") || low.includes("rank")) reply = "I livelli sono progressivi fino al Livello 100 (1.000.000 XP) e ogni volta che sali di livello ottieni un bonus XP!";
-    else if (low.includes("shop") || low.includes("rebirth")) reply = "Nello Shop trovi Booster 2x/3x, Potenziatori permanenti, Temi e l'Ascensione Rebirth.";
+    else if (low.includes("shop") || low.includes("rebirth")) reply = "Facendo Rebirth a 1.000.000 XP ottieni +25% XP permanenti, riparti dal Livello 10, mantieni il podio in classifica e sblocchi nuovi livelli del Potenziatore +5% e articoli esclusivi nello Shop!";
     else if (low.includes("torneo") || low.includes("mission")) reply = `Il torneo attivo questa settimana è ${getActiveTournamentGameObj().title}: ogni partita dà +75 XP bonus!`;
     setTimeout(() => appendBotMsg(reply, "bot"), 250);
   };
@@ -4266,6 +4399,7 @@ window.renderGameSpecificLeaderboard = function () {
 
   /* ==================== 18. BOOT & LISTENER FIREBASE REALTIME ==================== */
   document.addEventListener("DOMContentLoaded", () => {
+    syncGuestAuthUI();
     applyPreferences();
     startTimers();
     renderGamesCatalog();
@@ -4333,5 +4467,9 @@ window.renderGameSpecificLeaderboard = function () {
   });
 })();
 </script>
+
 </body>
 </html>
+
+
+

@@ -3114,14 +3114,16 @@ TOURNAMENT</div>
   };
 
   function registerGameWin(gameName, pts, xpReward) {
+    const safePts = Math.max(10, Number(pts) || 50);
     userState.winsPerGame[gameName] = (userState.winsPerGame[gameName] || 0) + 1;
-    userState.bestScoresPerGame[gameName] = Math.max(userState.bestScoresPerGame[gameName] || 0, pts);
+    // Somma i punti di ogni vittoria invece di tenere solo il massimo singolo
+    userState.bestScoresPerGame[gameName] = (Number(userState.bestScoresPerGame[gameName]) || 0) + safePts;
     userState.dailyMissions.wins++;
 
     const activeT = getActiveTournamentGameObj();
     if (gameName.toLowerCase() === activeT.title.toLowerCase()) {
       const wk = getWeekKey();
-      userState.tournamentScores[wk] = (userState.tournamentScores[wk] || 0) + pts;
+      userState.tournamentScores[wk] = (userState.tournamentScores[wk] || 0) + safePts;
       if (isFirebaseActive && db && currentUser) {
         db.ref(`tournaments/${wk}/${currentUser.uid}`).set({
           username: userState.username,
@@ -3130,6 +3132,7 @@ TOURNAMENT</div>
       }
     }
     addXp(xpReward, `Vittoria su ${gameName}`);
+    renderGameSpecificLeaderboard();
   }
 
   window.addEventListener("message", (event) => {
@@ -3364,10 +3367,13 @@ TOURNAMENT</div>
     const grid = document.getElementById("voteCandidatesGrid");
     if (!grid) return;
     const total = VOTE_CANDIDATES.reduce((s, c) => s + (Number(cachedNextGameVotes[c.id]) || 0), 0) || 1;
+    const hasVotedAny = !!userState.votedNextGame;
+
     grid.innerHTML = VOTE_CANDIDATES.map(c => {
       const votes = Number(cachedNextGameVotes[c.id]) || 0;
       const pct = Math.round((votes / total) * 100);
       const isVoted = userState.votedNextGame === c.id;
+      const btnText = isVoted ? "✓ VOTATO" : (hasVotedAny ? "🔄 CAMBIA VOTO" : "🗳️ VOTA (+50 XP)");
       return `
         <div class="vote-candidate-card ${isVoted ? "voted" : ""}">
           <div>
@@ -3379,7 +3385,7 @@ TOURNAMENT</div>
             <div class="vote-progress-row"><span>${votes} voti</span><span>${pct}%</span></div>
             <div class="xp-mini-track" style="margin-bottom:10px;"><div class="xp-mini-fill" style="width:${pct}%"></div></div>
             <button type="button" class="btn-card-play" style="width:100%;" ${isVoted ? "disabled" : ""} onclick="castNextGameVote('${c.id}')">
-              ${isVoted ? "✓ VOTATO" : "🗳️ VOTA (+50 XP)"}
+              ${btnText}
             </button>
           </div>
         </div>`;
@@ -3388,13 +3394,30 @@ TOURNAMENT</div>
 
   window.castNextGameVote = function (candidateId) {
     if (userState.votedNextGame === candidateId) return;
+    const prevVote = userState.votedNextGame;
+    const isFirstVote = !prevVote;
+
     userState.votedNextGame = candidateId;
-    userState.dailyMissions.votes++;
+
+    if (prevVote) {
+      cachedNextGameVotes[prevVote] = Math.max(0, (Number(cachedNextGameVotes[prevVote]) || 0) - 1);
+      if (isFirebaseActive && db) {
+        db.ref("nextGameVotes/" + prevVote).transaction(curr => Math.max(0, (Number(curr) || 0) - 1)).catch(() => {});
+      }
+    }
+
     cachedNextGameVotes[candidateId] = (Number(cachedNextGameVotes[candidateId]) || 0) + 1;
     if (isFirebaseActive && db) {
       db.ref("nextGameVotes/" + candidateId).transaction(curr => (Number(curr) || 0) + 1).catch(() => {});
     }
-    addXp(50, "Voto registrato!");
+
+    if (isFirstVote) {
+      userState.dailyMissions.votes++;
+      addXp(50, "Voto registrato!");
+    } else {
+      saveState();
+      showToast("🔄 Voto aggiornato!");
+    }
     renderVoteView();
   };
 
@@ -3548,7 +3571,7 @@ TOURNAMENT</div>
     }).join("");
   }
 
-  window.renderGameSpecificLeaderboard = function () {
+window.renderGameSpecificLeaderboard = function () {
     const grid = document.getElementById("gameSpecificLeaderboardList");
     const sel = document.getElementById("lbGameSelectDropdown");
     if (!grid || !sel) return;
@@ -3567,14 +3590,22 @@ TOURNAMENT</div>
     const games = GAMES_CATALOG.filter(g => (chosen === "__ALL__" || g.title === chosen) && (!search || g.title.toLowerCase().includes(search)));
     document.getElementById("lbSelectedGameBadge").textContent = `${games.length} giochi`;
 
+    const myNameLower = (userState.username || "").toLowerCase();
+
     grid.innerHTML = games.map(g => {
       const board = JSON.parse(JSON.stringify(GLOBAL_RIVALS[g.title] || []));
+
+      // Esclude l'utente corrente dalla cache per evitare duplicati con dati vecchi
       cachedFirebaseUsers.forEach(u => {
+        if (currentUser && u.uid === currentUser.uid) return;
+        if ((u.username || "").toLowerCase() === myNameLower) return;
         const sc = Math.max(Number(u.bestScoresPerGame?.[g.title]) || 0, (Number(u.winsPerGame?.[g.title]) || 0) * 50);
         if (sc > 0) board.push({ n: u.username, s: sc });
       });
+
       const mySc = Math.max(Number(userState.bestScoresPerGame?.[g.title]) || 0, (Number(userState.winsPerGame?.[g.title]) || 0) * 50);
       if (mySc > 0) board.push({ n: userState.username, s: mySc });
+
       board.sort((a, b) => b.s - a.s);
       const top3 = board.slice(0, 3).map((r, i) => `
         <div class="lb-top3-row">

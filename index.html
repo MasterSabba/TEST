@@ -3628,7 +3628,7 @@ window.renderGameSpecificLeaderboard = function () {
         Number(u.winsPerGame?.[g.title]) || 0,
         Number(u.winsPerGame?.[g.id]) || 0
       );
-      return Math.max(best, wins * 50);
+      return best + (wins * 50);
     };
 
     grid.innerHTML = games.map(g => {

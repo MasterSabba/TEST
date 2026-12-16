@@ -2596,6 +2596,36 @@ TOURNAMENT</div>
     { gameName: "Snake", winKeys: ["wins_Snake", "wins_MasterSnake"], pointKeys: ["points_Snake", "points_MasterSnake", "snake_best_score"], statsKeys: ["MasterSnakeStats"] }
   ];
 
+  const GAME_KEY_ALIASES = {
+    "master-uno": "Unos",
+    "masteruno": "Unos",
+    "color-clash": "Unos",
+    "master-kittens": "Exploding Bomb",
+    "last-spark": "Exploding Bomb",
+    "master-wordle": "Word Rush",
+    "word-rush": "Word Rush",
+    "master-murder": "Impostore",
+    "master-verbum": "Word Duel",
+    "master-sudoku": "Sudoku",
+    "master-key": "Free the Key",
+    "master-block": "Tetra Block",
+    "master-tris": "Tris Battle",
+    "master-password": "Code Breaker",
+    "master-chess": "Royal Chess",
+    "master-blackjack": "BlackJack",
+    "master-snake": "Snake",
+    "non-fidarti": "Non Fidarti"
+  };
+
+  function resolveCanonicalGameName(rawKey) {
+    const clean = String(rawKey || "").trim().toLowerCase();
+    if (GAME_KEY_ALIASES[clean]) return GAME_KEY_ALIASES[clean];
+    const found = GAMES_CATALOG.find(
+      g => g.id.toLowerCase() === clean || g.title.toLowerCase() === clean
+    );
+    return found ? found.title : String(rawKey || "");
+  }
+
   const GLOBAL_RIVALS = {
     "Non Fidarti": [{ n: "Tommy;)", s: 120 }, { n: "Ludo", s: 80 }, { n: "Gio09", s: 40 }],
     "Impostore": [{ n: "Tommy;)", s: 30 }, { n: "Ludo", s: 20 }, { n: "Gio09", s: 10 }],
@@ -3163,8 +3193,8 @@ TOURNAMENT</div>
     const p = event.data.payload || event.data;
     const key = p.gameKey || p.gameId || p.game;
     if (!key) return;
-    const found = GAMES_CATALOG.find(g => g.id.toLowerCase() === String(key).toLowerCase() || g.title.toLowerCase() === String(key).toLowerCase());
-    const gameName = found ? found.title : String(key);
+
+    const gameName = resolveCanonicalGameName(key);
     const pts = Number(p.score ?? p.points ?? 50) || 50;
     const xpVal = Number(p.xp ?? p.points ?? 100) || 100;
     registerGameWin(gameName, pts, xpVal);
@@ -3551,14 +3581,9 @@ TOURNAMENT</div>
         renderGeneralLeaderboard();
         renderGameSpecificLeaderboard();
         if (showFeedback) showToast("🔄 Classifica aggiornata da Firebase!");
-      }).catch(err => {
-        console.error("Errore lettura classifica Firebase:", err);
-        renderGeneralLeaderboard();
-        renderGameSpecificLeaderboard();
-      });
+      }).catch(() => renderGeneralLeaderboard());
     } else {
       renderGeneralLeaderboard();
-      renderGameSpecificLeaderboard();
     }
   };
 
@@ -3598,87 +3623,72 @@ TOURNAMENT</div>
   }
 
 window.renderGameSpecificLeaderboard = function () {
-    const grid = document.getElementById("gameSpecificLeaderboardList");
-    const sel = document.getElementById("lbGameSelectDropdown");
-    if (!grid || !sel) return;
+  const getScoreForGame = (u, g) => {
+    const keys = new Set([g.title, g.id]);
+    Object.entries(GAME_KEY_ALIASES || {}).forEach(([alias, canonical]) => {
+      if (canonical === g.title) keys.add(alias);
+    });
 
-    if (sel.options.length <= 1) {
-      GAMES_CATALOG.forEach(g => {
-        const opt = document.createElement("option");
-        opt.value = g.title;
-        opt.textContent = g.title;
-        sel.appendChild(opt);
-      });
-    }
-
-    const chosen = sel.value;
-    const search = (document.getElementById("lbGameSearchInput")?.value || "").toLowerCase().trim();
-    const games = GAMES_CATALOG.filter(g => (chosen === "__ALL__" || g.title === chosen) && (!search || g.title.toLowerCase().includes(search)));
-    document.getElementById("lbSelectedGameBadge").textContent = `${games.length} giochi`;
-
-    const myNameLower = (userState.username || "").toLowerCase();
-
-    // Legge il punteggio sia per titolo (es. "Non Fidarti") che per id (es. "non-fidarti")
-    const getScoreForGame = (u, g) => {
-      const best = Math.max(
-        Number(u.bestScoresPerGame?.[g.title]) || 0,
-        Number(u.bestScoresPerGame?.[g.id]) || 0
-      );
-      const wins = Math.max(
-        Number(u.winsPerGame?.[g.title]) || 0,
-        Number(u.winsPerGame?.[g.id]) || 0
-      );
-      return best + (wins * 50);
-    };
-
-    grid.innerHTML = games.map(g => {
-      // Se vuoi mostrare SOLO giocatori reali, sostituisci la riga sotto con: const board = [];
-      const board = JSON.parse(JSON.stringify(GLOBAL_RIVALS[g.title] || []));
-
-      cachedFirebaseUsers.forEach(u => {
-        if (currentUser && u.uid === currentUser.uid) return;
-        if ((u.username || "").toLowerCase() === myNameLower) return;
-        const sc = getScoreForGame(u, g);
-        if (sc > 0) board.push({ n: u.username, s: sc, isMe: false });
-      });
-
-      const mySc = getScoreForGame(userState, g);
-      if (mySc > 0) board.push({ n: userState.username, s: mySc, isMe: true });
-
-      board.sort((a, b) => b.s - a.s);
-
-      const top3Arr = board.slice(0, 3);
-      let rowsHtml = top3Arr.map((r, i) => `
-        <div class="lb-top3-row" style="${r.isMe ? "border:1px solid var(--accent-cyan);background:rgba(33,217,245,0.12);" : ""}">
-          <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} ${r.n}${r.isMe ? " (Tu)" : ""}</span>
-          <strong>${r.s.toLocaleString("it-IT")} pts</strong>
-        </div>`).join("");
-
-      // Se l'utente ha un punteggio ma è fuori dalla Top 3, mostra comunque la sua posizione
-      const myRankIdx = board.findIndex(r => r.isMe);
-      if (myRankIdx >= 3) {
-        const me = board[myRankIdx];
-        rowsHtml += `
-          <div class="lb-top3-row" style="border:1px solid var(--accent-cyan);background:rgba(33,217,245,0.12);margin-top:6px;">
-            <span>#${myRankIdx + 1} ${me.n} (Tu)</span>
-            <strong>${me.s.toLocaleString("it-IT")} pts</strong>
-          </div>`;
-      }
-
-      if (!rowsHtml) {
-        rowsHtml = `<div class="panel-subtitle">Nessun record registrato</div>`;
-      }
-
-      return `
-        <div class="lb-game-card">
-          <div class="lb-game-card-head">
-            <img src="${g.img}" alt="${g.title}" onerror="smartImgFallback(this, '${g.title}')"/>
-            <strong>${g.title}</strong>
-          </div>
-          ${rowsHtml}
-        </div>`;
-    }).join("");
+    let best = 0;
+    let wins = 0;
+    keys.forEach(k => {
+      best += Number(u.bestScoresPerGame?.[k]) || 0;
+      wins += Number(u.winsPerGame?.[k]) || 0;
+    });
+    return best + (wins * 50);
   };
+
+  const grid = document.getElementById("gameSpecificLeaderboardList");
+  const sel = document.getElementById("lbGameSelectDropdown");
+  if (!grid || !sel) return;
+
+  if (sel.options.length <= 1) {
+    GAMES_CATALOG.forEach(g => {
+      const opt = document.createElement("option");
+      opt.value = g.title;
+      opt.textContent = g.title;
+      sel.appendChild(opt);
+    });
+  }
+
+  const chosen = sel.value;
+  const search = (document.getElementById("lbGameSearchInput")?.value || "").toLowerCase().trim();
+  const games = GAMES_CATALOG.filter(g => (chosen === "__ALL__" || g.title === chosen) && (!search || g.title.toLowerCase().includes(search)));
+  document.getElementById("lbSelectedGameBadge").textContent = `${games.length} giochi`;
+
+  const myNameLower = (userState.username || "").toLowerCase();
+
+  grid.innerHTML = games.map(g => {
+    const board = JSON.parse(JSON.stringify(GLOBAL_RIVALS[g.title] || []));
+
+    // Esclude l'utente corrente dalla cache per evitare duplicati con dati vecchi
+    cachedFirebaseUsers.forEach(u => {
+      if (currentUser && u.uid === currentUser.uid) return;
+      if ((u.username || "").toLowerCase() === myNameLower) return;
+      const sc = getScoreForGame(u, g);
+      if (sc > 0) board.push({ n: u.username, s: sc });
+    });
+
+    const mySc = getScoreForGame(userState, g);
+    if (mySc > 0) board.push({ n: userState.username, s: mySc });
+
+    board.sort((a, b) => b.s - a.s);
+    const top3 = board.slice(0, 3).map((r, i) => `
+      <div class="lb-top3-row">
+        <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} ${r.n}</span>
+        <strong>${r.s.toLocaleString("it-IT")} pts</strong>
+      </div>`).join("") || `<div class="panel-subtitle">Nessun record registrato</div>`;
+
+    return `
+      <div class="lb-game-card">
+        <div class="lb-game-card-head">
+          <img src="${g.img}" alt="${g.title}" onerror="smartImgFallback(this, '${g.title}')"/>
+          <strong>${g.title}</strong>
+        </div>
+        ${top3}
+      </div>`;
+  }).join("");
+};
 
   window.resetGameLeaderboardFilter = function () {
     document.getElementById("lbGameSelectDropdown").value = "__ALL__";

@@ -3694,22 +3694,28 @@ TOURNAMENT</div>
     }).join("");
   }
 
+  function getGameLeaderboardScore(u, g) {
+    if (!u || !g) return 0;
+    const keys = new Set([g.title.toLowerCase(), g.id.toLowerCase()]);
+    Object.entries(GAME_KEY_ALIASES || {}).forEach(([alias, canonical]) => {
+      if (canonical.toLowerCase() === g.title.toLowerCase()) {
+        keys.add(alias.toLowerCase());
+      }
+    });
+
+    let best = 0;
+    let wins = 0;
+    Object.entries(u.bestScoresPerGame || {}).forEach(([k, val]) => {
+      if (keys.has(k.toLowerCase())) best += Number(val) || 0;
+    });
+    Object.entries(u.winsPerGame || {}).forEach(([k, val]) => {
+      if (keys.has(k.toLowerCase())) wins += Number(val) || 0;
+    });
+
+    return best + (wins * 50);
+  }
+
   window.renderGameSpecificLeaderboard = function () {
-    const getScoreForGame = (u, g) => {
-      const keys = new Set([g.title, g.id]);
-      Object.entries(GAME_KEY_ALIASES || {}).forEach(([alias, canonical]) => {
-        if (canonical === g.title) keys.add(alias);
-      });
-
-      let best = 0;
-      let wins = 0;
-      keys.forEach(k => {
-        best += Number(u.bestScoresPerGame?.[k]) || 0;
-        wins += Number(u.winsPerGame?.[k]) || 0;
-      });
-      return best + (wins * 50);
-    };
-
     const grid = document.getElementById("gameSpecificLeaderboardList");
     const sel = document.getElementById("lbGameSelectDropdown");
     if (!grid || !sel) return;
@@ -3736,11 +3742,11 @@ TOURNAMENT</div>
       cachedFirebaseUsers.forEach(u => {
         if (currentUser && u.uid === currentUser.uid) return;
         if ((u.username || "").toLowerCase() === myNameLower) return;
-        const sc = getScoreForGame(u, g);
+        const sc = getGameLeaderboardScore(u, g);
         if (sc > 0) board.push({ n: u.username, s: sc });
       });
 
-      const mySc = getScoreForGame(userState, g);
+      const mySc = getGameLeaderboardScore(userState, g);
       if (mySc > 0) board.push({ n: userState.username, s: mySc });
 
       board.sort((a, b) => b.s - a.s);
@@ -4314,10 +4320,11 @@ TOURNAMENT</div>
 
     const wkScore = userState.tournamentScores[getWeekKey()] || 0;
     const tPct = Math.min(100, Math.round((wkScore / 500) * 100));
+    const gameLbScore = getGameLeaderboardScore(userState, tGame);
     document.getElementById("missionRing").style.setProperty("--pct", tPct);
     document.getElementById("missionPct").textContent = `${tPct}%`;
     document.getElementById("missionObjRatio").textContent = `${wkScore} / 500 Punti`;
-    document.getElementById("missionBestScore").textContent = `${userState.bestScoresPerGame[tGame.title] || 0} pts`;
+    document.getElementById("missionBestScore").textContent = `${gameLbScore.toLocaleString("it-IT")} pts`;
 
     document.getElementById("cardUsername").textContent = userState.username;
     document.getElementById("cardRank").textContent = `${info.rank} · Livello ${info.level}`;
@@ -4470,6 +4477,3 @@ TOURNAMENT</div>
 
 </body>
 </html>
-
-
-

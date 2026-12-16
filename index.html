@@ -3551,9 +3551,14 @@ TOURNAMENT</div>
         renderGeneralLeaderboard();
         renderGameSpecificLeaderboard();
         if (showFeedback) showToast("🔄 Classifica aggiornata da Firebase!");
-      }).catch(() => renderGeneralLeaderboard());
+      }).catch(err => {
+        console.error("Errore lettura classifica Firebase:", err);
+        renderGeneralLeaderboard();
+        renderGameSpecificLeaderboard();
+      });
     } else {
       renderGeneralLeaderboard();
+      renderGameSpecificLeaderboard();
     }
   };
 
@@ -3613,26 +3618,56 @@ window.renderGameSpecificLeaderboard = function () {
 
     const myNameLower = (userState.username || "").toLowerCase();
 
+    // Legge il punteggio sia per titolo (es. "Non Fidarti") che per id (es. "non-fidarti")
+    const getScoreForGame = (u, g) => {
+      const best = Math.max(
+        Number(u.bestScoresPerGame?.[g.title]) || 0,
+        Number(u.bestScoresPerGame?.[g.id]) || 0
+      );
+      const wins = Math.max(
+        Number(u.winsPerGame?.[g.title]) || 0,
+        Number(u.winsPerGame?.[g.id]) || 0
+      );
+      return Math.max(best, wins * 50);
+    };
+
     grid.innerHTML = games.map(g => {
+      // Se vuoi mostrare SOLO giocatori reali, sostituisci la riga sotto con: const board = [];
       const board = JSON.parse(JSON.stringify(GLOBAL_RIVALS[g.title] || []));
 
-      // Esclude l'utente corrente dalla cache per evitare duplicati con dati vecchi
       cachedFirebaseUsers.forEach(u => {
         if (currentUser && u.uid === currentUser.uid) return;
         if ((u.username || "").toLowerCase() === myNameLower) return;
-        const sc = Math.max(Number(u.bestScoresPerGame?.[g.title]) || 0, (Number(u.winsPerGame?.[g.title]) || 0) * 50);
-        if (sc > 0) board.push({ n: u.username, s: sc });
+        const sc = getScoreForGame(u, g);
+        if (sc > 0) board.push({ n: u.username, s: sc, isMe: false });
       });
 
-      const mySc = Math.max(Number(userState.bestScoresPerGame?.[g.title]) || 0, (Number(userState.winsPerGame?.[g.title]) || 0) * 50);
-      if (mySc > 0) board.push({ n: userState.username, s: mySc });
+      const mySc = getScoreForGame(userState, g);
+      if (mySc > 0) board.push({ n: userState.username, s: mySc, isMe: true });
 
       board.sort((a, b) => b.s - a.s);
-      const top3 = board.slice(0, 3).map((r, i) => `
-        <div class="lb-top3-row">
-          <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} ${r.n}</span>
+
+      const top3Arr = board.slice(0, 3);
+      let rowsHtml = top3Arr.map((r, i) => `
+        <div class="lb-top3-row" style="${r.isMe ? "border:1px solid var(--accent-cyan);background:rgba(33,217,245,0.12);" : ""}">
+          <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} ${r.n}${r.isMe ? " (Tu)" : ""}</span>
           <strong>${r.s.toLocaleString("it-IT")} pts</strong>
-        </div>`).join("") || `<div class="panel-subtitle">Nessun record registrato</div>`;
+        </div>`).join("");
+
+      // Se l'utente ha un punteggio ma è fuori dalla Top 3, mostra comunque la sua posizione
+      const myRankIdx = board.findIndex(r => r.isMe);
+      if (myRankIdx >= 3) {
+        const me = board[myRankIdx];
+        rowsHtml += `
+          <div class="lb-top3-row" style="border:1px solid var(--accent-cyan);background:rgba(33,217,245,0.12);margin-top:6px;">
+            <span>#${myRankIdx + 1} ${me.n} (Tu)</span>
+            <strong>${me.s.toLocaleString("it-IT")} pts</strong>
+          </div>`;
+      }
+
+      if (!rowsHtml) {
+        rowsHtml = `<div class="panel-subtitle">Nessun record registrato</div>`;
+      }
 
       return `
         <div class="lb-game-card">
@@ -3640,7 +3675,7 @@ window.renderGameSpecificLeaderboard = function () {
             <img src="${g.img}" alt="${g.title}" onerror="smartImgFallback(this, '${g.title}')"/>
             <strong>${g.title}</strong>
           </div>
-          ${top3}
+          ${rowsHtml}
         </div>`;
     }).join("");
   };

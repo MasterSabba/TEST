@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="ScegliBene ti aiuta a confrontare alternative e prendere decisioni con più chiarezza.">
+  <title>ScegliBene — Confronta. Valuta. Scegli.</title>
+  <style>
+    :root {
+      --bg:#f7f8fa; --surface:#fff; --text:#17202b; --muted:#697586;
+      --line:#e6e9ee; --accent:#465cf5; --accent-soft:#eef0ff;
+      --good:#16845b; --shadow:0 12px 36px rgba(20,32,55,.06);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    .shell{max-width:1120px;margin:auto;padding:28px 24px 64px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:58px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.7px}
+    .logo{width:34px;height:34px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800}
+    .header-note{color:var(--muted);font-size:13px}
+    .hero{max-width:730px;margin:0 auto 34px;text-align:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--line);border-radius:99px;background:#fff;color:#596579;font-size:12px;font-weight:650}
+    .eyebrow i{width:7px;height:7px;border-radius:50%;background:#21a675}
+    h1{font-size:clamp(38px,6vw,62px);line-height:1.04;letter-spacing:-2.8px;margin:20px 0 15px}
+    .hero p{margin:0 auto;color:var(--muted);font-size:17px;max-width:580px}
+    .workspace{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:34px auto 0}
+    .option-card,.criteria-card,.result-card,.history-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .option-card{padding:21px}
+    .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+    .option-label{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:750;color:var(--muted)}
+    .option-letter{width:29px;height:29px;border-radius:9px;background:#f0f2f6;display:grid;place-items:center;font-size:12px;font-weight:800}
+    .field-label{display:block;color:#596579;font-size:12px;font-weight:650;margin:13px 0 6px}
+    input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:#fff;color:var(--text);outline:none;transition:.18s}
+    input[type=text]:focus,textarea:focus{border-color:#9ba6ff;box-shadow:0 0 0 3px var(--accent-soft)}
+    input::placeholder,textarea::placeholder{color:#a1a9b5}
+    textarea{min-height:74px;resize:vertical}
+    .criteria-card{max-width:900px;margin:16px auto 0;padding:22px}
+    .section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:5px}
+    h2{font-size:17px;letter-spacing:-.35px;margin:0}
+    .section-sub{color:var(--muted);font-size:13px;margin:4px 0 17px}
+    .criteria-list{display:grid;gap:10px}
+    .criterion{display:grid;grid-template-columns:minmax(0,1fr) 115px 32px;gap:10px;align-items:center}
+    .criterion input{padding:10px 11px}
+    .weight{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+    .weight input{width:100%;accent-color:var(--accent)}
+    .remove{width:32px;height:32px;border:0;border-radius:9px;background:#f3f4f7;color:#788292;font-size:18px}
+    .remove:hover{background:#ffeef0;color:#bd3348}
+    .btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;transition:transform .15s,background .15s}
+    .btn:active{transform:scale(.98)}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-primary:hover{background:#354be6}
+    .btn-secondary{background:#f1f3f7;color:#394456}
+    .btn-secondary:hover{background:#e8ebf1}
+    .btn-small{font-size:12px;padding:8px 11px}
+    .actions{max-width:900px;margin:18px auto 0;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+    .result-card{max-width:900px;margin:18px auto 0;padding:23px;display:none}
+    .result-card.show{display:block}
+    .result-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+    .winner-tag{font-size:11px;font-weight:750;color:var(--good);background:#eaf7f1;border-radius:99px;padding:6px 10px}
+    .result-title{font-size:22px;letter-spacing:-.7px;margin:7px 0 3px}
+    .result-copy{color:var(--muted);font-size:13px;margin:0}
+    .scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+    .score-box{border:1px solid var(--line);border-radius:13px;padding:14px}
+    .score-line{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}
+    .bar{height:8px;border-radius:99px;background:#edf0f5;margin-top:10px;overflow:hidden}
+    .bar span{display:block;height:100%;border-radius:99px;background:var(--accent);width:0;transition:width .5s}
+    .score-box.winner{border-color:#a6ddc5;background:#fbfffd}
+    .score-box.winner .bar span{background:var(--good)}
+    .explanation{margin-top:17px;padding:13px 15px;border-radius:12px;background:#f7f8fb;color:#596579;font-size:13px}
+    .history{max-width:900px;margin:28px auto 0}
+    .history-card{padding:19px 21px}
+    .history-list{display:grid;gap:8px;margin-top:12px}
+    .history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+    .history-item span{color:var(--muted)}
+    .empty-history{color:var(--muted);font-size:13px;margin:12px 0 0}
+    footer{text-align:center;color:#9aa3b0;font-size:12px;margin-top:48px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#17202b;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    .link-card{max-width:900px;margin:0 auto 18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+    .link-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .link-field{display:flex;flex-direction:column;gap:6px}
+    .link-field label{font-size:12px;color:#596579;font-weight:700}
+    .link-field input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;min-width:0}
+    .link-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .link-status{color:var(--muted);font-size:13px}
+    .link-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+    .product-result{border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
+    .product-result h3{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}
+    .product-price{font-size:22px;font-weight:800;letter-spacing:-.6px}
+    .product-meta{font-size:12px;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+    .product-result a{font-size:12px;color:var(--accent);text-decoration:none;display:inline-block;margin-top:10px}
+    .link-verdict{margin-top:14px;padding:14px;border-radius:12px;background:#f4f6fb;font-size:13px;color:#465264}
+    .link-verdict strong{color:var(--text)}
+    .manual-price{width:100%;margin-top:10px;padding:9px 10px;border:1px solid var(--line);border-radius:9px}
+    @media(max-width:680px){.link-grid,.link-results{grid-template-columns:1fr}.link-card{padding:17px}}
+
+    @media(max-width:680px){
+      .shell{padding:20px 15px 48px}header{margin-bottom:42px}.header-note{display:none}
+      .workspace{grid-template-columns:1fr;gap:12px}.hero p{font-size:15px}
+      .criteria-card{padding:17px}.criterion{grid-template-columns:minmax(0,1fr) 88px 30px;gap:7px}
+      .scores{grid-template-columns:1fr}.actions .btn{flex:1}
+      .result-top{align-items:flex-start}.result-title{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="logo">S</div><span>ScegliBene</span></div>
+      <div class="header-note">Uno strumento semplice per decidere con più chiarezza</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><i></i> Meno dubbi, scelte più chiare</div>
+      <h1>Confronta.<br>Valuta. Scegli.</h1>
+      <p>Metti a confronto le alternative che hai in mente. Scegli ciò che conta davvero e guarda quale opzione risponde meglio alle tue esigenze.</p>
+    </section>
+
+
+    <section class="link-card" aria-label="Confronta prodotti tramite link">
+      <div class="section-heading">
+        <h2>Confronta prodotti tramite link</h2>
+        <span class="option-label">NUOVO</span>
+      </div>
+      <p class="section-sub">Incolla due link, anche di Amazon o di altri negozi. ScegliBene proverà a leggere prezzo e informazioni disponibili.</p>
+      <div class="link-grid">
+        <div class="link-field"><label for="productUrlA">Link del prodotto A</label><input id="productUrlA" type="url" placeholder="https://..."></div>
+        <div class="link-field"><label for="productUrlB">Link del prodotto B</label><input id="productUrlB" type="url" placeholder="https://..."></div>
+      </div>
+      <div class="link-actions">
+        <button class="btn btn-primary" id="analyzeLinks" type="button">Analizza e confronta →</button>
+        <span class="link-status" id="linkStatus">Inserisci due link per iniziare.</span>
+      </div>
+      <div class="link-results" id="linkResults" aria-live="polite"></div>
+      <div class="link-verdict" id="linkVerdict" hidden></div>
+      <p class="section-sub" style="margin:12px 0 0">Il prezzo può non essere disponibile su alcuni siti. Verifica sempre il totale sul negozio, comprese spedizione e offerte personali.</p>
+    </section>
+
+    <section class="workspace" aria-label="Alternative da confrontare">
+      <article class="option-card">
+        <div class="card-top"><span class="option-label">Opzione A</span><span class="option-letter">A</span></div>
+        <label class="field-label" for="nameA">Nome dell'alternativa</label>
+        <input id="nameA" type="text" maxlength="60" placeholder="Es. Computer portatile A">
+        <label class="field-label" for="descA">Dettagli (facoltativo)</label>
+        <textarea id="descA" maxlength="240" placeholder="Prezzo, caratteristiche, vantaggi..."></textarea>
+      </article>
+      <article class="option-card">
+        <div class="card-top"><span class="option-label">Opzione B</span><span class="option-letter">B</span></div>
+        <label class="field-label" for="nameB">Nome dell'alternativa</label>
+        <input id="nameB" type="text" maxlength="60" placeholder="Es. Computer portatile B">
+        <label class="field-label" for="descB">Dettagli (facoltativo)</label>
+        <textarea id="descB" maxlength="240" placeholder="Prezzo, caratteristiche, vantaggi..."></textarea>
+      </article>
+    </section>
+
+    <section class="criteria-card">
+      <div class="section-heading">
+        <h2>Cosa conta nella tua scelta?</h2>
+        <button class="btn btn-secondary btn-small" id="addCriterion" type="button">＋ Aggiungi criterio</button>
+      </div>
+      <p class="section-sub">Inserisci gli aspetti che vuoi valutare. Puoi dare più peso a quelli che per te sono più importanti.</p>
+      <div class="criteria-list" id="criteriaList"></div>
+      <p class="section-sub" style="margin:13px 0 0">Valuta ogni alternativa da 1 a 10 per ciascun criterio. Il peso determina quanto quel criterio conta nel risultato.</p>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-secondary" id="reset" type="button">Azzera</button>
+      <button class="btn btn-primary" id="compare" type="button">Confronta le alternative <span aria-hidden="true">→</span></button>
+    </div>
+
+    <section class="result-card" id="result" aria-live="polite">
+      <div class="result-top">
+        <div><div class="option-label">Il risultato del confronto</div><h2 class="result-title" id="resultTitle">Risultato</h2><p class="result-copy" id="resultCopy"></p></div>
+        <span class="winner-tag" id="winnerTag">Risultato</span>
+      </div>
+      <div class="scores">
+        <div class="score-box" id="scoreBoxA">
+          <div class="score-line"><span id="scoreNameA">Opzione A</span><strong id="scoreA">—</strong></div>
+          <div class="bar"><span id="barA"></span></div>
+        </div>
+        <div class="score-box" id="scoreBoxB">
+          <div class="score-line"><span id="scoreNameB">Opzione B</span><strong id="scoreB">—</strong></div>
+          <div class="bar"><span id="barB"></span></div>
+        </div>
+      </div>
+      <div class="explanation" id="explanation"></div>
+    </section>
+
+    <section class="history">
+      <div class="history-card">
+        <div class="section-heading"><h2>I tuoi ultimi confronti</h2><button class="btn btn-secondary btn-small" id="clearHistory" type="button">Cancella cronologia</button></div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+    <footer>ScegliBene · Le tue decisioni, più chiare. I dati restano salvati su questo dispositivo.</footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    // Confronto tramite link: il backend deve essere pubblicato su Cloudflare Workers.
+    const API_URL = "INSERISCI_QUI_URL_DEL_TUO_CLOUDFLARE_WORKER";
+    function safeText(value) { return String(value ?? "").replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+    function formatPrice(price, currency) {
+      if (price === null || price === undefined || price === "") return "Prezzo non rilevato";
+      const n = Number(price);
+      if (!Number.isFinite(n)) return safeText(price);
+      try { return new Intl.NumberFormat("it-IT", {style:"currency",currency:currency || "EUR"}).format(n); }
+      catch { return `${n.toFixed(2)} ${currency || ""}`; }
+    }
+    function renderProductCard(item, index) {
+      const title = safeText(item.title || "Prodotto non identificato");
+      const price = formatPrice(item.price, item.currency);
+      const host = safeText(item.host || "");
+      const url = safeText(item.url || "#");
+      const description = safeText(item.description || "Nessuna descrizione disponibile.");
+      return `<article class="product-result">
+        <div class="option-label">PRODOTTO ${index === 0 ? "A" : "B"}</div>
+        <h3>${title}</h3>
+        <div class="product-price">${price}</div>
+        <div class="product-meta">${host}${description ? " · " + description.slice(0,180) : ""}</div>
+        <input class="manual-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Inserisci il prezzo se manca" aria-label="Prezzo manuale prodotto ${index === 0 ? "A" : "B"}">
+        <a href="${url}" target="_blank" rel="noopener noreferrer">Apri il prodotto ↗</a>
+      </article>`;
+    }
+    async function analyzeProductLinks() {
+      const urls = [$("productUrlA").value.trim(), $("productUrlB").value.trim()];
+      if (urls.some(u => !u)) return toast("Inserisci entrambi i link.");
+      if (!/^https?:\/\//i.test(API_URL)) return toast("Prima configura l'indirizzo del backend nel file HTML.");
+      $("linkStatus").textContent = "Sto analizzando i link…";
+      $("linkResults").innerHTML = ""; $("linkVerdict").hidden = true;
+      $("analyzeLinks").disabled = true;
+      try {
+        const response = await fetch(API_URL.replace(/\/$/,"") + "/compare", {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({urls})
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || "Analisi non riuscita.");
+        const items = payload.items || [];
+        if (items.length !== 2) throw new Error("Il server non ha restituito entrambi i prodotti.");
+        $("linkResults").innerHTML = items.map(renderProductCard).join("");
+        const manualInputs = $("linkResults").querySelectorAll(".manual-price");
+        const prices = items.map((item, i) => {
+          const extracted = Number(item.price);
+          return Number.isFinite(extracted) && item.price !== null && item.price !== "" ? extracted : null;
+        });
+        function updateVerdict() {
+          const values = prices.map((p,i) => {
+            const manual = Number(manualInputs[i].value);
+            return p === null && manualInputs[i].value !== "" && Number.isFinite(manual) ? manual : p;
+          });
+          const verdict = $("linkVerdict"); verdict.hidden = false;
+          if (values.some(v => v === null)) {
+            verdict.innerHTML = "<strong>Confronto incompleto.</strong> Almeno un prezzo non è stato rilevato: inseriscilo manualmente per confrontare i costi.";
+          } else if (Math.abs(values[0]-values[1]) < 0.005) {
+            verdict.innerHTML = "<strong>Stesso prezzo.</strong> Per capire quale conviene davvero, confronta caratteristiche, garanzia, venditore e spedizione.";
+          } else {
+            const idx = values[0] < values[1] ? 0 : 1;
+            verdict.innerHTML = `<strong>Prezzo più basso: prodotto ${idx === 0 ? "A" : "B"}.</strong> Costa ${formatPrice(Math.abs(values[0]-values[1]), "EUR")} in meno, prima di eventuali spese di spedizione. Il prezzo più basso non garantisce da solo l'offerta migliore.`;
+          }
+        }
+        manualInputs.forEach(input => input.addEventListener("input", updateVerdict));
+        updateVerdict();
+        $("linkStatus").textContent = "Analisi completata. Controlla i dati prima di decidere.";
+      } catch (error) {
+        $("linkStatus").textContent = error.message || "Errore durante l'analisi.";
+      } finally { $("analyzeLinks").disabled = false; }
+    }
+    $("analyzeLinks").addEventListener("click", analyzeProductLinks);
+
+    let criteria = [
+      { id: 1, name: "Prezzo", weight: 3, a: 7, b: 6 },
+      { id: 2, name: "Qualità", weight: 3, a: 8, b: 9 },
+      { id: 3, name: "Durata", weight: 2, a: 7, b: 8 }
+    ];
+    let nextId = 4;
+    let history = JSON.parse(localStorage.getItem("sceglibene-history") || "[]");
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function renderCriteria() {
+      $("criteriaList").innerHTML = criteria.map(c => `
+        <div class="criterion" data-id="${c.id}">
+          <input type="text" aria-label="Nome criterio" maxlength="40" value="${escapeHTML(c.name)}" placeholder="Es. Batteria">
+          <div class="weight"><span title="Peso del criterio">Peso</span><input type="range" min="1" max="5" value="${c.weight}" aria-label="Peso ${escapeHTML(c.name)}"><b>${c.weight}</b></div>
+          <button class="remove" type="button" aria-label="Rimuovi criterio" title="Rimuovi criterio">×</button>
+        </div>
+        <div class="criterion" data-id="${c.id}" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:-4px 0 5px">
+          <label class="field-label" style="margin:0">Valutazione A <input type="number" min="1" max="10" value="${c.a}" aria-label="Valutazione A per ${escapeHTML(c.name)}" style="margin-top:5px"></label>
+          <label class="field-label" style="margin:0">Valutazione B <input type="number" min="1" max="10" value="${c.b}" aria-label="Valutazione B per ${escapeHTML(c.name)}" style="margin-top:5px"></label>
+        </div>`).join("");
+      $("criteriaList").querySelectorAll(".criterion").forEach(row => {
+        const id = Number(row.dataset.id);
+        const item = criteria.find(c => c.id === id);
+        const fields = row.querySelectorAll("input");
+        if (row.style.gridTemplateColumns) {
+          fields[0].addEventListener("input", e => item.a = clampScore(e.target.value));
+          fields[1].addEventListener("input", e => item.b = clampScore(e.target.value));
+        } else {
+          fields[0].addEventListener("input", e => item.name = e.target.value);
+          fields[1].addEventListener("input", e => { item.weight = Number(e.target.value); row.querySelector("b").textContent = item.weight; });
+          row.querySelector("button").addEventListener("click", () => {
+            if (criteria.length <= 1) return toast("Mantieni almeno un criterio.");
+            criteria = criteria.filter(c => c.id !== id); renderCriteria();
+          });
+        }
+      });
+    }
+    function clampScore(value) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return 1;
+      return Math.max(1, Math.min(10, n));
+    }
+    function toast(message) {
+      $("toast").textContent = message; $("toast").classList.add("show");
+      clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("show"), 2300);
+    }
+    function addCriterion() {
+      if (criteria.length >= 8) return toast("Puoi confrontare fino a 8 criteri.");
+      criteria.push({id: nextId++, name:"Nuovo criterio", weight:2, a:5, b:5});
+      renderCriteria();
+    }
+    function compare() {
+      const nameA = $("nameA").value.trim() || "Opzione A";
+      const nameB = $("nameB").value.trim() || "Opzione B";
+      if (!criteria.length || criteria.some(c => !c.name.trim())) return toast("Dai un nome a tutti i criteri.");
+      const totalWeight = criteria.reduce((sum,c) => sum + c.weight, 0);
+      const scoreA = criteria.reduce((sum,c) => sum + clampScore(c.a)*c.weight, 0) / totalWeight;
+      const scoreB = criteria.reduce((sum,c) => sum + clampScore(c.b)*c.weight, 0) / totalWeight;
+      const roundedA = scoreA.toFixed(1), roundedB = scoreB.toFixed(1);
+      const tie = Math.abs(scoreA-scoreB) < 0.05;
+      const winner = tie ? null : (scoreA > scoreB ? nameA : nameB);
+      $("resultTitle").textContent = tie ? "Le due alternative sono alla pari" : `${winner} ha il punteggio più alto`;
+      $("resultCopy").textContent = tie ? "Con i pesi e le valutazioni che hai inserito, nessuna delle due prevale." : "In base ai criteri che hai scelto, questa alternativa risulta più adatta.";
+      $("winnerTag").textContent = tie ? "Pareggio" : "Punteggio maggiore";
+      $("scoreNameA").textContent = nameA; $("scoreNameB").textContent = nameB;
+      $("scoreA").textContent = `${roundedA}/10`; $("scoreB").textContent = `${roundedB}/10`;
+      $("barA").style.width = `${scoreA*10}%`; $("barB").style.width = `${scoreB*10}%`;
+      $("scoreBoxA").classList.toggle("winner", !tie && scoreA > scoreB);
+      $("scoreBoxB").classList.toggle("winner", !tie && scoreB > scoreA);
+      const differences = [...criteria].sort((x,y) => Math.abs(y.a-y.b)*y.weight - Math.abs(x.a-x.b)*x.weight);
+      const key = differences[0];
+      $("explanation").textContent = key ? `Il criterio che incide maggiormente sulla differenza è “${key.name}” (peso ${key.weight}/5): ${nameA} ha ${key.a}/10 e ${nameB} ha ${key.b}/10.` : "Le valutazioni sono molto simili.";
+      $("result").classList.add("show");
+      $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+      history.unshift({a:nameA,b:nameB,sa:roundedA,sb:roundedB,winner:winner || "Pareggio",date:new Date().toLocaleDateString("it-IT")});
+      history = history.slice(0,8); localStorage.setItem("sceglibene-history",JSON.stringify(history)); renderHistory();
+    }
+    function renderHistory() {
+      $("historyList").innerHTML = history.length ? history.map(item => `
+        <div class="history-item"><div><strong>${escapeHTML(item.a)}</strong> <span>vs</span> <strong>${escapeHTML(item.b)}</strong><br><span>${escapeHTML(item.date)} · ${escapeHTML(item.winner)}</span></div><strong>${escapeHTML(item.sa)} – ${escapeHTML(item.sb)}</strong></div>`).join("") : '<p class="empty-history">I confronti che salverai appariranno qui.</p>';
+    }
+    function reset() {
+      $("nameA").value = ""; $("nameB").value = ""; $("descA").value = ""; $("descB").value = "";
+      criteria = [{id:1,name:"Prezzo",weight:3,a:7,b:6},{id:2,name:"Qualità",weight:3,a:8,b:9},{id:3,name:"Durata",weight:2,a:7,b:8}];
+      nextId = 4; renderCriteria(); $("result").classList.remove("show"); toast("Confronto azzerato.");
+    }
+    $("addCriterion").addEventListener("click", addCriterion);
+    $("compare").addEventListener("click", compare);
+    $("reset").addEventListener("click", reset);
+    $("clearHistory").addEventListener("click", () => {history=[];localStorage.removeItem("sceglibene-history");renderHistory();toast("Cronologia cancellata.");});
+    renderCriteria(); renderHistory();
+  </script>
+</body>
+</html>
